@@ -1,880 +1,1950 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="scroll-smooth">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
-<meta name="theme-color" content="#05030f">
-<title>Drone Art Wishes — Birthday</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;800;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<style>
-/* ============ BASE ============ */
-*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-html,body{
-  height:100%;width:100%;overflow:hidden;background:#05030f;color:#fff;
-  font-family:'Inter',system-ui,-apple-system,sans-serif;
-  overscroll-behavior:none;touch-action:manipulation;
-  -webkit-user-select:none;user-select:none;
-  position:fixed;inset:0;
-}
-#scene{position:fixed;inset:0;width:100%;height:100%;display:block;z-index:0}
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#05040a" />
+  <title>Tonight, The Sky Belongs To You — A 3D Drone Light Show</title>
 
-/* ============ CINEMATIC FX ============ */
-.fx-vignette{
-  position:fixed;inset:0;z-index:2;pointer-events:none;
-  background:
-    radial-gradient(ellipse 90% 70% at 50% 44%, transparent 26%, rgba(5,3,15,.5) 76%, rgba(5,3,15,.94) 100%),
-    linear-gradient(to bottom, rgba(5,3,15,.72) 0%, transparent 16%, transparent 68%, rgba(5,3,15,.88) 100%);
-}
-.fx-grain{
-  position:fixed;inset:0;z-index:3;pointer-events:none;opacity:.05;mix-blend-mode:overlay;
-  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='140' height='140'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/></filter><rect width='140' height='140' filter='url(%23n)' opacity='0.7'/></svg>");
-}
-.fx-scan{
-  position:fixed;inset:0;z-index:3;pointer-events:none;opacity:.35;
-  background:repeating-linear-gradient(180deg, rgba(255,255,255,.018) 0 1px, transparent 1px 3px);
-}
+  <!-- Google Fonts: Cormorant Garamond (Luxury Editorial Serif) & Plus Jakarta Sans (Clean Modern Sans) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
 
-/* ============ HUD TOP ============ */
-.hud-top{
-  position:fixed;top:0;left:0;right:0;z-index:20;
-  display:flex;justify-content:space-between;align-items:center;gap:10px;
-  padding:calc(env(safe-area-inset-top,0px) + 14px) 18px 0;
-}
-.pill{
-  display:flex;align-items:center;gap:7px;padding:8px 14px;
-  font-size:10px;letter-spacing:.16em;font-weight:700;
-  color:rgba(255,255,255,.82);white-space:nowrap;
-  background:linear-gradient(180deg,rgba(255,255,255,.13),rgba(255,255,255,.035));
-  border:1px solid rgba(255,255,255,.14);border-radius:100px;
-  backdrop-filter:blur(16px) saturate(150%);-webkit-backdrop-filter:blur(16px) saturate(150%);
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.24),0 8px 26px rgba(0,0,0,.45);
-}
-.live-dot{
-  width:6px;height:6px;border-radius:50%;background:#ff3d6e;
-  box-shadow:0 0 10px #ff3d6e,0 0 20px rgba(255,61,110,.6);
-  animation:pulse 1.7s ease-in-out infinite;
-}
-@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.35;transform:scale(.7)}}
-.pill .sep{opacity:.35}
-.pill .live{
-  background:linear-gradient(90deg,#ff6ba6,#a855f7);
-  -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
-}
-.icon-btn{
-  width:40px;height:40px;flex:0 0 40px;display:grid;place-items:center;
-  font-size:15px;color:rgba(255,255,255,.85);cursor:pointer;
-  background:linear-gradient(180deg,rgba(255,255,255,.13),rgba(255,255,255,.035));
-  border:1px solid rgba(255,255,255,.14);border-radius:14px;
-  backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.24),0 8px 26px rgba(0,0,0,.45);
-  transition:transform .2s cubic-bezier(.34,1.56,.64,1),box-shadow .25s;
-}
-.icon-btn:active{transform:scale(.9);box-shadow:inset 0 1px 0 rgba(255,255,255,.24),0 3px 10px rgba(0,0,0,.5)}
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            midnight: '#05040a',
+            velvet: '#140a24',
+            champagne: '#f5d78e',
+            gold: '#d4af37',
+            amberGlow: '#ffb347',
+          },
+          fontFamily: {
+            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
 
-/* ============ TITLE ============ */
-.title-wrap{
-  position:fixed;left:0;right:0;z-index:12;pointer-events:none;text-align:center;
-  top:calc(env(safe-area-inset-top,0px) + 64px);padding:0 20px;
-  animation:titleIn 1.2s cubic-bezier(.16,1,.3,1) both .25s;
-}
-@keyframes titleIn{from{opacity:0;transform:translateY(-14px) scale(.94)}to{opacity:1;transform:none}}
-.title{
-  font-family:'Outfit',sans-serif;font-weight:900;letter-spacing:-.025em;line-height:.98;
-  font-size:clamp(26px,8.4vw,42px);
-  background:linear-gradient(178deg,#ffffff 8%,#ffe3f1 38%,#ff86c8 66%,#a86bff 100%);
-  -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
-  filter:
-    drop-shadow(0 1px 0 rgba(140,26,96,.75))
-    drop-shadow(0 3px 0 rgba(96,18,68,.55))
-    drop-shadow(0 8px 22px rgba(255,61,154,.5));
-}
-.subtitle{
-  margin-top:9px;font-size:10px;font-weight:600;letter-spacing:.28em;
-  text-transform:uppercase;color:rgba(255,255,255,.42);
-}
+  <!-- Three.js & GSAP Libraries -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
 
-/* ============ DOCK ============ */
-.dock{
-  position:fixed;left:0;right:0;bottom:0;z-index:20;
-  display:flex;flex-direction:column;gap:11px;
-  padding:0 16px calc(env(safe-area-inset-bottom,0px) + 16px);
-  perspective:1000px;
-  animation:dockIn 1.1s cubic-bezier(.16,1,.3,1) both .45s;
-}
-@keyframes dockIn{from{opacity:0;transform:translateY(40px)}to{opacity:1;transform:none}}
-
-.dock-inner{
-  display:flex;gap:7px;padding:9px;border-radius:26px;
-  background:linear-gradient(180deg,rgba(255,255,255,.11),rgba(255,255,255,.025));
-  border:1px solid rgba(255,255,255,.12);
-  backdrop-filter:blur(26px) saturate(160%);-webkit-backdrop-filter:blur(26px) saturate(160%);
-  box-shadow:
-    inset 0 1px 0 rgba(255,255,255,.3),
-    inset 0 -12px 26px rgba(0,0,0,.4),
-    0 22px 54px rgba(0,0,0,.62);
-  transform:rotateX(10deg);transform-origin:bottom center;
-}
-.fbtn{
-  flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;gap:5px;
-  padding:10px 2px 9px;border-radius:17px;cursor:pointer;
-  color:rgba(255,255,255,.55);font-family:inherit;
-  font-size:8.5px;font-weight:800;letter-spacing:.11em;
-  background:linear-gradient(180deg,rgba(255,255,255,.09),rgba(255,255,255,.015));
-  border:1px solid rgba(255,255,255,.07);
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.16);
-  transition:transform .22s cubic-bezier(.34,1.56,.64,1),color .25s,box-shadow .3s,background .3s,border-color .3s;
-}
-.fbtn .ico{font-size:17px;line-height:1;filter:grayscale(.3) brightness(.9);transition:filter .3s,transform .3s}
-.fbtn.active{
-  color:#fff;
-  background:linear-gradient(180deg,rgba(255,61,154,.32),rgba(160,60,255,.16));
-  border-color:rgba(255,120,200,.5);
-  box-shadow:
-    inset 0 1px 0 rgba(255,255,255,.4),
-    0 0 26px rgba(255,61,154,.5),
-    0 0 66px rgba(255,61,154,.22);
-  transform:translateY(-3px) scale(1.03);
-}
-.fbtn.active .ico{filter:none;transform:scale(1.12)}
-.fbtn:active{transform:translateY(1px) scale(.94)}
-
-.cta{
-  width:100%;padding:17px;border:none;border-radius:20px;cursor:pointer;
-  font-family:'Outfit',sans-serif;font-size:12.5px;font-weight:900;letter-spacing:.2em;
-  color:#20000f;text-transform:uppercase;
-  background:linear-gradient(112deg,#ffd166 0%,#ff9fbd 32%,#ff3d9a 62%,#a855f7 100%);
-  background-size:200% 100%;
-  box-shadow:
-    0 12px 34px rgba(255,61,154,.48),
-    0 4px 12px rgba(0,0,0,.5),
-    inset 0 1px 0 rgba(255,255,255,.65),
-    inset 0 -3px 0 rgba(0,0,0,.18);
-  transform:rotateX(10deg);
-  transition:transform .18s cubic-bezier(.34,1.56,.64,1),box-shadow .3s,background-position .6s;
-  animation:ctaShift 6s ease-in-out infinite;
-}
-@keyframes ctaShift{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
-.cta:active{
-  transform:rotateX(10deg) translateY(3px) scale(.982);
-  box-shadow:0 4px 14px rgba(255,61,154,.55),inset 0 1px 0 rgba(255,255,255,.5);
-}
-
-/* ============ WISH CARD ============ */
-.card{
-  position:fixed;left:50%;top:46%;z-index:40;width:min(86vw,340px);
-  transform:translate(-50%,-50%) scale(.82);opacity:0;pointer-events:none;
-  transition:opacity .5s cubic-bezier(.16,1,.3,1),transform .6s cubic-bezier(.16,1,.3,1);
-}
-.card.show{opacity:1;transform:translate(-50%,-50%) scale(1);pointer-events:auto}
-.card-inner{
-  position:relative;padding:30px 24px 26px;border-radius:28px;text-align:center;
-  background:linear-gradient(165deg,rgba(255,255,255,.16),rgba(255,255,255,.045));
-  border:1px solid rgba(255,255,255,.22);
-  backdrop-filter:blur(30px) saturate(170%);-webkit-backdrop-filter:blur(30px) saturate(170%);
-  box-shadow:
-    inset 0 1px 0 rgba(255,255,255,.45),
-    inset 0 -20px 50px rgba(120,0,80,.18),
-    0 30px 80px rgba(0,0,0,.7),
-    0 0 90px rgba(255,61,154,.28);
-  transform:rotateX(6deg);
-  overflow:hidden;
-}
-.card-inner::before{
-  content:'';position:absolute;inset:-1px;border-radius:28px;pointer-events:none;
-  background:linear-gradient(150deg,rgba(255,209,102,.6),transparent 32%,transparent 68%,rgba(168,85,247,.55));
-  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
-  mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
-  -webkit-mask-composite:xor;mask-composite:exclude;padding:1px;
-}
-.card-emoji{font-size:34px;margin-bottom:12px;filter:drop-shadow(0 6px 18px rgba(255,120,200,.7))}
-.card h2{
-  font-family:'Outfit',sans-serif;font-size:20px;font-weight:900;letter-spacing:-.01em;
-  background:linear-gradient(180deg,#fff,#ffb6dc);
-  -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
-}
-.card p{margin-top:9px;font-size:12.5px;line-height:1.6;color:rgba(255,255,255,.62);font-weight:500}
-.card-close{
-  margin-top:20px;width:100%;padding:13px;border-radius:15px;cursor:pointer;font-family:inherit;
-  font-size:10.5px;font-weight:800;letter-spacing:.16em;color:#fff;
-  background:linear-gradient(180deg,rgba(255,255,255,.16),rgba(255,255,255,.05));
-  border:1px solid rgba(255,255,255,.18);
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.3);
-}
-.card-close:active{transform:scale(.97)}
-
-/* ============ NAME SHEET ============ */
-.sheet{
-  position:fixed;inset:0;z-index:50;display:flex;align-items:flex-end;
-  opacity:0;pointer-events:none;transition:opacity .35s ease;
-}
-.sheet.show{opacity:1;pointer-events:auto}
-.sheet-bg{position:absolute;inset:0;background:rgba(3,1,10,.68);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
-.sheet-inner{
-  position:relative;width:100%;padding:26px 20px calc(env(safe-area-inset-bottom,0px) + 24px);
-  border-radius:30px 30px 0 0;
-  background:linear-gradient(180deg,rgba(30,12,50,.96),rgba(12,5,24,.99));
-  border-top:1px solid rgba(255,255,255,.16);
-  box-shadow:0 -24px 70px rgba(0,0,0,.8),inset 0 1px 0 rgba(255,255,255,.22);
-  transform:translateY(30px);transition:transform .42s cubic-bezier(.16,1,.3,1);
-}
-.sheet.show .sheet-inner{transform:translateY(0)}
-.sheet-inner::before{
-  content:'';position:absolute;top:9px;left:50%;transform:translateX(-50%);
-  width:38px;height:4px;border-radius:4px;background:rgba(255,255,255,.22);
-}
-.sheet h3{
-  font-family:'Outfit',sans-serif;font-size:17px;font-weight:800;margin-bottom:16px;
-  text-align:center;color:#fff;letter-spacing:-.01em;
-}
-.sheet input{
-  width:100%;padding:16px 18px;border-radius:16px;font-family:inherit;
-  font-size:16px;font-weight:600;color:#fff;text-align:center;letter-spacing:.03em;
-  background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);
-  box-shadow:inset 0 2px 10px rgba(0,0,0,.4);outline:none;
-  transition:border-color .25s,box-shadow .25s;
-}
-.sheet input::placeholder{color:rgba(255,255,255,.28);font-weight:500}
-.sheet input:focus{
-  border-color:rgba(255,120,200,.65);
-  box-shadow:inset 0 2px 10px rgba(0,0,0,.4),0 0 0 3px rgba(255,61,154,.18);
-}
-.sheet .go{
-  width:100%;margin-top:12px;padding:16px;border:none;border-radius:16px;cursor:pointer;
-  font-family:'Outfit',sans-serif;font-size:11.5px;font-weight:900;letter-spacing:.18em;
-  text-transform:uppercase;color:#20000f;
-  background:linear-gradient(112deg,#ffd166,#ff8fb1 40%,#ff3d9a 75%,#a855f7);
-  box-shadow:0 10px 28px rgba(255,61,154,.45),inset 0 1px 0 rgba(255,255,255,.6);
-}
-.sheet .go:active{transform:scale(.98)}
-
-/* small screens */
-@media (max-height:680px){
-  .title{font-size:clamp(22px,7.4vw,32px)}
-  .subtitle{display:none}
-  .dock-inner{padding:7px}
-  .fbtn{padding:8px 2px 7px}
-  .cta{padding:15px}
-}
-</style>
-</head>
-<body>
-
-<canvas id="scene"></canvas>
-
-<div class="fx-vignette"></div>
-<div class="fx-grain"></div>
-<div class="fx-scan"></div>
-
-<header class="hud-top">
-  <div class="pill">
-    <span class="live-dot"></span>
-    <span>DRONE SHOW</span>
-    <span class="sep">·</span>
-    <span class="live">LIVE</span>
-  </div>
-  <button class="icon-btn" id="editName" aria-label="Personalize">✎</button>
-</header>
-
-<div class="title-wrap">
-  <h1 class="title" id="mainTitle">Happy Birthday</h1>
-  <p class="subtitle">A sky full of light, just for you</p>
-</div>
-
-<div class="card" id="wishCard">
-  <div class="card-inner">
-    <div class="card-emoji">🎂</div>
-    <h2 id="wishTitle">Make a wish</h2>
-    <p id="wishText">Close your eyes, count to three — the whole sky is listening.</p>
-    <button class="card-close" id="cardClose">BEAUTIFUL ✦</button>
-  </div>
-</div>
-
-<div class="sheet" id="nameSheet">
-  <div class="sheet-bg" data-close></div>
-  <div class="sheet-inner">
-    <h3>Who's the star tonight?</h3>
-    <input id="nameInput" maxlength="12" placeholder="Their name" autocomplete="off" spellcheck="false">
-    <button class="go" id="nameGo">WRITE IT IN THE SKY</button>
-  </div>
-</div>
-
-<footer class="dock">
-  <div class="dock-inner">
-    <button class="fbtn active" data-f="heart"><span class="ico">♥</span><span>HEART</span></button>
-    <button class="fbtn" data-f="text"><span class="ico">✎</span><span>NAME</span></button>
-    <button class="fbtn" data-f="cake"><span class="ico">🎂</span><span>CAKE</span></button>
-    <button class="fbtn" data-f="star"><span class="ico">✦</span><span>STAR</span></button>
-  </div>
-  <button class="cta" id="cta">MAKE A WISH ✦</button>
-</footer>
-
-<script>
-/* ============================================================
-   DRONE ART WISHES — cinematic canvas engine
-   ============================================================ */
-const scene  = document.getElementById('scene');
-const ctx    = scene.getContext('2d');
-const trailCv= document.createElement('canvas');
-const tctx   = trailCv.getContext('2d');
-const bg     = document.createElement('canvas');
-
-let W = 0, H = 0, DPR = 1;
-let twinkles = [], drones = [], sparks = [];
-let current = 'heart', userName = '';
-let lastT = performance.now();
-
-/* ---------------- helpers ---------------- */
-const rand  = (a,b)=>a+Math.random()*(b-a);
-const lerp  = (a,b,t)=>a+(b-a)*t;
-function shuffle(a){for(let i=a.length-1;i>0;i--){const j=(Math.random()*(i+1))|0;[a[i],a[j]]=[a[j],a[i]];}return a;}
-
-/* ---------------- sprite factory ---------------- */
-function makeSprite(hue){
-  const S = 64, c = document.createElement('canvas');
-  c.width = c.height = S;
-  const x = c.getContext('2d');
-  const g = x.createRadialGradient(S/2,S/2,0,S/2,S/2,S/2);
-  g.addColorStop(0.00,'rgba(255,255,255,1)');
-  g.addColorStop(0.13,`hsla(${hue},100%,78%,1)`);
-  g.addColorStop(0.34,`hsla(${hue},100%,62%,0.52)`);
-  g.addColorStop(0.62,`hsla(${hue},100%,55%,0.16)`);
-  g.addColorStop(1.00,`hsla(${hue},100%,50%,0)`);
-  x.fillStyle = g; x.fillRect(0,0,S,S);
-  return c;
-}
-const SPRITES = [];
-for(let i=0;i<12;i++) SPRITES.push(makeSprite(i*30));
-const hueToSprite = h => SPRITES[Math.round((((h%360)+360)%360)/30)%12];
-
-/* ============================================================
-   BACKGROUND
-   ============================================================ */
-function buildBg(){
-  bg.width  = Math.floor(W*DPR);
-  bg.height = Math.floor(H*DPR);
-  const g = bg.getContext('2d');
-  g.setTransform(DPR,0,0,DPR,0,0);
-
-  // deep sky gradient
-  const sky = g.createLinearGradient(0,0,0,H);
-  sky.addColorStop(0.00,'#04020c');
-  sky.addColorStop(0.28,'#0a0620');
-  sky.addColorStop(0.52,'#150a30');
-  sky.addColorStop(0.74,'#24103f');
-  sky.addColorStop(0.90,'#2f1038');
-  sky.addColorStop(1.00,'#0a0410');
-  g.fillStyle = sky;
-  g.fillRect(0,0,W,H);
-
-  // nebulae
-  const nebs = [
-    [W*0.18, H*0.24, W*0.85, 'rgba(112,44,222,0.30)'],
-    [W*0.88, H*0.16, W*0.70, 'rgba(255,60,150,0.17)'],
-    [W*0.50, H*0.80, W*1.05,'rgba(40,120,255,0.13)'],
-    [W*0.08, H*0.62, W*0.60,'rgba(0,220,200,0.08)'],
-    [W*0.72, H*0.52, W*0.65,'rgba(180,60,255,0.11)']
-  ];
-  for(const [x,y,r,c] of nebs){
-    const rg = g.createRadialGradient(x,y,0,x,y,r);
-    rg.addColorStop(0,c);
-    rg.addColorStop(1,'rgba(0,0,0,0)');
-    g.fillStyle = rg;
-    g.fillRect(0,0,W,H);
-  }
-
-  // horizon city glow
-  const hg = g.createRadialGradient(W/2,H*1.06,0,W/2,H*1.06,W*0.85);
-  hg.addColorStop(0,'rgba(255,90,160,0.20)');
-  hg.addColorStop(0.5,'rgba(120,60,255,0.09)');
-  hg.addColorStop(1,'rgba(0,0,0,0)');
-  g.fillStyle = hg;
-  g.fillRect(0,H*0.7,W,H*0.3);
-
-  // baked stars
-  const count = Math.round(W*H/5200);
-  for(let i=0;i<count;i++){
-    const x = Math.random()*W;
-    const y = Math.random()*H*0.94;
-    const r = Math.random()<0.9 ? rand(0.5,1.2) : rand(1.2,2.1);
-    const a = rand(0.15,0.85) * (1 - y/H*0.45);
-    const tint = Math.random()<0.25 ? '255,210,235' : (Math.random()<0.2 ? '190,225,255' : '255,255,255');
-    g.fillStyle = `rgba(${tint},${a})`;
-    g.beginPath();
-    g.arc(x,y,r,0,6.2832);
-    g.fill();
-  }
-}
-
-function buildTwinkles(){
-  twinkles = [];
-  const n = Math.round(W/14);
-  for(let i=0;i<n;i++){
-    twinkles.push({
-      x: Math.random()*W,
-      y: Math.random()*H*0.9,
-      r: rand(1.1,2.3),
-      sp: rand(0.4,1.6),
-      ph: rand(0,6.28)
-    });
-  }
-}
-
-/* ============================================================
-   FORMATIONS (normalised coordinates, spans ≈ [-1,1])
-   ============================================================ */
-function normalize(pts){
-  let minX=1e9,maxX=-1e9,minY=1e9,maxY=-1e9;
-  for(const p of pts){
-    if(p[0]<minX)minX=p[0]; if(p[0]>maxX)maxX=p[0];
-    if(p[1]<minY)minY=p[1]; if(p[1]>maxY)maxY=p[1];
-  }
-  const cx=(minX+maxX)/2, cy=(minY+maxY)/2;
-  const span = Math.max(maxX-minX, maxY-minY) || 1;
-  const s = 2/span;
-  return pts.map(p=>[(p[0]-cx)*s,(p[1]-cy)*s]);
-}
-
-function resample(pts, n){
-  if(pts.length < 2) return pts.slice();
-  const cum = [0];
-  for(let i=1;i<pts.length;i++){
-    cum.push(cum[i-1] + Math.hypot(pts[i][0]-pts[i-1][0], pts[i][1]-pts[i-1][1]));
-  }
-  const total = cum[cum.length-1];
-  if(total <= 0) return pts.slice(0,n);
-  const out = [];
-  let j = 0;
-  for(let i=0;i<n;i++){
-    const d = (i/n)*total;
-    while(j < cum.length-2 && cum[j+1] < d) j++;
-    const seg = (cum[j+1]-cum[j]) || 1;
-    const f = Math.min(1, Math.max(0,(d-cum[j])/seg));
-    out.push([ lerp(pts[j][0],pts[j+1][0],f), lerp(pts[j][1],pts[j+1][1],f) ]);
-  }
-  return out;
-}
-
-/* --- heart --- */
-function heartPoints(){
-  const raw = [], STEPS = 900;
-  for(let i=0;i<=STEPS;i++){
-    const t = (i/STEPS)*Math.PI*2;
-    const x = 16*Math.pow(Math.sin(t),3);
-    const y = 13*Math.cos(t) - 5*Math.cos(2*t) - 2*Math.cos(3*t) - Math.cos(4*t);
-    raw.push([x, -y]);
-  }
-  return normalize(resample(raw, 300));
-}
-
-/* --- star --- */
-function starPoints(){
-  const verts = [], spikes = 5;
-  for(let i=0;i<spikes*2;i++){
-    const a = -Math.PI/2 + i*Math.PI/spikes;
-    const rad = (i%2===0) ? 1 : 0.42;
-    verts.push([Math.cos(a)*rad, Math.sin(a)*rad]);
-  }
-  const raw = [];
-  for(let i=0;i<verts.length;i++){
-    const a = verts[i], b = verts[(i+1)%verts.length];
-    for(let k=0;k<26;k++){
-      const f = k/26;
-      raw.push([lerp(a[0],b[0],f), lerp(a[1],b[1],f)]);
+  <style>
+    /* ==========================================================================
+       LUXURY NIGHTTIME DRONE SHOW STYLESHEET (style.css)
+       ========================================================================== */
+    :root {
+      --bg-midnight: #05040a;
+      --bg-velvet: #140a24;
+      --champagne: #f5d78e;
+      --gold: #d4af37;
+      --gold-border: rgba(245, 215, 142, 0.25);
+      --gold-glow: rgba(212, 175, 55, 0.35);
+      --safe-bottom: env(safe-area-inset-bottom, 0px);
+      --safe-top: env(safe-area-inset-top, 0px);
     }
-  }
-  return normalize(resample(raw, 280));
-}
 
-/* --- primitives for cake --- */
-function rectPts(x0,y0,x1,y1,steps){
-  const out=[], w=x1-x0, h=y1-y0, per=2*(w+h);
-  for(let i=0;i<steps;i++){
-    let d=(i/steps)*per, x, y;
-    if(d<w){x=x0+d;y=y0;}
-    else if(d<w+h){x=x1;y=y0+(d-w);}
-    else if(d<2*w+h){x=x1-(d-w-h);y=y1;}
-    else {x=x0;y=y1-(d-2*w-h);}
-    out.push([x,y]);
-  }
-  return out;
-}
-function linePts(x0,y0,x1,y1,steps){
-  const out=[];
-  for(let i=0;i<steps;i++){const f=i/steps;out.push([lerp(x0,x1,f),lerp(y0,y1,f)]);}
-  return out;
-}
-function arcPts(cx,cy,rx,ry,a0,a1,steps){
-  const out=[];
-  for(let i=0;i<steps;i++){
-    const a=a0+(a1-a0)*(i/steps);
-    out.push([cx+Math.cos(a)*rx, cy+Math.sin(a)*ry]);
-  }
-  return out;
-}
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
 
-/* --- cake --- */
-function cakePoints(){
-  let p = [];
-  p = p.concat(arcPts(0, 0.90, 0.99, 0.15, 0, Math.PI*2, 52));      // plate
-  p = p.concat(rectPts(-0.70, 0.28, 0.70, 0.84, 46));               // bottom tier
-  p = p.concat(rectPts(-0.45,-0.16, 0.45, 0.22, 38));               // top tier
-  for(const cx of [-0.27, 0, 0.27]){                                // candles + flames
-    p = p.concat(linePts(cx, -0.56, cx, -0.20, 12));
-    p = p.concat(arcPts(cx, -0.66, 0.052, 0.088, 0, Math.PI*2, 9));
-  }
-  return normalize(resample(p, 260));
-}
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      min-height: 100%;
+      background-color: var(--bg-midnight);
+      color: #f8f5ee;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      overflow-x: hidden;
+    }
 
-/* --- text (pixel-sampled) --- */
-function textPoints(lines, count){
-  const S = 512;
-  const c = document.createElement('canvas');
-  c.width = c.height = S;
-  const x = c.getContext('2d');
-  x.fillStyle = '#fff';
-  x.textAlign = 'center';
-  x.textBaseline = 'middle';
+    /* Fullscreen Fixed 3D Sky Canvas */
+    #sky-canvas-container {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      background: radial-gradient(ellipse at 50% 25%, #190d2e 0%, #090614 55%, #05040a 100%);
+      overflow: hidden;
+    }
 
-  let fs = 220;
-  x.font = `900 ${fs}px Outfit, system-ui, sans-serif`;
-  let widest = 1;
-  for(const l of lines) widest = Math.max(widest, x.measureText(l).width);
+    #sky-canvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+      touch-action: pan-y;
+    }
 
-  const gap = 1.06;
-  const totalH = fs*gap*lines.length;
-  const k = Math.min((S*0.94)/widest, (S*0.94)/totalH);
-  fs *= k;
-  x.font = `900 ${fs}px Outfit, system-ui, sans-serif`;
+    body.cinema-mode #sky-canvas {
+      touch-action: none;
+    }
 
-  const startY = S/2 - (fs*gap*(lines.length-1))/2;
-  lines.forEach((l,i)=> x.fillText(l, S/2, startY + i*fs*gap));
+    /* Atmospheric Vignette & Horizon Glow */
+    .sky-atmosphere-overlay {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 1;
+      background:
+        radial-gradient(circle at 50% 85%, rgba(212, 175, 55, 0.08) 0%, transparent 55%),
+        radial-gradient(circle at 50% 50%, transparent 45%, rgba(5, 4, 10, 0.65) 100%);
+      transition: opacity 1.2s ease;
+    }
 
-  let data;
-  try { data = x.getImageData(0,0,S,S).data; } catch(e){ return heartPoints(); }
+    body.cinema-mode .sky-atmosphere-overlay {
+      background:
+        radial-gradient(circle at 50% 90%, rgba(212, 175, 55, 0.11) 0%, transparent 50%),
+        radial-gradient(circle at 50% 50%, transparent 55%, rgba(3, 2, 7, 0.72) 100%);
+    }
 
-  const pts = [];
-  const step = 3;
-  for(let yy=0; yy<S; yy+=step){
-    for(let xx=0; xx<S; xx+=step){
-      if(data[(yy*S+xx)*4+3] > 130){
-        pts.push([(xx-S/2)/(S/2), (yy-S/2)/(S/2)]);
+    /* Luxury Glassmorphism Panels */
+    .luxury-glass {
+      background: linear-gradient(145deg, rgba(20, 10, 36, 0.62) 0%, rgba(8, 6, 16, 0.78) 100%);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid var(--gold-border);
+      box-shadow:
+        0 20px 50px rgba(0, 0, 0, 0.6),
+        inset 0 1px 0 rgba(245, 215, 142, 0.18);
+    }
+
+    .luxury-glass-subtle {
+      background: rgba(12, 8, 22, 0.55);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(245, 215, 142, 0.18);
+    }
+
+    /* Champagne Gold Gradient Text & Buttons */
+    .gold-text-gradient {
+      background: linear-gradient(135deg, #fff5d6 0%, #f5d78e 40%, #d4af37 80%, #f5d78e 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .btn-champagne {
+      background: linear-gradient(135deg, #f8e2a2 0%, #e5be63 48%, #c79c2e 100%);
+      color: #0b0713;
+      border: 1px solid rgba(255, 248, 220, 0.65);
+      box-shadow:
+        0 10px 30px rgba(212, 175, 55, 0.32),
+        0 0 20px rgba(245, 215, 142, 0.22),
+        inset 0 1px 1px rgba(255, 255, 255, 0.75);
+      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease, filter 0.25s ease;
+    }
+
+    .btn-champagne:hover {
+      filter: brightness(1.06);
+      box-shadow:
+        0 14px 36px rgba(212, 175, 55, 0.48),
+        0 0 28px rgba(245, 215, 142, 0.36),
+        inset 0 1px 1px rgba(255, 255, 255, 0.85);
+    }
+
+    .btn-champagne:active {
+      transform: scale(0.97);
+    }
+
+    /* Animated Sparkle Pulse */
+    @keyframes sparklePulse {
+      0%, 100% {
+        transform: scale(1) rotate(0deg);
+        opacity: 0.92;
+      }
+      50% {
+        transform: scale(1.22) rotate(12deg);
+        opacity: 1;
       }
     }
-  }
-  if(!pts.length) return heartPoints();
 
-  shuffle(pts);
-  const out = [];
-  for(let i=0;i<count;i++) out.push(pts[i % pts.length]);
-  return normalize(out);
-}
-
-function currentLines(){
-  if(userName) return [userName.toUpperCase()];
-  return ['HAPPY','BIRTHDAY'];
-}
-
-/* ============================================================
-   DRONES
-   ============================================================ */
-class Drone{
-  constructor(i){
-    const a = Math.random()*Math.PI*2;
-    const r = Math.max(W,H)*(0.55 + Math.random()*0.6);
-    this.x = W/2 + Math.cos(a)*r;
-    this.y = H*0.44 + Math.sin(a)*r;
-    this.tx = this.x; this.ty = this.y;
-    this.vx = 0; this.vy = 0;
-    this.k    = rand(0.013, 0.024);
-    this.damp = rand(0.895, 0.935);
-    this.ph   = rand(0, Math.PI*2);
-    this.ws   = rand(0.7, 1.7);
-    this.sprite = SPRITES[i % 12];
-  }
-  update(dt, t){
-    const wobX = Math.sin(t*0.0016*this.ws + this.ph) * 1.7;
-    const wobY = Math.cos(t*0.0013*this.ws + this.ph*1.7) * 1.7;
-    const dx = (this.tx + wobX) - this.x;
-    const dy = (this.ty + wobY) - this.y;
-    this.vx = (this.vx + dx*this.k*dt) * Math.pow(this.damp, dt);
-    this.vy = (this.vy + dy*this.k*dt) * Math.pow(this.damp, dt);
-    this.x += this.vx*dt;
-    this.y += this.vy*dt;
-  }
-}
-
-/* ============================================================
-   FORMATION ASSEMBLY
-   ============================================================ */
-function getPoints(name){
-  const N = drones.length || 180;
-  switch(name){
-    case 'heart': return heartPoints();
-    case 'star':  return starPoints();
-    case 'cake':  return cakePoints();
-    case 'text':  return textPoints(currentLines(), Math.max(N*2, 400));
-    default:      return heartPoints();
-  }
-}
-
-function setFormation(name, silent){
-  current = name;
-  document.querySelectorAll('.fbtn').forEach(b=>{
-    b.classList.toggle('active', b.dataset.f === name);
-  });
-
-  const pts = getPoints(name);
-  if(!pts.length || !drones.length) return;
-
-  const N   = drones.length;
-  const S   = Math.min(W*0.385, H*0.215);
-  const cx  = W/2;
-  const cy  = H*0.44;
-
-  // build exactly N targets
-  const pool = shuffle(pts.slice());
-  const tgts = [];
-  for(let i=0;i<N;i++){
-    let p;
-    if(i < pool.length){
-      p = pool[i];
-    }else{
-      const q = pool[i % pool.length];
-      const a = Math.random()*Math.PI*2, r = Math.random()*0.035;
-      p = [q[0]+Math.cos(a)*r, q[1]+Math.sin(a)*r];
+    .sparkle-anim {
+      display: inline-block;
+      animation: sparklePulse 2.4s ease-in-out infinite;
     }
-    tgts.push({
-      x: cx + p[0]*S,
-      y: cy + p[1]*S,
-      nx: p[0]
-    });
-  }
 
-  // angular matching = graceful, non-crossing flight paths
-  const dr = drones.map(d=>({d, a: Math.atan2(d.y-cy, d.x-cx)}));
-  dr.sort((p,q)=>p.a-q.a);
-  const tg = tgts.map(t=>({t, a: Math.atan2(t.y-cy, t.x-cx)}));
-  tg.sort((p,q)=>p.a-q.a);
-
-  for(let i=0;i<N;i++){
-    const d = dr[i].d, t = tg[i].t;
-    d.tx = t.x;
-    d.ty = t.y;
-    const hue = 288 + t.nx*62;           // 226 (blue) → 350 (pink)
-    d.sprite = hueToSprite(hue);
-    if(!silent){
-      d.vx += (Math.random()-0.5)*1.4;
-      d.vy += (Math.random()-0.5)*1.4;
+    /* Subtle Shimmer Sweep on CTA */
+    @keyframes shimmerSweep {
+      0% { transform: translateX(-140%) skewX(-20deg); }
+      60%, 100% { transform: translateX(240%) skewX(-20deg); }
     }
-  }
-}
 
-/* ============================================================
-   SPARKS
-   ============================================================ */
-function burst(x, y, n, power){
-  for(let i=0;i<n;i++){
-    const a = Math.random()*Math.PI*2;
-    const sp = rand(0.8, power);
-    sparks.push({
-      x, y,
-      vx: Math.cos(a)*sp,
-      vy: Math.sin(a)*sp,
-      life: 1,
-      sprite: hueToSprite(rand(220, 355)),
-      size: rand(0.7, 1.5)
-    });
-  }
-  if(sparks.length > 420) sparks.splice(0, sparks.length-420);
-}
+    .cta-shimmer {
+      position: relative;
+      overflow: hidden;
+    }
 
-/* ============================================================
-   RESIZE
-   ============================================================ */
-function resize(){
-  DPR = Math.min(window.devicePixelRatio || 1, 2);
-  W = window.innerWidth;
-  H = window.innerHeight;
+    .cta-shimmer::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 45%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.45), transparent);
+      animation: shimmerSweep 4s infinite;
+      pointer-events: none;
+    }
 
-  scene.width  = Math.floor(W*DPR);
-  scene.height = Math.floor(H*DPR);
-  trailCv.width  = Math.floor(W*DPR);
-  trailCv.height = Math.floor(H*DPR);
+    /* Cinema Mode Transitions */
+    #main-site-content {
+      position: relative;
+      z-index: 10;
+      padding-bottom: calc(108px + var(--safe-bottom));
+      transition: opacity 0.85s ease, transform 0.85s ease, visibility 0.85s;
+    }
 
-  ctx.setTransform(DPR,0,0,DPR,0,0);
-  tctx.setTransform(DPR,0,0,DPR,0,0);
-  tctx.clearRect(0,0,W,H);
+    body.cinema-mode #main-site-content {
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(16px);
+      visibility: hidden;
+    }
 
-  buildBg();
-  buildTwinkles();
+    /* Fixed Bottom Mobile CTA Bar */
+    #mobile-fixed-cta {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 30;
+      padding: 12px 16px calc(14px + var(--safe-bottom)) 16px;
+      background: linear-gradient(to top, rgba(5, 4, 10, 0.96) 55%, rgba(5, 4, 10, 0.72) 85%, transparent 100%);
+      transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.5s ease;
+    }
 
-  // rebuild drone fleet for the new viewport
-  const N = W < 480 ? 168 : (W < 900 ? 210 : 260);
-  if(drones.length !== N){
-    drones = [];
-    for(let i=0;i<N;i++) drones.push(new Drone(i));
-    setFormation(current, true);
-  }else{
-    setFormation(current, true);
-  }
-}
+    body.cinema-mode #mobile-fixed-cta {
+      transform: translateY(120%);
+      opacity: 0;
+      pointer-events: none;
+    }
 
-/* ============================================================
-   LOOP
-   ============================================================ */
-function update(dt, now){
-  for(const d of drones) d.update(dt, now);
+    /* Cinema HUD Overlay */
+    #cinema-hud {
+      position: fixed;
+      inset: 0;
+      z-index: 40;
+      pointer-events: none;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.8s ease, visibility 0.8s ease;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: calc(16px + var(--safe-top)) 18px calc(24px + var(--safe-bottom)) 18px;
+    }
 
-  for(let i=sparks.length-1;i>=0;i--){
-    const s = sparks[i];
-    s.x += s.vx*dt;
-    s.y += s.vy*dt;
-    s.vx *= Math.pow(0.955, dt);
-    s.vy *= Math.pow(0.955, dt);
-    s.vy += 0.012*dt;
-    s.life -= 0.0105*dt;
-    if(s.life <= 0) sparks.splice(i,1);
-  }
-}
+    body.cinema-mode #cinema-hud {
+      opacity: 1;
+      visibility: visible;
+    }
 
-function draw(now){
-  /* --- sky --- */
-  ctx.globalCompositeOperation = 'source-over';
-  ctx.globalAlpha = 1;
-  ctx.drawImage(bg, 0, 0, W, H);
+    #cinema-hud .interactive-hud {
+      pointer-events: auto;
+    }
 
-  /* --- twinkling stars --- */
-  ctx.globalCompositeOperation = 'lighter';
-  for(const s of twinkles){
-    const a = 0.18 + 0.82*Math.abs(Math.sin(now*0.0011*s.sp + s.ph));
-    ctx.fillStyle = `rgba(198,220,255,${a*0.75})`;
-    ctx.fillRect(s.x, s.y, s.r, s.r);
-  }
+    /* Cinematic Caption Typography Glow */
+    .cinema-caption-glow {
+      text-shadow:
+        0 2px 18px rgba(5, 4, 10, 0.95),
+        0 0 32px rgba(245, 215, 142, 0.38);
+    }
 
-  /* --- fade the light-trail buffer --- */
-  tctx.globalCompositeOperation = 'destination-out';
-  tctx.globalAlpha = 1;
-  tctx.fillStyle = 'rgba(0,0,0,0.105)';
-  tctx.fillRect(0,0,W,H);
+    /* Custom Form Inputs */
+    .luxury-input {
+      background: rgba(6, 4, 14, 0.72);
+      border: 1px solid rgba(245, 215, 142, 0.24);
+      color: #fffaf0;
+      transition: border-color 0.25s ease, box-shadow 0.25s ease;
+    }
 
-  /* --- deposit trails --- */
-  tctx.globalCompositeOperation = 'lighter';
-  tctx.globalAlpha = 0.52;
-  for(const d of drones){
-    const s = 14;
-    tctx.drawImage(d.sprite, d.x - s/2, d.y - s/2, s, s);
-  }
-  for(const sp of sparks){
-    const s = 6 + 16*sp.size*sp.life;
-    tctx.globalAlpha = Math.min(1, sp.life) * 0.75;
-    tctx.drawImage(sp.sprite, sp.x - s/2, sp.y - s/2, s, s);
-  }
-  tctx.globalAlpha = 1;
+    .luxury-input:focus {
+      outline: none;
+      border-color: #f5d78e;
+      box-shadow: 0 0 0 3px rgba(245, 215, 142, 0.14);
+    }
 
-  /* --- composite trails --- */
-  ctx.globalCompositeOperation = 'lighter';
-  ctx.drawImage(trailCv, 0, 0, W, H);
+    /* Reduced Motion Support */
+    @media (prefers-reduced-motion: reduce) {
+      .sparkle-anim, .cta-shimmer::after {
+        animation: none !important;
+      }
+      * {
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-amber-300/30 selection:text-amber-100">
 
-  /* --- bright drone cores --- */
-  for(const d of drones){
-    const s = 6;
-    ctx.drawImage(d.sprite, d.x - s/2, d.y - s/2, s, s);
-  }
+  <!-- ========================================================================
+       3D NIGHT SKY & DRONE SWARM CANVAS LAYER
+       ======================================================================== -->
+  <div id="sky-canvas-container" aria-hidden="true">
+    <canvas id="sky-canvas"></canvas>
+    <!-- Graceful WebGL Fallback Container -->
+    <div id="webgl-fallback" class="hidden absolute inset-0 flex flex-col items-center justify-center p-6 text-center bg-gradient-to-b from-[#140a24] to-[#05040a]">
+      <div class="luxury-glass rounded-3xl p-8 max-w-md">
+        <p class="text-xs uppercase tracking-[0.28em] text-champagne/80 mb-3">Celestial Tribute</p>
+        <h2 class="font-serif text-4xl gold-text-gradient font-semibold mb-3">Happy Birthday, <span class="js-recipient-name">HARI</span></h2>
+        <p class="text-sm text-amber-100/80 leading-relaxed mb-4 js-personal-message">You are my world, today and always.</p>
+        <p class="text-xs text-amber-200/50">3D hardware acceleration is unavailable on this browser, so we are displaying the luminous tribute card.</p>
+      </div>
+    </div>
+  </div>
 
-  ctx.globalCompositeOperation = 'source-over';
-}
+  <div class="sky-atmosphere-overlay" aria-hidden="true"></div>
 
-function frame(now){
-  let dt = (now - lastT) / 16.667;
-  lastT = now;
-  if(!isFinite(dt) || dt <= 0) dt = 1;
-  dt = Math.min(dt, 2.5);
+  <!-- ========================================================================
+       FLOATING TOP UTILITY BAR (SOUND + SOURCE CODE / README)
+       ======================================================================== -->
+  <header id="landing-header" class="fixed top-0 left-0 right-0 z-20 flex items-center justify-between px-4 sm:px-8 pt-4 pb-2 pointer-events-none transition-opacity duration-500">
+    <div class="pointer-events-auto luxury-glass-subtle rounded-full px-3.5 py-1.5 flex items-center gap-2">
+      <span class="w-2 h-2 rounded-full bg-amber-300 animate-pulse"></span>
+      <span class="text-[11px] uppercase tracking-[0.22em] text-champagne/90 font-medium">Sky Show • <span class="js-recipient-name">HARI</span></span>
+    </div>
 
-  update(dt, now);
-  draw(now);
-  requestAnimationFrame(frame);
-}
+    <div class="pointer-events-auto flex items-center gap-2">
+      <button
+        id="btn-source-modal"
+        type="button"
+        aria-label="View Project Architecture & README"
+        class="luxury-glass-subtle hover:border-amber-300/50 text-champagne/90 rounded-full px-3 py-1.5 text-xs font-medium tracking-wide transition flex items-center gap-1.5"
+      >
+        <svg class="w-3.5 h-3.5 text-amber-300" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M17.25 6.75L22.5 12l-5.25 5.25m-10.5 0L1.5 12l5.25-5.25m7.5-3l-4.5 16.5" />
+        </svg>
+        <span class="hidden sm:inline">README &amp; Specs</span>
+      </button>
 
-/* ============================================================
-   UI WIRING
-   ============================================================ */
-const wishCard  = document.getElementById('wishCard');
-const nameSheet = document.getElementById('nameSheet');
-const nameInput = document.getElementById('nameInput');
-const mainTitle = document.getElementById('mainTitle');
+      <button
+        id="btn-audio-toggle-landing"
+        type="button"
+        aria-label="Toggle Ambient Music"
+        class="luxury-glass-subtle hover:border-amber-300/50 text-champagne rounded-full p-2.5 transition flex items-center justify-center"
+      >
+        <svg class="icon-sound-off w-4 h-4 text-champagne/80" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M17.25 9.75L19.5 12m0 0l2.25 2.25M19.5 12l2.25-2.25M19.5 12l-2.25 2.25m-10.5-6l4.72-4.72a.75.75 0 011.28.531V19.94a.75.75 0 01-1.28.53l-4.72-4.72H4.51c-.88 0-1.704-.506-1.938-1.354A9.01 9.01 0 012.25 12c0-.83.112-1.633.322-2.395C2.806 8.757 3.63 8.25 4.51 8.25H6.75z" />
+        </svg>
+        <svg class="icon-sound-on hidden w-4 h-4 text-amber-300" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M19.114 5.636a9 9 0 010 12.728M16.463 8.288a5.25 5.25 0 010 7.424M6.75 8.25l4.72-4.72a.75.75 0 011.28.53v15.88a.75.75 0 01-1.28.53l-4.72-4.72H4.51c-.88 0-1.704-.507-1.938-1.354A9.01 9.01 0 012.25 12c0-.83.112-1.633.322-2.396C2.806 8.756 3.63 8.25 4.51 8.25H6.75z" />
+        </svg>
+      </button>
+    </div>
+  </header>
 
-document.querySelectorAll('.fbtn').forEach(btn=>{
-  btn.addEventListener('click', ()=>{
-    setFormation(btn.dataset.f);
-    burst(W/2, H*0.44, 26, 4.5);
-    if(navigator.vibrate) navigator.vibrate(8);
-  });
-});
+  <!-- ========================================================================
+       MAIN SCROLLABLE LUXURY LANDING EXPERIENCE
+       ======================================================================== -->
+  <main id="main-site-content">
 
-document.getElementById('cta').addEventListener('click', ()=>{
-  burst(W/2, H*0.44, 110, 9);
-  setTimeout(()=>burst(W/2, H*0.44, 60, 6), 140);
-  document.getElementById('wishTitle').textContent =
-    userName ? `Happy Birthday, ${userName}!` : 'Make a wish';
-  wishCard.classList.add('show');
-  if(navigator.vibrate) navigator.vibrate([10,40,14]);
-});
+    <!-- HERO SECTION (FULL VIEWPORT) -->
+    <section class="min-h-[100svh] flex flex-col justify-between items-center text-center px-5 pt-20 pb-8 max-w-2xl mx-auto">
+      <div class="mt-4 sm:mt-8">
+        <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full luxury-glass-subtle mb-5">
+          <span class="text-amber-300 text-xs">✦</span>
+          <span class="text-[11px] uppercase tracking-[0.28em] text-champagne/90 font-medium">Private Aerial Light Show</span>
+          <span class="text-amber-300 text-xs">✦</span>
+        </div>
+      </div>
 
-document.getElementById('cardClose').addEventListener('click', ()=>{
-  wishCard.classList.remove('show');
-});
+      <!-- Centerpiece Glass Card -->
+      <div id="hero-card" class="luxury-glass rounded-3xl p-7 sm:p-10 w-full my-auto relative overflow-hidden">
+        <!-- Subtle top gold accent line -->
+        <div class="absolute top-0 left-1/2 -translate-x-1/2 w-2/3 h-[1px] bg-gradient-to-r from-transparent via-amber-200/80 to-transparent"></div>
 
-document.getElementById('editName').addEventListener('click', ()=>{
-  nameInput.value = userName;
-  nameSheet.classList.add('show');
-  setTimeout(()=>nameInput.focus(), 260);
-});
-document.querySelector('[data-close]').addEventListener('click', ()=>{
-  nameSheet.classList.remove('show');
-  nameInput.blur();
-});
+        <p class="text-[11px] sm:text-xs uppercase tracking-[0.32em] text-champagne/80 font-medium mb-3">
+          Dedicated To <span class="text-amber-200 font-semibold js-recipient-name">HARI</span>
+        </p>
 
-document.getElementById('nameGo').addEventListener('click', commitName);
-nameInput.addEventListener('keydown', e=>{ if(e.key === 'Enter') commitName(); });
+        <h1 class="font-serif text-[2.35rem] sm:text-5xl md:text-6xl leading-[1.08] font-semibold tracking-tight gold-text-gradient mb-4">
+          TONIGHT, THE SKY BELONGS TO YOU
+        </h1>
 
-function commitName(){
-  const v = nameInput.value.trim().slice(0,12);
-  userName = v;
-  nameSheet.classList.remove('show');
-  nameInput.blur();
+        <p class="font-serif italic text-xl sm:text-2xl text-amber-100/90 mb-6">
+          A magical surprise is waiting...
+        </p>
 
-  mainTitle.textContent = v ? `Happy Birthday, ${v}` : 'Happy Birthday';
-  setFormation('text');
-  burst(W/2, H*0.44, 70, 7);
-  if(navigator.vibrate) navigator.vibrate(12);
-}
+        <p class="text-xs sm:text-sm text-amber-100/65 max-w-md mx-auto leading-relaxed mb-8">
+          1,000 synchronized champagne-gold drones are poised on the horizon, ready to illuminate the night sky exclusively for <span class="text-champagne font-medium js-recipient-name">HARI</span>.
+        </p>
 
-/* tap-anywhere sparkles */
-scene.addEventListener('pointerdown', e=>{
-  burst(e.clientX, e.clientY, 18, 5);
-});
+        <!-- Primary Hero CTA -->
+        <button
+          type="button"
+          class="js-start-show-btn btn-champagne cta-shimmer w-full sm:w-auto sm:min-w-[280px] rounded-2xl px-8 py-4 font-semibold text-sm sm:text-base tracking-[0.14em] uppercase inline-flex items-center justify-center gap-2.5 cursor-pointer"
+        >
+          <span class="sparkle-anim text-base">✨</span>
+          <span>START THE SHOW</span>
+        </button>
 
-/* ============================================================
-   BOOT
-   ============================================================ */
-window.addEventListener('resize', ()=>{ clearTimeout(window.__rt); window.__rt = setTimeout(resize, 140); });
-window.addEventListener('orientationchange', ()=>setTimeout(resize, 260));
-document.addEventListener('visibilitychange', ()=>{ lastT = performance.now(); });
+        <div class="mt-5 flex items-center justify-center gap-4 text-[11px] text-champagne/60 tracking-wider uppercase">
+          <span>3D Volumetric Swarm</span>
+          <span>•</span>
+          <span>5-Act Choreography</span>
+        </div>
+      </div>
 
-resize();
-requestAnimationFrame(frame);
+      <!-- Scroll Cue -->
+      <div class="pt-6 pb-2 flex flex-col items-center gap-1.5 opacity-75">
+        <span class="text-[10px] uppercase tracking-[0.26em] text-champagne/75">Scroll to Personalise</span>
+        <svg class="w-4 h-4 text-champagne animate-bounce" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5" />
+        </svg>
+      </div>
+    </section>
 
-/* re-render text formation once webfonts are ready */
-if(document.fonts && document.fonts.ready){
-  document.fonts.ready.then(()=>{
-    if(current === 'text') setFormation('text', true);
-  });
-}
+    <!-- SECTION 2: 5-ACT CHOREOGRAPHY PREVIEW -->
+    <section class="px-5 py-10 max-w-2xl mx-auto">
+      <div class="text-center mb-7">
+        <p class="text-[11px] uppercase tracking-[0.28em] text-champagne/75 mb-2">Flight Choreography</p>
+        <h2 class="font-serif text-3xl sm:text-4xl gold-text-gradient font-semibold">Five Moments Written in Starlight</h2>
+      </div>
 
-/* welcome burst */
-setTimeout(()=>burst(W/2, H*0.44, 70, 7.5), 900);
-</script>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+        <div class="luxury-glass-subtle rounded-2xl p-5 flex items-start gap-4">
+          <span class="font-serif text-2xl text-amber-300/90 font-semibold leading-none mt-0.5">01</span>
+          <div>
+            <h3 class="text-sm font-semibold text-amber-100 tracking-wide">Celestial Ascent</h3>
+            <p class="text-xs text-amber-100/65 mt-1 leading-relaxed">A thousand golden lights ignite one by one and rise smoothly into the midnight canopy.</p>
+          </div>
+        </div>
+
+        <div class="luxury-glass-subtle rounded-2xl p-5 flex items-start gap-4">
+          <span class="font-serif text-2xl text-amber-300/90 font-semibold leading-none mt-0.5">02</span>
+          <div>
+            <h3 class="text-sm font-semibold text-amber-100 tracking-wide">The Beating Heart</h3>
+            <p class="text-xs text-amber-100/65 mt-1 leading-relaxed">Drones sculpt a massive, three-dimensional pulsing heart glowing with warm champagne light.</p>
+          </div>
+        </div>
+
+        <div class="luxury-glass-subtle rounded-2xl p-5 flex items-start gap-4">
+          <span class="font-serif text-2xl text-amber-300/90 font-semibold leading-none mt-0.5">03</span>
+          <div>
+            <h3 class="text-sm font-semibold text-amber-100 tracking-wide">Declaration in the Sky</h3>
+            <p class="text-xs text-amber-100/65 mt-1 leading-relaxed">Precision aerial typography spells <span class="text-champagne">“I LOVE YOU”</span> across the heavens.</p>
+          </div>
+        </div>
+
+        <div class="luxury-glass-subtle rounded-2xl p-5 flex items-start gap-4">
+          <span class="font-serif text-2xl text-amber-300/90 font-semibold leading-none mt-0.5">04</span>
+          <div>
+            <h3 class="text-sm font-semibold text-amber-100 tracking-wide">Dedicated to <span class="js-recipient-name">HARI</span></h3>
+            <p class="text-xs text-amber-100/65 mt-1 leading-relaxed">Your name illuminates the sky above a floating golden heart, followed by a grand fireworks finale.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 3: PERSONALISATION GENERATOR -->
+    <section id="personalise-section" class="px-5 py-8 max-w-2xl mx-auto">
+      <div class="luxury-glass rounded-3xl p-6 sm:p-8 relative overflow-hidden">
+        <div class="absolute top-0 left-1/2 -translate-x-1/2 w-1/2 h-[1px] bg-gradient-to-r from-transparent via-amber-300/70 to-transparent"></div>
+
+        <div class="text-center mb-6">
+          <p class="text-[11px] uppercase tracking-[0.28em] text-champagne/80 mb-1.5">Bespoke Sky Dedication</p>
+          <h2 class="font-serif text-3xl sm:text-4xl gold-text-gradient font-semibold">Personalise the Drone Show</h2>
+          <p class="text-xs sm:text-sm text-amber-100/65 mt-2">
+            Customise the name and romantic dedication. Every drone in the 3D fleet dynamically recalculates its flight coordinates.
+          </p>
+        </div>
+
+        <form id="personalise-form" class="space-y-4">
+          <div>
+            <label for="input-name" class="block text-xs uppercase tracking-[0.18em] text-champagne/90 mb-2 font-medium">
+              Birthday Person's Name
+            </label>
+            <input
+              id="input-name"
+              type="text"
+              maxlength="14"
+              value="HARI"
+              placeholder="e.g. HARI"
+              class="luxury-input w-full rounded-xl px-4 py-3 text-sm sm:text-base font-medium tracking-wider uppercase"
+            />
+          </div>
+
+          <div>
+            <label for="input-title" class="block text-xs uppercase tracking-[0.18em] text-champagne/90 mb-2 font-medium">
+              Romantic Subtitle / Title
+            </label>
+            <input
+              id="input-title"
+              type="text"
+              maxlength="36"
+              value="MY FAVOURITE PERSON"
+              placeholder="e.g. MY FAVOURITE PERSON"
+              class="luxury-input w-full rounded-xl px-4 py-3 text-sm sm:text-base"
+            />
+          </div>
+
+          <div>
+            <label for="input-message" class="block text-xs uppercase tracking-[0.18em] text-champagne/90 mb-2 font-medium">
+              Finale Personal Note
+            </label>
+            <textarea
+              id="input-message"
+              rows="2"
+              maxlength="110"
+              placeholder="Write a heartfelt birthday wish..."
+              class="luxury-input w-full rounded-xl px-4 py-3 text-sm sm:text-base resize-none"
+            >You are my world, today and always.</textarea>
+          </div>
+
+          <div class="pt-2 flex flex-col sm:flex-row gap-3">
+            <button
+              type="submit"
+              class="flex-1 rounded-xl px-5 py-3.5 bg-amber-300/15 hover:bg-amber-300/25 border border-amber-300/40 text-champagne font-semibold text-xs sm:text-sm uppercase tracking-[0.15em] transition cursor-pointer"
+            >
+              ✦ Apply &amp; Launch Show
+            </button>
+
+            <button
+              id="btn-share-link"
+              type="button"
+              class="flex-1 rounded-xl px-5 py-3.5 luxury-glass-subtle hover:border-amber-300/50 text-amber-100 font-medium text-xs sm:text-sm uppercase tracking-[0.14em] transition flex items-center justify-center gap-2 cursor-pointer"
+            >
+              <svg class="w-4 h-4 text-amber-300" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M7.217 10.907a2.25 2.25 0 100 2.186m0-2.186c.18.324.283.696.283 1.093s-.103.77-.283 1.093m0-2.186l9.566-5.314m-9.566 7.5l9.566 5.314m0 0a2.25 2.25 0 103.935 2.186 2.25 2.25 0 00-3.935-2.186zm0-12.814a2.25 2.25 0 103.933-2.185 2.25 2.25 0 00-3.933 2.185z" />
+              </svg>
+              <span>Copy Shareable Link</span>
+            </button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="px-5 pt-4 pb-8 text-center max-w-2xl mx-auto">
+      <p class="font-serif italic text-base text-champagne/70">Crafted in Starlight &amp; Champagne Gold</p>
+      <p class="text-[11px] text-amber-100/40 mt-1 tracking-wider uppercase">Real-Time Three.js Aerial Choreography</p>
+    </footer>
+  </main>
+
+  <!-- ========================================================================
+       MANDATORY FIXED BOTTOM MOBILE CTA BAR
+       ======================================================================== -->
+  <div id="mobile-fixed-cta">
+    <div class="max-w-lg mx-auto">
+      <button
+        type="button"
+        aria-label="Start the Romantic Drone Show"
+        class="js-start-show-btn btn-champagne cta-shimmer w-full rounded-2xl py-3.5 px-5 flex items-center justify-between cursor-pointer"
+      >
+        <div class="flex items-center gap-3 text-left">
+          <span class="w-9 h-9 rounded-xl bg-black/15 flex items-center justify-center text-lg shrink-0">
+            <span class="sparkle-anim">✨</span>
+          </span>
+          <div>
+            <div class="font-bold text-[13px] sm:text-sm tracking-[0.12em] uppercase leading-tight text-[#0a0612]">
+              START THE ROMANTIC SHOW
+            </div>
+            <div class="text-[11px] font-medium text-[#1b122c]/85 mt-0.5">
+              Tap to light up the sky
+            </div>
+          </div>
+        </div>
+
+        <div class="w-8 h-8 rounded-full bg-black/15 flex items-center justify-center shrink-0">
+          <svg class="w-4 h-4 text-[#0a0612]" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M5.25 5.653c0-.856.917-1.398 1.667-.986l11.54 6.348a1.125 1.125 0 010 1.971l-11.54 6.347a1.125 1.125 0 01-1.667-.985V5.653z" />
+          </svg>
+        </div>
+      </button>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       FULL-SCREEN IMMERSIVE CINEMA HUD (ACTIVE DURING SHOW)
+       ======================================================================== -->
+  <div id="cinema-hud" aria-live="polite">
+    <!-- Top Controls Row -->
+    <div class="flex items-center justify-between gap-3 max-w-4xl w-full mx-auto">
+      <div class="luxury-glass-subtle rounded-full px-3.5 py-1.5 flex items-center gap-2">
+        <span id="hud-act-badge" class="text-[10px] sm:text-xs uppercase tracking-[0.24em] text-champagne font-semibold">
+          ACT I • ASCENT
+        </span>
+      </div>
+
+      <div class="interactive-hud flex items-center gap-2">
+        <button
+          id="btn-audio-toggle-cinema"
+          type="button"
+          aria-label="Toggle Show Audio"
+          class="luxury-glass-subtle hover:border-amber-300/60 text-champagne rounded-full p-2.5 transition cursor-pointer"
+        >
+          <svg class="icon-sound-off w-4 h-4 text-champagne/80" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M17.25 9.75L19.5 12m0 0l2.25 2.25M19.5 12l2.25-2.25M19.5 12l-2.25 2.25m-10.5-6l4.72-4.72a.75.75 0 011.28.531V19.94a.75.75 0 01-1.28.53l-4.72-4.72H4.51c-.88 0-1.704-.506-1.938-1.354A9.01 9.01 0 012.25 12c0-.83.112-1.633.322-2.395C2.806 8.757 3.63 8.25 4.51 8.25H6.75z" />
+          </svg>
+          <svg class="icon-sound-on hidden w-4 h-4 text-amber-300" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M19.114 5.636a9 9 0 010 12.728M16.463 8.288a5.25 5.25 0 010 7.424M6.75 8.25l4.72-4.72a.75.75 0 011.28.53v15.88a.75.75 0 01-1.28.53l-4.72-4.72H4.51c-.88 0-1.704-.507-1.938-1.354A9.01 9.01 0 012.25 12c0-.83.112-1.633.322-2.396C2.806 8.756 3.63 8.25 4.51 8.25H6.75z" />
+          </svg>
+        </button>
+
+        <button
+          id="btn-exit-show"
+          type="button"
+          class="luxury-glass-subtle hover:border-amber-300/60 text-amber-100 rounded-full px-4 py-2 text-xs font-medium tracking-[0.15em] uppercase transition flex items-center gap-1.5 cursor-pointer"
+        >
+          <span>✕</span>
+          <span>Exit Show</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Bottom Cinematic Subtitles & Timeline Progress -->
+    <div class="max-w-2xl w-full mx-auto text-center space-y-4">
+      <div id="cinema-caption-box" class="px-3 transition-all duration-700">
+        <p id="cinema-kicker" class="text-[11px] sm:text-xs uppercase tracking-[0.34em] text-champagne/90 font-semibold mb-1.5 cinema-caption-glow">
+          1,000 DRONES TAKING FLIGHT
+        </p>
+        <h2 id="cinema-headline" class="font-serif text-3xl sm:text-5xl md:text-[3.25rem] font-semibold leading-tight gold-text-gradient cinema-caption-glow">
+          Look Up At The Night Sky...
+        </h2>
+        <p id="cinema-submessage" class="text-xs sm:text-sm text-amber-100/85 max-w-md mx-auto mt-2 leading-relaxed cinema-caption-glow hidden">
+          You are my world, today and always.
+        </p>
+      </div>
+
+      <!-- Replay Action (Shown at Finale) -->
+      <div id="finale-actions" class="interactive-hud hidden pt-1 flex items-center justify-center gap-3">
+        <button
+          id="btn-replay-show"
+          type="button"
+          class="btn-champagne rounded-full px-6 py-2.5 text-xs font-bold uppercase tracking-[0.16em] inline-flex items-center gap-2 cursor-pointer"
+        >
+          <span>↻ Replay Show</span>
+        </button>
+        <button
+          id="btn-share-finale"
+          type="button"
+          class="luxury-glass-subtle hover:border-amber-300/60 text-champagne rounded-full px-5 py-2.5 text-xs font-semibold uppercase tracking-[0.14em] cursor-pointer"
+        >
+          Share Link
+        </button>
+      </div>
+
+      <!-- Scene Progress Indicators (Interactive Jump Pills) -->
+      <div class="interactive-hud flex items-center justify-center gap-2 pt-1">
+        <button type="button" data-scene="0" class="scene-dot h-1.5 w-8 rounded-full bg-amber-300 transition-all cursor-pointer" aria-label="Scene 1: Takeoff"></button>
+        <button type="button" data-scene="1" class="scene-dot h-1.5 w-8 rounded-full bg-white/25 hover:bg-white/45 transition-all cursor-pointer" aria-label="Scene 2: Romantic Heart"></button>
+        <button type="button" data-scene="2" class="scene-dot h-1.5 w-8 rounded-full bg-white/25 hover:bg-white/45 transition-all cursor-pointer" aria-label="Scene 3: I Love You"></button>
+        <button type="button" data-scene="3" class="scene-dot h-1.5 w-8 rounded-full bg-white/25 hover:bg-white/45 transition-all cursor-pointer" aria-label="Scene 4: Personalised Name"></button>
+        <button type="button" data-scene="4" class="scene-dot h-1.5 w-8 rounded-full bg-white/25 hover:bg-white/45 transition-all cursor-pointer" aria-label="Scene 5: Grand Finale"></button>
+      </div>
+
+      <p class="text-[10px] uppercase tracking-[0.22em] text-amber-100/45">
+        Drag sky gently to look around
+      </p>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       TOAST NOTIFICATION BANNER
+       ======================================================================== -->
+  <div
+    id="toast-banner"
+    role="status"
+    class="fixed top-16 left-1/2 -translate-x-1/2 z-50 luxury-glass rounded-full px-5 py-2.5 text-xs sm:text-sm text-champagne font-medium tracking-wide opacity-0 pointer-events-none transition-all duration-300 -translate-y-2 shadow-2xl"
+  >
+    Link copied to clipboard!
+  </div>
+
+  <!-- ========================================================================
+       README & ARCHITECTURE MODAL
+       ======================================================================== -->
+  <div
+    id="source-modal"
+    class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-md"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="modal-readme-title"
+  >
+    <div class="luxury-glass rounded-3xl max-w-xl w-full max-h-[82vh] flex flex-col overflow-hidden">
+      <div class="flex items-center justify-between px-6 py-4 border-b border-amber-200/15">
+        <h3 id="modal-readme-title" class="font-serif text-2xl gold-text-gradient font-semibold">Project Architecture &amp; README</h3>
+        <button id="btn-close-modal" type="button" class="text-champagne/80 hover:text-white p-1.5 text-lg cursor-pointer">✕</button>
+      </div>
+      <div class="p-6 overflow-y-auto text-xs sm:text-sm text-amber-100/80 space-y-4 leading-relaxed">
+        <div>
+          <h4 class="text-champagne font-semibold uppercase tracking-wider text-xs mb-1">1. 3D Drone Swarm Engine (Three.js + InstancedMesh)</h4>
+          <p>Renders 1,000 individual 3D quadcopter drone nodes with metallic champagne bodies and additive glowing LED halos. Every drone computes independent cubic-eased acceleration/deceleration, velocity-coupled pitch/roll banking, and organic wind-hover micro-oscillation.</p>
+        </div>
+        <div>
+          <h4 class="text-champagne font-semibold uppercase tracking-wider text-xs mb-1">2. Dynamic Offscreen Typography Sampler</h4>
+          <p>Uses a high-resolution offscreen HTML5 2D Canvas to rasterize <code>I LOVE YOU</code> and any custom recipient name (default <code>HARI</code>) into evenly distributed 3D spatial point clouds with natural depth variance.</p>
+        </div>
+        <div>
+          <h4 class="text-champagne font-semibold uppercase tracking-wider text-xs mb-1">3. 5-Scene GSAP Choreography &amp; Fireworks</h4>
+          <p>Orchestrates continuous morphing across 5 acts: Takeoff Ascent → Volumetric Beating Heart → “I LOVE YOU” → Custom Name + Heart → Grand Finale Heart with multi-burst 3D particle fireworks and falling golden stardust.</p>
+        </div>
+        <div>
+          <h4 class="text-champagne font-semibold uppercase tracking-wider text-xs mb-1">4. URL Query Personalisation</h4>
+          <p>Supports shareable URLs via query parameters: <code class="text-amber-200">?name=HARI&amp;title=MY%20FAVOURITE%20PERSON&amp;message=You%20are%20my%20world</code>.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       APPLICATION LOGIC (app.js)
+       ======================================================================== -->
+  <script>
+    (() => {
+      'use strict';
+
+      /* ----------------------------------------------------------------------
+         1. CONFIGURATION & URL QUERY PARAMETER STATE
+         ---------------------------------------------------------------------- */
+      const params = new URLSearchParams(window.location.search);
+      const sanitizeText = (val, fallback, maxLen) => {
+        if (!val || typeof val !== 'string') return fallback;
+        const cleaned = val.replace(/[<>]/g, '').trim();
+        return cleaned.length > 0 ? cleaned.slice(0, maxLen) : fallback;
+      };
+
+      const state = {
+        recipientName: sanitizeText(params.get('name'), 'HARI', 14).toUpperCase(),
+        customTitle: sanitizeText(params.get('title'), 'MY FAVOURITE PERSON', 36).toUpperCase(),
+        personalMessage: sanitizeText(params.get('message'), 'You are my world, today and always.', 110),
+        isCinemaMode: false,
+        currentScene: -1, // -1 = ambient landing sky, 0..4 = 5 show scenes
+        audioEnabled: false,
+        reducedMotion: window.matchMedia('(prefers-reduced-motion: reduce)').matches,
+      };
+
+      // DOM Elements Cache
+      const dom = {
+        canvas: document.getElementById('sky-canvas'),
+        fallback: document.getElementById('webgl-fallback'),
+        landingHeader: document.getElementById('landing-header'),
+        hudActBadge: document.getElementById('hud-act-badge'),
+        cinemaKicker: document.getElementById('cinema-kicker'),
+        cinemaHeadline: document.getElementById('cinema-headline'),
+        cinemaSubmessage: document.getElementById('cinema-submessage'),
+        cinemaCaptionBox: document.getElementById('cinema-caption-box'),
+        finaleActions: document.getElementById('finale-actions'),
+        sceneDots: document.querySelectorAll('.scene-dot'),
+        inputName: document.getElementById('input-name'),
+        inputTitle: document.getElementById('input-title'),
+        inputMessage: document.getElementById('input-message'),
+        form: document.getElementById('personalise-form'),
+        toast: document.getElementById('toast-banner'),
+        sourceModal: document.getElementById('source-modal'),
+      };
+
+      // Sync UI text bindings with state
+      function syncPersonalisationUI() {
+        document.querySelectorAll('.js-recipient-name').forEach((el) => {
+          el.textContent = state.recipientName;
+        });
+        document.querySelectorAll('.js-personal-message').forEach((el) => {
+          el.textContent = state.personalMessage;
+        });
+        dom.inputName.value = state.recipientName;
+        dom.inputTitle.value = state.customTitle;
+        dom.inputMessage.value = state.personalMessage;
+        document.title = `Tonight, The Sky Belongs To ${state.recipientName} — 3D Drone Show`;
+      }
+      syncPersonalisationUI();
+
+      let toastTimer = null;
+      function showToast(msg) {
+        dom.toast.textContent = msg;
+        dom.toast.classList.remove('opacity-0', '-translate-y-2');
+        dom.toast.classList.add('opacity-100', 'translate-y-0');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          dom.toast.classList.add('opacity-0', '-translate-y-2');
+          dom.toast.classList.remove('opacity-100', 'translate-y-0');
+        }, 2800);
+      }
+
+      /* ----------------------------------------------------------------------
+         2. PROCEDURAL ROMANTIC AMBIENT & FIREWORK SYNTHESIZER (Web Audio API)
+         ---------------------------------------------------------------------- */
+      class RomanticSoundEngine {
+        constructor() {
+          this.ctx = null;
+          this.masterGain = null;
+          this.isPlaying = false;
+          this.chordTimer = null;
+          this.chordIndex = 0;
+          // Lush romantic Fmaj9 -> Cmaj9 -> Dm11 -> Bbmaj7#11 progression (in Hz)
+          this.chords = [
+            [174.61, 220.00, 261.63, 329.63, 392.00], // Fmaj9
+            [130.81, 196.00, 246.94, 293.66, 329.63], // Cmaj9
+            [146.83, 220.00, 261.63, 329.63, 349.23], // Dm11
+            [116.54, 174.61, 220.00, 293.66, 329.63], // Bbmaj7#11
+          ];
+        }
+
+        init() {
+          if (this.ctx) return;
+          const AudioCtx = window.AudioContext || window.webkitAudioContext;
+          if (!AudioCtx) return;
+          this.ctx = new AudioCtx();
+          this.masterGain = this.ctx.createGain();
+          this.masterGain.gain.value = 0.0001;
+          this.masterGain.connect(this.ctx.destination);
+        }
+
+        toggle() {
+          this.init();
+          if (!this.ctx) return false;
+          if (this.ctx.state === 'suspended') {
+            this.ctx.resume();
+          }
+          this.isPlaying = !this.isPlaying;
+          const now = this.ctx.currentTime;
+          if (this.isPlaying) {
+            this.masterGain.gain.cancelScheduledValues(now);
+            this.masterGain.gain.setTargetAtTime(0.24, now, 0.8);
+            this.startPadLoop();
+          } else {
+            this.masterGain.gain.cancelScheduledValues(now);
+            this.masterGain.gain.setTargetAtTime(0.0001, now, 0.35);
+            clearInterval(this.chordTimer);
+          }
+          return this.isPlaying;
+        }
+
+        startPadLoop() {
+          clearInterval(this.chordTimer);
+          const playChord = () => {
+            if (!this.isPlaying || !this.ctx) return;
+            const now = this.ctx.currentTime;
+            const notes = this.chords[this.chordIndex % this.chords.length];
+            this.chordIndex++;
+
+            notes.forEach((freq, idx) => {
+              const osc = this.ctx.createOscillator();
+              const noteGain = this.ctx.createGain();
+              const filter = this.ctx.createBiquadFilter();
+
+              osc.type = idx === 0 ? 'sine' : 'triangle';
+              osc.frequency.setValueAtTime(freq, now);
+              osc.detune.setValueAtTime((idx % 2 === 0 ? 1 : -1) * 4, now);
+
+              filter.type = 'lowpass';
+              filter.frequency.setValueAtTime(680, now);
+
+              noteGain.gain.setValueAtTime(0.0001, now);
+              noteGain.gain.linearRampToValueAtTime(0.11 / notes.length, now + 1.4);
+              noteGain.gain.exponentialRampToValueAtTime(0.0008, now + 5.6);
+
+              osc.connect(filter);
+              filter.connect(noteGain);
+              noteGain.connect(this.masterGain);
+
+              osc.start(now + idx * 0.14);
+              osc.stop(now + 5.8);
+            });
+          };
+
+          playChord();
+          this.chordTimer = setInterval(playChord, 4600);
+        }
+
+        playFireworkPop() {
+          if (!this.isPlaying || !this.ctx) return;
+          const now = this.ctx.currentTime;
+          // Soft filtered noise burst + warm sub thump
+          const bufferSize = this.ctx.sampleRate * 0.55;
+          const buffer = this.ctx.createBuffer(1, bufferSize, this.ctx.sampleRate);
+          const data = buffer.getChannelData(0);
+          for (let i = 0; i < bufferSize; i++) {
+            data[i] = (Math.random() * 2 - 1) * Math.exp(-i / (this.ctx.sampleRate * 0.14));
+          }
+
+          const noise = this.ctx.createBufferSource();
+          noise.buffer = buffer;
+
+          const filter = this.ctx.createBiquadFilter();
+          filter.type = 'bandpass';
+          filter.frequency.setValueAtTime(950, now);
+          filter.Q.value = 1.2;
+
+          const gain = this.ctx.createGain();
+          gain.gain.setValueAtTime(0.16, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.52);
+
+          noise.connect(filter);
+          filter.connect(gain);
+          gain.connect(this.masterGain);
+          noise.start(now);
+        }
+      }
+
+      const soundEngine = new RomanticSoundEngine();
+
+      function updateAudioIcons(active) {
+        document.querySelectorAll('.icon-sound-on').forEach((el) => el.classList.toggle('hidden', !active));
+        document.querySelectorAll('.icon-sound-off').forEach((el) => el.classList.toggle('hidden', active));
+      }
+
+      [document.getElementById('btn-audio-toggle-landing'), document.getElementById('btn-audio-toggle-cinema')].forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const active = soundEngine.toggle();
+          state.audioEnabled = active;
+          updateAudioIcons(active);
+          showToast(active ? 'Ambient soundtrack enabled' : 'Sound muted');
+        });
+      });
+
+      /* ----------------------------------------------------------------------
+         3. THREE.JS 3D DRONE SWARM, FORMATIONS & FIREWORKS ENGINE
+         ---------------------------------------------------------------------- */
+      // Detect mobile/low-power GPU to adapt drone count cleanly while keeping rich density
+      const isMobileViewport = window.innerWidth < 768;
+      const DRONE_COUNT = state.reducedMotion ? 550 : (isMobileViewport ? 850 : 1100);
+
+      let renderer, scene, camera;
+      let droneCoreMesh, droneHaloMesh;
+      let starField, stardustPoints, fireworkSystem;
+      let clock = new THREE.Clock();
+
+      // Per-drone simulation buffers
+      const drones = [];
+      const dummyObj = new THREE.Object3D();
+      const tempColor = new THREE.Color();
+
+      // Precomputed Formation Point Clouds (Array of THREE.Vector3 per formation)
+      const formations = {
+        ambient: [],
+        ground: [],
+        heart: [],
+        iLoveYou: [],
+        nameWithHeart: [],
+        finaleHeart: [],
+      };
+
+      // Camera rig state controlled by GSAP + gentle pointer/touch parallax
+      const cameraRig = {
+        x: 0,
+        y: 6,
+        z: 56,
+        lookX: 0,
+        lookY: 8,
+        lookZ: 0,
+        dragYaw: 0,
+        dragPitch: 0,
+        targetYaw: 0,
+        targetPitch: 0,
+        heartPulse: 0,
+        finaleActive: false,
+      };
+
+      // Create radial glow sprite texture procedurally (no external assets)
+      function createGlowTexture() {
+        const size = 128;
+        const canvas = document.createElement('canvas');
+        canvas.width = size;
+        canvas.height = size;
+        const ctx = canvas.getContext('2d');
+        const half = size / 2;
+        const grad = ctx.createRadialGradient(half, half, 0, half, half, half);
+        grad.addColorStop(0.0, 'rgba(255, 252, 235, 1.0)');
+        grad.addColorStop(0.18, 'rgba(255, 224, 140, 0.92)');
+        grad.addColorStop(0.45, 'rgba(212, 175, 55, 0.36)');
+        grad.addColorStop(0.75, 'rgba(180, 120, 30, 0.08)');
+        grad.addColorStop(1.0, 'rgba(0, 0, 0, 0.0)');
+        ctx.fillStyle = grad;
+        ctx.fillRect(0, 0, size, size);
+        const tex = new THREE.CanvasTexture(canvas);
+        tex.needsUpdate = true;
+        return tex;
+      }
+
+      /* ----------------------------------------------------------------------
+         4. MATHEMATICAL 3D SHAPE & OFFSCREEN CANVAS TYPOGRAPHY GENERATORS
+         ---------------------------------------------------------------------- */
+      function generateAmbientFormation(count) {
+        const pts = [];
+        for (let i = 0; i < count; i++) {
+          const spreadX = (Math.random() - 0.5) * 95;
+          const spreadY = 2 + Math.random() * 44;
+          const spreadZ = -10 + (Math.random() - 0.5) * 65;
+          pts.push(new THREE.Vector3(spreadX, spreadY, spreadZ));
+        }
+        return pts;
+      }
+
+      function generateGroundLaunchGrid(count) {
+        const pts = [];
+        const cols = Math.ceil(Math.sqrt(count * 1.6));
+        const rows = Math.ceil(count / cols);
+        const spacingX = 1.65;
+        const spacingZ = 1.45;
+        for (let i = 0; i < count; i++) {
+          const c = i % cols;
+          const r = Math.floor(i / cols);
+          const x = (c - cols / 2) * spacingX + (Math.random() - 0.5) * 0.35;
+          const z = (r - rows / 2) * spacingZ - 6 + (Math.random() - 0.5) * 0.35;
+          pts.push(new THREE.Vector3(x, -16, z));
+        }
+        return pts;
+      }
+
+      // Parametric 3D Volumetric Heart
+      function generateVolumetricHeart(count, scale = 1.05, centerY = 12, depthThickness = 4.2) {
+        const pts = [];
+        for (let i = 0; i < count; i++) {
+          // Distribute points across perimeter shell + volumetric interior
+          const t = (i / count) * Math.PI * 2 + (Math.random() - 0.5) * 0.08;
+          // Fill factor biases slightly toward crisp silhouette while giving 3D volume
+          const rFill = Math.pow(Math.random(), 0.32);
+          const hx = 16 * Math.pow(Math.sin(t), 3);
+          const hy =
+            13 * Math.cos(t) -
+            5 * Math.cos(2 * t) -
+            2 * Math.cos(3 * t) -
+            Math.cos(4 * t);
+
+          // 3D puffiness tapers cleanly toward outer rim
+          const shellProfile = Math.sqrt(Math.max(0, 1 - rFill * rFill));
+          const zSign = i % 2 === 0 ? 1 : -1;
+          const hz = zSign * shellProfile * depthThickness * (0.4 + 0.6 * Math.random());
+
+          pts.push(
+            new THREE.Vector3(
+              hx * rFill * scale,
+              hy * rFill * scale + centerY,
+              hz
+            )
+          );
+        }
+        return pts;
+      }
+
+      // Offscreen Canvas Text Rasterizer -> 3D Drone Formation Points
+      function sampleTextTo3DPoints(text, targetCount, options = {}) {
+        const {
+          maxWidthWorld = 44,
+          centerY = 12,
+          fontWeight = '700',
+          fontFamily = '"Plus Jakarta Sans", "Montserrat", sans-serif',
+          zDepth = 1.4,
+        } = options;
+
+        const cleanStr = (text || 'HARI').trim().toUpperCase();
+        const canvas = document.createElement('canvas');
+        const ctx = canvas.getContext('2d');
+
+        const baseFontSize = 140;
+        ctx.font = `${fontWeight} ${baseFontSize}px ${fontFamily}`;
+        const metrics = ctx.measureText(cleanStr);
+        const textWidth = Math.max(220, Math.ceil(metrics.width + 80));
+        const textHeight = 220;
+
+        canvas.width = textWidth;
+        canvas.height = textHeight;
+
+        ctx.fillStyle = '#000000';
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+        ctx.font = `${fontWeight} ${baseFontSize}px ${fontFamily}`;
+        ctx.fillStyle = '#ffffff';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(cleanStr, canvas.width / 2, canvas.height / 2);
+
+        const imgData = ctx.getImageData(0, 0, canvas.width, canvas.height).data;
+        const candidates = [];
+        const step = 2;
+
+        for (let y = 0; y < canvas.height; y += step) {
+          for (let x = 0; x < canvas.width; x += step) {
+            const idx = (y * canvas.width + x) * 4;
+            if (imgData[idx] > 140) {
+              candidates.push({
+                nx: (x - canvas.width / 2) / canvas.width,
+                ny: -(y - canvas.height / 2) / canvas.width,
+              });
+            }
+          }
+        }
+
+        if (candidates.length === 0) {
+          return generateVolumetricHeart(targetCount, 0.9, centerY);
+        }
+
+        // Aspect-adaptive world width so text fits mobile & desktop screens comfortably
+        const aspect = window.innerWidth / Math.max(1, window.innerHeight);
+        const responsiveWidth = aspect < 0.75 ? maxWidthWorld * 0.76 : maxWidthWorld;
+
+        const result = [];
+        for (let i = 0; i < targetCount; i++) {
+          // Evenly stride through candidates + tiny sub-pixel jitter for organic LED array feel
+          const pickIdx = Math.floor((i / targetCount) * candidates.length) % candidates.length;
+          const pt = candidates[pickIdx];
+          result.push(
+            new THREE.Vector3(
+              pt.nx * responsiveWidth + (Math.random() - 0.5) * 0.16,
+              pt.ny * responsiveWidth + centerY + (Math.random() - 0.5) * 0.16,
+              (Math.random() - 0.5) * zDepth
+            )
+          );
+        }
+        return result;
+      }
+
+      // Build composite Name + Heart Beneath formation for Scene 4
+      function generateNameWithHeartFormation(nameStr, totalCount) {
+        const nameShare = Math.floor(totalCount * 0.68);
+        const heartShare = totalCount - nameShare;
+
+        const namePts = sampleTextTo3DPoints(nameStr, nameShare, {
+          maxWidthWorld: nameStr.length <= 5 ? 36 : 44,
+          centerY: 16.5,
+          zDepth: 1.3,
+        });
+
+        const heartPts = generateVolumetricHeart(heartShare, 0.42, 4.2, 2.2);
+        return namePts.concat(heartPts);
+      }
+
+      function rebuildAllFormations() {
+        formations.ambient = generateAmbientFormation(DRONE_COUNT);
+        formations.ground = generateGroundLaunchGrid(DRONE_COUNT);
+        formations.heart = generateVolumetricHeart(DRONE_COUNT, isMobileViewport ? 0.85 : 1.05, 12.5, 4.4);
+        formations.iLoveYou = sampleTextTo3DPoints('I LOVE YOU', DRONE_COUNT, {
+          maxWidthWorld: 46,
+          centerY: 12.5,
+          zDepth: 1.4,
+        });
+        formations.nameWithHeart = generateNameWithHeartFormation(state.recipientName, DRONE_COUNT);
+        formations.finaleHeart = generateVolumetricHeart(DRONE_COUNT, isMobileViewport ? 0.98 : 1.18, 13.5, 4.8);
+      }
+
+      /* ----------------------------------------------------------------------
+         5. INITIALIZE THREE.JS SCENE, DRONES, STARFIELD & FIREWORKS
+         ---------------------------------------------------------------------- */
+      function initThreeScene() {
+        try {
+          renderer = new THREE.WebGLRenderer({
+            canvas: dom.canvas,
+            antialias: true,
+            alpha: true,
+            powerPreference: 'high-performance',
+          });
+        } catch (err) {
+          dom.canvas.classList.add('hidden');
+          dom.fallback.classList.remove('hidden');
+          return false;
+        }
+
+        if (!renderer || !renderer.getContext()) {
+          dom.canvas.classList.add('hidden');
+          dom.fallback.classList.remove('hidden');
+          return false;
+        }
+
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+        renderer.setSize(window.innerWidth, window.innerHeight);
+        renderer.toneMapping = THREE.ACESFilmicToneMapping;
+        renderer.toneMappingExposure = 1.25;
+
+        scene = new THREE.Scene();
+        scene.fog = new THREE.FogExp2(0x070511, 0.0072);
+
+        camera = new THREE.PerspectiveCamera(48, window.innerWidth / window.innerHeight, 0.1, 450);
+        camera.position.set(cameraRig.x, cameraRig.y, cameraRig.z);
+
+        // Subtle atmospheric lighting for 3D drone chassis highlights
+        const ambientLight = new THREE.AmbientLight(0x3a265c, 1.4);
+        scene.add(ambientLight);
+
+        const moonLight = new THREE.DirectionalLight(0xffe7b3, 1.8);
+        moonLight.position.set(18, 42, 28);
+        scene.add(moonLight);
+
+        // Build all formations
+        rebuildAllFormations();
+
+        // 1. Distant Twinkling Starfield
+        const starCount = isMobileViewport ? 700 : 1200;
+        const starGeo = new THREE.BufferGeometry();
+        const starPos = new Float32Array(starCount * 3);
+        const starColors = new Float32Array(starCount * 3);
+        for (let i = 0; i < starCount; i++) {
+          const r = 110 + Math.random() * 190;
+          const theta = Math.random() * Math.PI * 2;
+          const phi = Math.acos(2 * Math.random() - 1);
+          starPos[i * 3] = r * Math.sin(phi) * Math.cos(theta);
+          starPos[i * 3 + 1] = Math.abs(r * Math.cos(phi)) - 15;
+          starPos[i * 3 + 2] = r * Math.sin(phi) * Math.sin(theta) - 30;
+
+          const tint = 0.78 + Math.random() * 0.22;
+          starColors[i * 3] = tint;
+          starColors[i * 3 + 1] = tint * (0.9 + Math.random() * 0.1);
+          starColors[i * 3 + 2] = tint * (0.82 + Math.random() * 0.18);
+        }
+        starGeo.setAttribute('position', new THREE.BufferAttribute(starPos, 3));
+        starGeo.setAttribute('color', new THREE.BufferAttribute(starColors, 3));
+
+        const starMat = new THREE.PointsMaterial({
+          size: 0.75,
+          vertexColors: true,
+          transparent: true,
+          opacity: 0.85,
+          depthWrite: false,
+        });
+        starField = new THREE.Points(starGeo, starMat);
+        scene.add(starField);
+
+        // 2. Drone Swarm: Physical 3D Micro-Chassis + Additive Champagne Glow Halo
+        const coreGeo = new THREE.OctahedronGeometry(0.14, 0);
+        const coreMat = new THREE.MeshBasicMaterial({
+          color: 0xffffff,
+          toneMapped: false,
+        });
+        droneCoreMesh = new THREE.InstancedMesh(coreGeo, coreMat, DRONE_COUNT);
+        droneCoreMesh.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
+
+        const haloGeo = new THREE.PlaneGeometry(1.45, 1.45);
+        const haloMat = new THREE.MeshBasicMaterial({
+          map: createGlowTexture(),
+          transparent: true,
+          blending: THREE.AdditiveBlending,
+          depthWrite: false,
+          opacity: 0.92,
+          toneMapped: false,
+        });
+        droneHaloMesh = new THREE.InstancedMesh(haloGeo, haloMat, DRONE_COUNT);
+        droneHaloMesh.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
+
+        // Initialize per-drone physics & color palette (champagne gold, warm amber, ivory gold)
+        const palette = [
+          new THREE.Color(0xffe8a3), // Bright Champagne
+          new THREE.Color(0xf5d06c), // Luxury Gold
+          new THREE.Color(0xffbe55), // Warm Amber Gold
+          new THREE.Color(0xfff4d4), // Starlight Ivory
+        ];
+
+        for (let i = 0; i < DRONE_COUNT; i++) {
+          const startPt = formations.ambient[i];
+          const baseCol = palette[i % palette.length];
+          droneCoreMesh.setColorAt(i, baseCol);
+          droneHaloMesh.setColorAt(i, baseCol);
+
+          drones.push({
+            pos: startPt.clone(),
+            startPos: startPt.clone(),
+            targetPos: startPt.clone(),
+            vel: new THREE.Vector3(),
+            phase: Math.random() * Math.PI * 2,
+            speedFactor: 0.85 + Math.random() * 0.35,
+            stagger: (i / DRONE_COUNT) * 0.32 + Math.random() * 0.12,
+            progress: 1,
+            brightness: 0.75 + Math.random() * 0.25,
+            baseColor: baseCol.clone(),
+          });
+        }
+
+        scene.add(droneCoreMesh);
+        scene.add(droneHaloMesh);
+
+        // 3. Falling Golden Stardust Rain (Used in Grand Finale)
+        const dustCount = isMobileViewport ? 220 : 380;
+        const dustGeo = new THREE.BufferGeometry();
+        const dustPos = new Float32Array(dustCount * 3);
+        for (let i = 0; i < dustCount; i++) {
+          dustPos[i * 3] = (Math.random() - 0.5) * 68;
+          dustPos[i * 3 + 1] = Math.random() * 45;
+          dustPos[i * 3 + 2] = (Math.random() - 0.5) * 35;
+        }
+        dustGeo.setAttribute('position', new THREE.BufferAttribute(dustPos, 3));
+        const dustMat = new THREE.PointsMaterial({
+          color: 0xf8dc8c,
+          size: 0.42,
+          map: createGlowTexture(),
+          transparent: true,
+          blending: THREE.AdditiveBlending,
+          depthWrite: false,
+          opacity: 0,
+        });
+        stardustPoints = new THREE.Points(dustGeo, dustMat);
+        scene.add(stardustPoints);
+
+        // 4. 3D Fireworks Particle System (Grand Finale)
+        initFireworksSystem();
+
+        return true;
+      }
+
+      /* ----------------------------------------------------------------------
+         6. 3D FIREWORKS BURST ENGINE (SCENE 5 GRAND FINALE)
+         ---------------------------------------------------------------------- */
+      const fwBursts = [];
+      const FW_PARTICLES_PER_BURST = isMobileViewport ? 90 : 140;
+      const FW_MAX_BURSTS = 5;
+      let fwGeometry, fwPoints;
+
+      function initFireworksSystem() {
+        const total = FW_MAX_BURSTS * FW_PARTICLES_PER_BURST;
+        fwGeometry = new THREE.BufferGeometry();
+        const positions = new Float32Array(total * 3);
+        const colors = new Float32Array(total * 3);
+        fwGeometry.setAttribute('position', new THREE.BufferAttribute(positions, 3));
+        fwGeometry.setAttribute('color', new THREE.BufferAttribute(colors, 3));
+
+        const mat = new THREE.PointsMaterial({
+          size: 0.85,
+          map: createGlowTexture(),
+          vertexColors: true,
+          transparent: true,
+          blending: THREE.AdditiveBlending,
+          depthWrite: false,
+          opacity: 0.95,
+        });
+
+        fwPoints = new THREE.Points(fwGeometry, mat);
+        scene.add(fwPoints);
+
+        for (let b = 0; b < FW_MAX_BURSTS; b++) {
+          const particles = [];
+          for (let p = 0; p < FW_PARTICLES_PER_BURST; p++) {
+            particles.push({
+              pos: new THREE.Vector3(0, -999, 0),
+              vel: new THREE.Vector3(),
+            });
+          }
+          fwBursts.push({
+            active: false,
+            age: 0,
+            life: 2.2,
+            particles,
+          });
+        }
+      }
+
+      function triggerFireworkBurst() {
+        const slot = fwBursts.find((b) => !b.active);
+        if (!slot) return;
+
+        slot.active = true;
+        slot.age = 0;
+        slot.life = 1.9 + Math.random() * 0.6;
+
+        // Position behind & flanking the giant golden heart
+        const side = Math.random() < 0.5 ? -1 : 1;
+        const origin = new THREE.Vector3(
+          side * (10 + Math.random() * 14),
+          14 + Math.random() * 12,
+          -12 - Math.random() * 12
+        );
+
+        const burstPalette = [
+          new THREE.Color(0xffe599),
+          new THREE.Color(0xffb74d),
+          new THREE.Color(0xf48fb1),
+          new THREE.Color(0xd1c4e9),
+        ];
+        const colorA = burstPalette[Math.floor(Math.random() * burstPalette.length)];
+        const colorB = new THREE.Color(0xfff8e1);
+
+        const colAttr = fwGeometry.attributes.color.array;
+        const burstIdx = fwBursts.indexOf(slot);
+
+        for (let p = 0; p < FW_PARTICLES_PER_BURST; p++) {
+          const theta = Math.random() * Math.PI * 2;
+          const phi = Math.acos(2 * Math.random() - 1);
+          const speed = 6.5 + Math.random() * 7.5;
+
+          const item = slot.particles[p];
+          item.pos.copy(origin);
+          item.vel.set(
+            speed * Math.sin(phi) * Math.cos(theta),
+            speed * Math.cos(phi),
+            speed * Math.sin(phi) * Math.sin(theta)
+          );
+
+          const c = p % 3 === 0 ? colorB : colorA;
+          const idx = (burstIdx * FW_PARTICLES_PER_BURST + p) * 3;
+          colAttr[idx] = c.r;
+          colAttr[idx + 1] = c.g;
+          colAttr[idx + 2] = c.b;
+        }
+        fwGeometry.attributes.color.needsUpdate = true;
+        soundEngine.playFireworkPop();
+      }
+
+      function updateFireworks(dt) {
+        if (!fwGeometry) return;
+        const posAttr = fwGeometry.attributes.position.array;
+
+        for (let b = 0; b < FW_MAX_BURSTS; b++) {
+          const burst = fwBursts[b];
+          if (!burst.active) continue;
+
+          burst.age += dt;
+          if (burst.age >= burst.life) {
+            burst.active = false;
+            for (let p = 0; p < FW_PARTICLES_PER_BURST; p++) {
+              const idx = (b * FW_PARTICLES_PER_BURST + p) * 3;
+              posAttr[idx + 1] = -999;
+            }
+            continue;
+          }
+
+          const drag = Math.pow(0.28, dt);
+          for (let p = 0; p < FW_PARTICLES_PER_BURST; p++) {
+            const pt = burst.particles[p];
+            pt.vel.multiplyScalar(drag);
+            pt.vel.y -= 3.6 * dt; // Gravity arc
+            pt.pos.addScaledVector(pt.vel, dt);
+
+            const idx = (b * FW_PARTICLES_PER_BURST + p) * 3;
+            posAttr[idx] = pt.pos.x;
+            posAttr[idx + 1] = pt.pos.y;
+            posAttr[idx + 2] = pt.pos.z;
+          }
+        }
+        fwGeometry.attributes.position.needsUpdate = true;
+      }
+
+      /* ----------------------------------------------------------------------
+         7. FORMATION MORPHING & 5-ACT GSAP CINEMATIC CHOREOGRAPHY
+         ---------------------------------------------------------------------- */
+      function morphDronesTo(targetArray, duration = 3.2, instantFromGround = false) {
+        for (let i = 0; i < DRONE_COUNT; i++) {
+          const d = drones[i];
+          if (instantFromGround) {
+            const g = formations.ground[i];
+            d.pos.copy(g);
+            d.startPos.copy(g);
+          } else {
+            d.startPos.copy(d.pos);
+          }
+          d.targetPos.copy(targetArray[i % targetArray.length]);
+          d.progress = 0;
+          // Staggered takeoff / arrival creates organic wave across sky
+          const delay = instantFromGround
+            ? (i / DRONE_COUNT) * 1.45 + Math.random() * 0.35
+            : Math.random() * 0.45;
+
+          gsap.killTweensOf(d);
+          gsap.to(d, {
+            progress: 1,
+            duration: duration * d.speedFactor,
+            delay: state.reducedMotion ? 0 : delay,
+            ease: 'power3.inOut',
+          });
+        }
+      }
+
+      let showTimeline = null;
+      let fireworkInterval = null;
+
+      function updateCaptionOverlay({ act, kicker, headline, submessage, isFinale = false }) {
+        gsap.to(dom.cinemaCaptionBox, {
+          opacity: 0,
+          y: 10,
+          duration: 0.35,
+          onComplete: () => {
+            dom.hudActBadge.textContent = act;
+            dom.cinemaKicker.textContent = kicker;
+            dom.cinemaHeadline.textContent = headline;
+
+            if (submessage) {
+              dom.cinemaSubmessage.textContent = submessage;
+              dom.cinemaSubmessage.classList.remove('hidden');
+            } else {
+              dom.cinemaSubmessage.classList.add('hidden');
+            }
+
+            dom.finaleActions.classList.toggle('hidden', !isFinale);
+
+            gsap.to(dom.cinemaCaptionBox, {
+              opacity: 1,
+              y: 0,
+              duration: 0.65,
+              ease: 'power2.out',
+            });
+          },
+        });
+      }
+
+      function highlightSceneDot(sceneIdx) {
+        state.currentScene = sceneIdx;
+        dom.sceneDots.forEach((dot, idx) => {
+          if (idx === sceneIdx) {
+            dot.classList.remove('bg-white/25', 'w-8');
+            dot.classList.add('bg-amber-300', 'w-12');
+          } else {
+            dot.classList.remove('bg-amber-300', 'w-12');
+            dot.classList.add('bg-white/25', 'w-8');
+          }
+        });
+      }
+
+      function activateScene(sceneIdx) {
+        highlightSceneDot(sceneIdx);
+        clearInterval(fireworkInterval);
+        cameraRig.finaleActive = false;
+
+        if (sceneIdx === 0) {
+          // SCENE 1: DRONE TAKEOFF
+          cameraRig.heartPulse = 0;
+          gsap.to(stardustPoints.material, { opacity: 0, duration: 0.8 });
+          morphDronesTo(formations.ambient, 3.6, true);
+
+          cameraRig.x = 0;
+          cameraRig.y = -4;
+          cameraRig.z = 68;
+          gsap.to(cameraRig, {
+            x: 0,
+            y: 9,
+            z: 50,
+            lookY: 12,
+            duration: 5.5,
+            ease: 'power2.out',
+          });
+
+          updateCaptionOverlay({
+            act: 'ACT I • CELESTIAL ASCENT',
+            kicker: '1,000 GOLDEN DRONES IGNITING',
+            headline: 'Tonight, The Sky Awakens...',
+          });
+        } else if (sceneIdx === 1) {
+          // SCENE 2: GIANT ROMANTIC HEART
+          cameraRig.heartPulse = 1;
+          gsap.to(stardustPoints.material, { opacity: 0, duration: 0.8 });
+          morphDronesTo(formations.heart, 3.1, false);
+
+          gsap.to(cameraRig, {
+            x: -5,
+            y: 12,
+            z: isMobileViewport ? 56 : 46,
+            lookY: 12.5,
+            duration: 4.5,
+            ease: 'power2.inOut',
+          });
+
+          updateCaptionOverlay({
+            act: 'ACT II • HEART OF GOLD',
+            kicker: 'BEATING IN THE NIGHT SKY',
+            headline: 'YOU ARE MY HAPPINESS',
+          });
+        } else if (sceneIdx === 2) {
+          // SCENE 3: ROMANTIC TEXT FORMATION ("I LOVE YOU")
+          cameraRig.heartPulse = 0;
+          gsap.to(stardustPoints.material, { opacity: 0, duration: 0.8 });
+          morphDronesTo(formations.iLoveYou, 3.0, false);
+
+          gsap.to(cameraRig, {
+            x: 0,
+            y: 12.5,
+            z: isMobileViewport ? 58 : 46,
+            lookY: 12.5,
+            duration: 3.8,
+            ease: 'power2.inOut',
+          });
+
+          updateCaptionOverlay({
+            act: 'ACT III • WRITTEN IN LIGHT',
+            kicker: 'EVERY STAR SPEAKS YOUR NAME',
+            headline: 'I LOVE YOU',
+          });
+        } else if (sceneIdx === 3) {
+          // SCENE 4: PERSONALISED NAME + HEART
+          cameraRig.heartPulse = 0.55;
+          gsap.to(stardustPoints.material, { opacity: 0.25, duration: 1.2 });
+          morphDronesTo(formations.nameWithHeart, 3.1, false);
+
+          gsap.to(cameraRig, {
+            x: 4,
+            y: 11.5,
+            z: isMobileViewport ? 56 : 45,
+            lookY: 11.5,
+            duration: 4.0,
+            ease: 'power2.inOut',
+          });
+
+          updateCaptionOverlay({
+            act: `ACT IV • DEDICATED TO ${state.recipientName}`,
+            kicker: state.customTitle,
+            headline: state.recipientName,
+          });
+        } else if (sceneIdx === 4) {
+          // SCENE 5: GRAND FINALE (GIANT HEART + FIREWORKS + GOLDEN RAIN)
+          cameraRig.heartPulse = 1.25;
+          cameraRig.finaleActive = true;
+          morphDronesTo(formations.finaleHeart, 3.0, false);
+
+          gsap.to(stardustPoints.material, { opacity: 0.88, duration: 1.8 });
+          gsap.to(cameraRig, {
+            x: 0,
+            y: 13,
+            z: isMobileViewport ? 60 : 49,
+            lookY: 13,
+            duration: 4.5,
+            ease: 'power2.out',
+          });
+
+          updateCaptionOverlay({
+            act: 'ACT V • GRAND FINALE',
+            kicker: 'FOREVER & ALWAYS',
+            headline: `Happy Birthday, ${state.recipientName} ❤️`,
+            submessage: state.personalMessage,
+            isFinale: true,
+          });
+
+          // Launch staggered fireworks behind the heart
+          setTimeout(() => triggerFireworkBurst(), 700);
+          setTimeout(() => triggerFireworkBurst(), 1400);
+          fireworkInterval = setInterval(() => {
+            if (state.isCinemaMode && state.currentScene === 4) {
+              triggerFireworkBurst();
+            }
+          }, 1650);
+        }
+      }
+
+      function startFullDroneShow(startFromAct = 0) {
+        state.isCinemaMode = true;
+        document.body.classList.add('cinema-mode');
+        dom.landingHeader.classList.add('opacity-0', 'pointer-events-none');
+
+        // Auto-start ambient music on explicit user interaction if not yet toggled
+        if (!soundEngine.isPlaying && !state.audioEnabled) {
+          const started = soundEngine.toggle();
+          state.audioEnabled = started;
+          updateAudioIcons(started);
+        }
+
+        if (showTimeline) showTimeline.kill();
+        clearInterval(fireworkInterval);
+
+        // Build continuous 5-scene timeline (~34 seconds total, stays on Grand Finale)
+        const sceneDurations = [6.2, 6.8, 6.5, 7.0]; // Acts 0, 1, 2, 3 -> then Act 4 Finale
+        let elapsed = 0;
+
+        showTimeline = gsap.timeline();
+        for (let s = startFromAct; s < 5; s++) {
+          const sceneIndex = s;
+          showTimeline.call(() => activateScene(sceneIndex), null, elapsed);
+          if (s < 4) {
+            elapsed += sceneDurations[s];
+          }
+        }
+      }
+
+      function exitCinemaShow() {
+        state.isCinemaMode = false;
+        state.currentScene = -1;
+        cameraRig.finaleActive = false;
+        cameraRig.heartPulse = 0;
+
+        if (showTimeline) showTimeline.kill();
+        clearInterval(fireworkInterval);
+
+        document.body.classList.remove('cinema-mode');
+        dom.landingHeader.classList.remove('opacity-0', 'pointer-events-none');
+
+        if (stardustPoints) {
+          gsap.to(stardustPoints.material, { opacity: 0, duration: 0.8 });
+        }
+
+        // Return drones smoothly to serene ambient sky formation
+        morphDronesTo(formations.ambient, 2.6, false);
+        gsap.to(cameraRig, {
+          x: 0,
+          y: 6,
+          z: 56,
+          lookX: 0,
+          lookY: 8,
+          lookZ: 0,
+          dragYaw: 0,
+          dragPitch: 0,
+          targetYaw: 0,
+          targetPitch: 0,
+          duration: 2.2,
+          ease: 'power2.inOut',
+        });
+      }
+
+      /* ----------------------------------------------------------------------
+         8. MAIN ANIMATION LOOP (requestAnimationFrame)
+         ---------------------------------------------------------------------- */
+      function animate() {
+        requestAnimationFrame(animate);
+        if (!renderer || !scene || !camera) return;
+
+        const dt = Math.min(clock.getDelta(), 0.05);
+        const elapsed = clock.getElapsedTime();
+
+        // Smooth camera parallax / drag damping
+        cameraRig.dragYaw += (cameraRig.targetYaw - cameraRig.dragYaw) * 0.06;
+        cameraRig.dragPitch += (cameraRig.targetPitch - cameraRig.dragPitch) * 0.06;
+
+        const swayX = Math.sin(elapsed * 0.28) * 1.6;
+        const swayY = Math.cos(elapsed * 0.22) * 0.8;
+
+        camera.position.set(
+          cameraRig.x + swayX + Math.sin(cameraRig.dragYaw) * 16,
+          cameraRig.y + swayY + cameraRig.dragPitch * 10,
+          cameraRig.z
+        );
+        camera.lookAt(cameraRig.lookX, cameraRig.lookY, cameraRig.lookZ);
+
+        // Heartbeat scale pulse during Heart formations
+        const beat =
+          cameraRig.heartPulse > 0
+            ? 1 +
+              cameraRig.heartPulse *
+                0.055 *
+                Math.pow(Math.max(0, Math.sin(elapsed * 3.4)), 4)
+            : 1;
+
+        // Update all 3D drones
+        for (let i = 0; i < DRONE_COUNT; i++) {
+          const d = drones[i];
+
+          // Interpolate between startPos and targetPos
+          const tx = d.targetPos.x * beat;
+          const ty = (d.targetPos.y - 12.5) * beat + 12.5;
+          const tz = d.targetPos.z * beat;
+
+          const baseX = THREE.MathUtils.lerp(d.startPos.x, tx, d.progress);
+          const baseY = THREE.MathUtils.lerp(d.startPos.y, ty, d.progress);
+          const baseZ = THREE.MathUtils.lerp(d.startPos.z, tz, d.progress);
+
+          // Natural wind micro-hover oscillation
+          const hoverAmp = state.reducedMotion ? 0.03 : 0.16;
+          const hx = Math.sin(elapsed * 1.4 + d.phase) * hoverAmp;
+          const hy = Math.cos(elapsed * 1.7 + d.phase * 1.3) * hoverAmp;
+          const hz = Math.sin(elapsed * 1.2 + d.phase * 0.7) * hoverAmp;
+
+          const nextX = baseX + hx;
+          const nextY = baseY + hy;
+          const nextZ = baseZ + hz;
+
+          // Compute velocity for realistic drone flight tilt/banking
+          const vx = nextX - d.pos.x;
+          const vz = nextZ - d.pos.z;
+          d.pos.set(nextX, nextY, nextZ);
+
+          // Update 3D Drone Body Instance
+          dummyObj.position.copy(d.pos);
+          dummyObj.rotation.set(
+            THREE.MathUtils.clamp(vz * 1.8, -0.45, 0.45),
+            elapsed * 0.6 + d.phase,
+            THREE.MathUtils.clamp(-vx * 1.8, -0.45, 0.45)
+          );
+          dummyObj.scale.setScalar(1);
+          dummyObj.updateMatrix();
+          droneCoreMesh.setMatrixAt(i, dummyObj.matrix);
+
+          // Update Billboarded Glowing LED Halo Instance
+          dummyObj.position.copy(d.pos);
+          dummyObj.quaternion.copy(camera.quaternion);
+          const twinkle =
+            0.85 +
+            0.22 * Math.sin(elapsed * 3.2 + d.phase) +
+            (beat - 1) * 2.2;
+          dummyObj.scale.setScalar(twinkle * d.brightness);
+          dummyObj.updateMatrix();
+          droneHaloMesh.setMatrixAt(i, dummyObj.matrix);
+        }
+
+        droneCoreMesh.instanceMatrix.needsUpdate = true;
+        droneHaloMesh.instanceMatrix.needsUpdate = true;
+
+        // Subtle starfield rotation
+        if (starField) {
+          starField.rotation.y = elapsed * 0.008;
+        }
+
+        // Falling golden stardust rain during Finale
+        if (stardustPoints && stardustPoints.material.opacity > 0.01) {
+          const arr = stardustPoints.geometry.attributes.position.array;
+          for (let i = 0; i < arr.length; i += 3) {
+            arr[i + 1] -= 4.2 * dt;
+            arr[i] += Math.sin(elapsed + i) * 0.4 * dt;
+            if (arr[i + 1] < -12) {
+              arr[i + 1] = 36;
+            }
+          }
+          stardustPoints.geometry.attributes.position.needsUpdate = true;
+        }
+
+        // Update 3D Fireworks
+        updateFireworks(dt);
+
+        renderer.render(scene, camera);
+      }
+
+      /* ----------------------------------------------------------------------
+         9. INTERACTIVE CAMERA DRAG / TOUCH PARALLAX & RESIZE HANDLING
+         ---------------------------------------------------------------------- */
+      let isPointerDown = false;
+      let prevPointerX = 0;
+      let prevPointerY = 0;
+
+      window.addEventListener('pointerdown', (e) => {
+        if (!state.isCinemaMode) return;
+        isPointerDown = true;
+        prevPointerX = e.clientX;
+        prevPointerY = e.clientY;
+      });
+
+      window.addEventListener('pointermove', (e) => {
+        if (!state.isCinemaMode) {
+          // Subtle ambient parallax on landing screen
+          const nx = (e.clientX / window.innerWidth - 0.5) * 2;
+          const ny = (e.clientY / window.innerHeight - 0.5) * 2;
+          cameraRig.targetYaw = nx * 0.14;
+          cameraRig.targetPitch = -ny * 0.12;
+          return;
+        }
+        if (!isPointerDown) return;
+        const dx = e.clientX - prevPointerX;
+        const dy = e.clientY - prevPointerY;
+        prevPointerX = e.clientX;
+        prevPointerY = e.clientY;
+
+        cameraRig.targetYaw = THREE.MathUtils.clamp(cameraRig.targetYaw - dx * 0.0032, -0.55, 0.55);
+        cameraRig.targetPitch = THREE.MathUtils.clamp(cameraRig.targetPitch + dy * 0.0025, -0.35, 0.45);
+      });
+
+      window.addEventListener('pointerup', () => {
+        isPointerDown = false;
+      });
+
+      let resizeTimeout = null;
+      window.addEventListener('resize', () => {
+        clearTimeout(resizeTimeout);
+        resizeTimeout = setTimeout(() => {
+          if (!renderer || !camera) return;
+          camera.aspect = window.innerWidth / window.innerHeight;
+          camera.updateProjectionMatrix();
+          renderer.setSize(window.innerWidth, window.innerHeight);
+          rebuildAllFormations();
+          if (state.isCinemaMode && state.currentScene >= 0) {
+            activateScene(state.currentScene);
+          }
+        }, 160);
+      });
+
+      /* ----------------------------------------------------------------------
+         10. UI EVENT LISTENERS (CTA, PERSONALISATION, SHARE, MODAL)
+         ---------------------------------------------------------------------- */
+      // Launch show buttons (Hero CTA + Fixed Bottom Mobile CTA)
+      document.querySelectorAll('.js-start-show-btn').forEach((btn) => {
+        btn.addEventListener('click', () => startFullDroneShow(0));
+      });
+
+      // Exit & Replay buttons
+      document.getElementById('btn-exit-show').addEventListener('click', exitCinemaShow);
+      document.getElementById('btn-replay-show').addEventListener('click', () => startFullDroneShow(0));
+
+      // Interactive Scene Jump Dots
+      dom.sceneDots.forEach((dot) => {
+        dot.addEventListener('click', () => {
+          const targetAct = parseInt(dot.getAttribute('data-scene'), 10);
+          if (!Number.isNaN(targetAct)) {
+            startFullDroneShow(targetAct);
+          }
+        });
+      });
+
+      // Personalisation Form Submission
+      dom.form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        state.recipientName = sanitizeText(dom.inputName.value, 'HARI', 14).toUpperCase();
+        state.customTitle = sanitizeText(dom.inputTitle.value, 'MY FAVOURITE PERSON', 36).toUpperCase();
+        state.personalMessage = sanitizeText(
+          dom.inputMessage.value,
+          'You are my world, today and always.',
+          110
+        );
+
+        syncPersonalisationUI();
+        rebuildAllFormations();
+
+        // Update browser URL cleanly without page reload
+        const nextUrl = new URL(window.location.href);
+        nextUrl.searchParams.set('name', state.recipientName);
+        nextUrl.searchParams.set('title', state.customTitle);
+        nextUrl.searchParams.set('message', state.personalMessage);
+        window.history.replaceState({}, '', nextUrl.toString());
+
+        showToast(`Drone formations calibrated for ${state.recipientName}`);
+        startFullDroneShow(0);
+      });
+
+      // Shareable URL Generator & Clipboard Copy (using safe fallback for iframes)
+      function copyShareableLink() {
+        const currentName = sanitizeText(dom.inputName.value, state.recipientName, 14).toUpperCase();
+        const currentTitle = sanitizeText(dom.inputTitle.value, state.customTitle, 36).toUpperCase();
+        const currentMsg = sanitizeText(dom.inputMessage.value, state.personalMessage, 110);
+
+        const shareUrl = new URL(window.location.href.split('?')[0]);
+        shareUrl.searchParams.set('name', currentName);
+        shareUrl.searchParams.set('title', currentTitle);
+        shareUrl.searchParams.set('message', currentMsg);
+        const finalUrl = shareUrl.toString();
+
+        const tempInput = document.createElement('textarea');
+        tempInput.value = finalUrl;
+        tempInput.setAttribute('readonly', '');
+        tempInput.style.position = 'fixed';
+        tempInput.style.opacity = '0';
+        document.body.appendChild(tempInput);
+        tempInput.select();
+        try {
+          document.execCommand('copy');
+          showToast('Personalised show link copied!');
+        } catch (err) {
+          showToast('Share URL ready in address bar');
+        }
+        document.body.removeChild(tempInput);
+      }
+
+      document.getElementById('btn-share-link').addEventListener('click', copyShareableLink);
+      document.getElementById('btn-share-finale').addEventListener('click', copyShareableLink);
+
+      // README & Architecture Modal Controls
+      document.getElementById('btn-source-modal').addEventListener('click', () => {
+        dom.sourceModal.classList.remove('hidden');
+        dom.sourceModal.classList.add('flex');
+      });
+
+      document.getElementById('btn-close-modal').addEventListener('click', () => {
+        dom.sourceModal.classList.add('hidden');
+        dom.sourceModal.classList.remove('flex');
+      });
+
+      dom.sourceModal.addEventListener('click', (e) => {
+        if (e.target === dom.sourceModal) {
+          dom.sourceModal.classList.add('hidden');
+          dom.sourceModal.classList.remove('flex');
+        }
+      });
+
+      /* ----------------------------------------------------------------------
+         11. BOOTSTRAP ON WINDOW LOAD
+         ---------------------------------------------------------------------- */
+      window.addEventListener('load', () => {
+        const ok = initThreeScene();
+        if (ok) {
+          animate();
+        }
+      });
+    })();
+  </script>
 </body>
 </html>
