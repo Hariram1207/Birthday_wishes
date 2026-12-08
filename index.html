@@ -171,14 +171,14 @@
       position: absolute;
       top: 0;
       left: 0;
-      width: 40%;
+      width: 45%;
       height: 100%;
-      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.42), transparent);
-      animation: shimmerSweep 4.5s infinite;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.55), transparent);
+      animation: shimmerSweep 4.2s ease-in-out infinite;
       pointer-events: none;
     }
 
-    /* Landing Layer Transition */
+    /* Center Floating Editorial Title (No Heavy Card Box Blocking the 3D Sky) */
     #landing-overlay {
       position: relative;
       z-index: 10;
@@ -186,7 +186,7 @@
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      padding: calc(18px + var(--safe-top)) 20px calc(104px + var(--safe-bottom)) 20px;
+      padding: calc(14px + var(--safe-top)) 16px calc(98px + var(--safe-bottom)) 16px;
       transition: opacity 0.85s ease, transform 0.85s ease, visibility 0.85s;
     }
 
@@ -204,8 +204,8 @@
       right: 0;
       bottom: 0;
       z-index: 30;
-      padding: 12px 16px calc(14px + var(--safe-bottom)) 16px;
-      background: linear-gradient(to top, rgba(3, 2, 7, 0.94) 55%, rgba(3, 2, 7, 0.65) 85%, transparent 100%);
+      padding: 10px 14px calc(12px + var(--safe-bottom)) 14px;
+      background: linear-gradient(to top, rgba(3, 2, 7, 0.96) 55%, rgba(3, 2, 7, 0.68) 85%, transparent 100%);
       transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.5s ease;
     }
 
@@ -227,7 +227,7 @@
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      padding: calc(16px + var(--safe-top)) 18px calc(22px + var(--safe-bottom)) 18px;
+      padding: calc(14px + var(--safe-top)) 14px calc(18px + var(--safe-bottom)) 14px;
     }
 
     body.cinema-mode #cinema-hud {
@@ -243,6 +243,17 @@
       text-shadow:
         0 2px 24px rgba(2, 1, 5, 0.98),
         0 0 32px rgba(243, 216, 150, 0.24);
+    }
+
+    /* Compact Mobile-First Headline Scaling */
+    .hero-fluid-title {
+      font-size: clamp(2.05rem, 8.2vw, 3.85rem);
+      line-height: 1.05;
+    }
+
+    .cinema-fluid-title {
+      font-size: clamp(1.65rem, 6.8vw, 3.1rem);
+      line-height: 1.08;
     }
 
     /* Slide-Up Personalisation Drawer */
@@ -360,29 +371,29 @@
     </header>
 
     <!-- Center Floating Editorial Title (No Heavy Card Box Blocking the 3D Sky) -->
-    <section class="max-w-xl w-full mx-auto text-center my-auto px-2">
-      <p class="text-[10px] sm:text-[11px] uppercase tracking-[0.36em] text-champagne/80 font-medium mb-3 cinema-caption-shadow">
+    <section class="max-w-xl w-full mx-auto text-center my-auto px-1">
+      <p class="text-[10px] sm:text-[11px] uppercase tracking-[0.34em] text-champagne/85 font-medium mb-2.5 cinema-caption-shadow">
         ✦ Dedicated to <span class="text-amber-200 font-semibold js-recipient-name">HARI</span> ✦
       </p>
 
-      <h1 class="font-serif text-[2.6rem] sm:text-6xl leading-[1.05] font-semibold tracking-tight gold-text-gradient mb-3 cinema-caption-shadow">
+      <h1 class="font-serif hero-fluid-title font-semibold tracking-tight gold-text-gradient mb-2.5 cinema-caption-shadow">
         TONIGHT, THE SKY BELONGS TO YOU
       </h1>
 
-      <p class="font-serif italic text-xl sm:text-2xl text-amber-100/85 mb-8 cinema-caption-shadow">
+      <p class="font-serif italic text-lg sm:text-2xl text-amber-100/85 mb-6 sm:mb-8 cinema-caption-shadow">
         A magical surprise is waiting...
       </p>
 
       <button
         type="button"
-        class="js-start-show-btn btn-champagne cta-shimmer w-full sm:w-auto sm:min-w-[260px] rounded-2xl px-8 py-4 font-semibold text-xs sm:text-sm tracking-[0.18em] uppercase inline-flex items-center justify-center gap-2.5 cursor-pointer"
+        class="js-start-show-btn btn-champagne cta-shimmer w-full sm:w-auto sm:min-w-[260px] rounded-2xl px-7 py-3.5 sm:py-4 font-semibold text-xs sm:text-sm tracking-[0.18em] uppercase inline-flex items-center justify-center gap-2.5 cursor-pointer"
       >
         <span class="sparkle-anim text-base">✨</span>
         <span>START THE SHOW</span>
       </button>
     </section>
 
-    <div class="h-2"></div>
+    <div class="h-1"></div>
   </main>
 
   <!-- ========================================================================
@@ -393,23 +404,23 @@
       <button
         type="button"
         aria-label="Start the Romantic Drone Show"
-        class="js-start-show-btn btn-champagne cta-shimmer w-full rounded-2xl py-3.5 px-5 flex items-center justify-between cursor-pointer"
+        class="js-start-show-btn btn-champagne cta-shimmer w-full rounded-2xl py-3 px-4 sm:py-3.5 sm:px-5 flex items-center justify-between cursor-pointer"
       >
-        <div class="flex items-center gap-3 text-left">
-          <span class="w-9 h-9 rounded-xl bg-black/15 flex items-center justify-center text-lg shrink-0">
+        <div class="flex items-center gap-2.5 sm:gap-3 text-left min-w-0">
+          <span class="w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-black/15 flex items-center justify-center text-base sm:text-lg shrink-0">
             <span class="sparkle-anim">✨</span>
           </span>
-          <div>
-            <div class="font-bold text-[13px] sm:text-sm tracking-[0.12em] uppercase leading-tight text-[#080510]">
+          <div class="truncate">
+            <div class="font-bold text-[12px] sm:text-sm tracking-[0.11em] uppercase leading-tight text-[#080510] truncate">
               START THE ROMANTIC SHOW
             </div>
-            <div class="text-[11px] font-medium text-[#1b122c]/85 mt-0.5">
+            <div class="text-[10px] sm:text-[11px] font-medium text-[#1b122c]/85 mt-0.5 truncate">
               Tap to light up the sky
             </div>
           </div>
         </div>
 
-        <div class="w-8 h-8 rounded-full bg-black/15 flex items-center justify-center shrink-0">
+        <div class="w-8 h-8 rounded-full bg-black/15 flex items-center justify-center shrink-0 ml-2">
           <svg class="w-4 h-4 text-[#080510]" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M5.25 5.653c0-.856.917-1.398 1.667-.986l11.54 6.348a1.125 1.125 0 010 1.971l-11.54 6.347a1.125 1.125 0 01-1.667-.985V5.653z" />
           </svg>
@@ -422,7 +433,13 @@
        WHISPER-THIN CINEMA HUD (UNOBSTRUCTED 3D SKY & WATER REFLECTIONS)
        ======================================================================== -->
   <div id="cinema-hud" aria-live="polite">
-    <div class="flex items-center justify-end gap-2 max-w-5xl w-full mx-auto">
+    <div class="flex items-center justify-between gap-2 max-w-5xl w-full mx-auto">
+      <div class="luxury-pill rounded-full px-3 py-1 text-[10px] uppercase tracking-[0.22em] text-champagne/80 hidden sm:inline-flex items-center gap-1.5">
+        <span class="w-1.5 h-1.5 rounded-full bg-amber-300 animate-pulse"></span>
+        <span>Act <span id="hud-act-number">1</span> / 8</span>
+      </div>
+      <div class="sm:hidden"></div>
+
       <div class="interactive-hud luxury-pill rounded-full p-1 flex items-center gap-1">
         <button
           id="btn-audio-toggle-cinema"
@@ -442,7 +459,7 @@
           id="btn-exit-show"
           type="button"
           aria-label="Exit Drone Show"
-          class="hover:bg-white/10 text-amber-100/90 rounded-full px-3.5 py-1.5 text-[11px] font-medium tracking-[0.16em] uppercase transition flex items-center gap-1 cursor-pointer"
+          class="hover:bg-white/10 text-amber-100/90 rounded-full px-3 py-1.5 text-[11px] font-medium tracking-[0.14em] uppercase transition flex items-center gap-1 cursor-pointer"
         >
           <span>✕</span>
           <span>Close</span>
@@ -450,26 +467,26 @@
       </div>
     </div>
 
-    <!-- Bottom Whisper-Quiet Editorial Captions & Scene Indicators -->
-    <div class="max-w-2xl w-full mx-auto text-center space-y-2.5">
+    <!-- Bottom Whisper-Quiet Editorial Captions & 8-Act Scene Indicators -->
+    <div class="max-w-2xl w-full mx-auto text-center space-y-2">
       <div id="cinema-caption-box" class="px-2">
-        <p id="cinema-kicker" class="text-[10px] sm:text-xs uppercase tracking-[0.38em] text-champagne/85 font-medium mb-1 cinema-caption-shadow">
-          1,100 DRONES ASCENDING
+        <p id="cinema-kicker" class="text-[9px] sm:text-xs uppercase tracking-[0.34em] text-champagne/85 font-medium mb-1 cinema-caption-shadow">
+          DRONES ASCENDING
         </p>
-        <h2 id="cinema-headline" class="font-serif text-3xl sm:text-5xl font-semibold leading-tight gold-text-gradient cinema-caption-shadow">
+        <h2 id="cinema-headline" class="font-serif cinema-fluid-title font-semibold gold-text-gradient cinema-caption-shadow">
           Tonight, The Sky Awakens...
         </h2>
-        <p id="cinema-submessage" class="font-serif italic text-base sm:text-lg text-amber-100/85 max-w-md mx-auto mt-1 cinema-caption-shadow hidden">
+        <p id="cinema-submessage" class="font-serif italic text-sm sm:text-lg text-amber-100/85 max-w-md mx-auto mt-1 cinema-caption-shadow hidden">
           You are my world, today and always.
         </p>
       </div>
 
       <!-- Finale Actions -->
-      <div id="finale-actions" class="interactive-hud hidden pt-1 flex items-center justify-center gap-2.5">
+      <div id="finale-actions" class="interactive-hud hidden pt-0.5 flex items-center justify-center gap-2">
         <button
           id="btn-replay-show"
           type="button"
-          class="btn-champagne rounded-full px-5 py-2 text-[11px] font-bold uppercase tracking-[0.16em] inline-flex items-center gap-1.5 cursor-pointer"
+          class="btn-champagne rounded-full px-4 sm:px-5 py-2 text-[11px] font-bold uppercase tracking-[0.14em] inline-flex items-center gap-1.5 cursor-pointer"
         >
           <span>↻ Replay</span>
         </button>
@@ -482,13 +499,32 @@
         </button>
       </div>
 
-      <!-- Hairline Scene Progress Dots -->
-      <div class="interactive-hud flex items-center justify-center gap-1.5 pt-0.5">
-        <button type="button" data-scene="0" class="scene-dot h-1 w-6 rounded-full bg-amber-300 transition-all cursor-pointer" aria-label="Scene 1"></button>
-        <button type="button" data-scene="1" class="scene-dot h-1 w-6 rounded-full bg-white/20 hover:bg-white/40 transition-all cursor-pointer" aria-label="Scene 2"></button>
-        <button type="button" data-scene="2" class="scene-dot h-1 w-6 rounded-full bg-white/20 hover:bg-white/40 transition-all cursor-pointer" aria-label="Scene 3"></button>
-        <button type="button" data-scene="3" class="scene-dot h-1 w-6 rounded-full bg-white/20 hover:bg-white/40 transition-all cursor-pointer" aria-label="Scene 4"></button>
-        <button type="button" data-scene="4" class="scene-dot h-1 w-6 rounded-full bg-white/20 hover:bg-white/40 transition-all cursor-pointer" aria-label="Scene 5"></button>
+      <!-- Hairline 8-Act Scene Progress Indicators (Touch-Friendly Hit Targets) -->
+      <div class="interactive-hud flex items-center justify-center gap-1 sm:gap-1.5 pt-0.5">
+        <button type="button" data-scene="0" class="scene-dot py-2 px-0.5 cursor-pointer group" aria-label="Act 1: Drone Takeoff">
+          <span class="dot-bar block h-1 w-5 sm:w-7 rounded-full bg-amber-300 transition-all"></span>
+        </button>
+        <button type="button" data-scene="1" class="scene-dot py-2 px-0.5 cursor-pointer group" aria-label="Act 2: Sculpted 3D Heart">
+          <span class="dot-bar block h-1 w-3.5 sm:w-5 rounded-full bg-white/25 group-hover:bg-white/45 transition-all"></span>
+        </button>
+        <button type="button" data-scene="2" class="scene-dot py-2 px-0.5 cursor-pointer group" aria-label="Act 3: Infinity Love Loop">
+          <span class="dot-bar block h-1 w-3.5 sm:w-5 rounded-full bg-white/25 group-hover:bg-white/45 transition-all"></span>
+        </button>
+        <button type="button" data-scene="3" class="scene-dot py-2 px-0.5 cursor-pointer group" aria-label="Act 4: Blooming 3D Rose">
+          <span class="dot-bar block h-1 w-3.5 sm:w-5 rounded-full bg-white/25 group-hover:bg-white/45 transition-all"></span>
+        </button>
+        <button type="button" data-scene="4" class="scene-dot py-2 px-0.5 cursor-pointer group" aria-label="Act 5: Cupid Arrow & Heart">
+          <span class="dot-bar block h-1 w-3.5 sm:w-5 rounded-full bg-white/25 group-hover:bg-white/45 transition-all"></span>
+        </button>
+        <button type="button" data-scene="5" class="scene-dot py-2 px-0.5 cursor-pointer group" aria-label="Act 6: Interlocking Promise Rings">
+          <span class="dot-bar block h-1 w-3.5 sm:w-5 rounded-full bg-white/25 group-hover:bg-white/45 transition-all"></span>
+        </button>
+        <button type="button" data-scene="6" class="scene-dot py-2 px-0.5 cursor-pointer group" aria-label="Act 7: Personalised Name">
+          <span class="dot-bar block h-1 w-3.5 sm:w-5 rounded-full bg-white/25 group-hover:bg-white/45 transition-all"></span>
+        </button>
+        <button type="button" data-scene="7" class="scene-dot py-2 px-0.5 cursor-pointer group" aria-label="Act 8: Grand Finale">
+          <span class="dot-bar block h-1 w-3.5 sm:w-5 rounded-full bg-white/25 group-hover:bg-white/45 transition-all"></span>
+        </button>
       </div>
     </div>
   </div>
@@ -621,6 +657,7 @@
       const dom = {
         canvas: document.getElementById('sky-canvas'),
         fallback: document.getElementById('webgl-fallback'),
+        hudActNumber: document.getElementById('hud-act-number'),
         cinemaKicker: document.getElementById('cinema-kicker'),
         cinemaHeadline: document.getElementById('cinema-headline'),
         cinemaSubmessage: document.getElementById('cinema-submessage'),
@@ -806,10 +843,42 @@
       });
 
       /* ----------------------------------------------------------------------
-         3. THREE.JS SCENE, CONTROLLED BLOOM & REALISTIC 3D DRONE HARDWARE
+         3. THREE.JS SCENE, ADAPTIVE MOBILE FRAMING & REALISTIC 3D DRONES
          ---------------------------------------------------------------------- */
-      const isMobileViewport = window.innerWidth < 768;
-      const DRONE_COUNT = state.reducedMotion ? 560 : (isMobileViewport ? 950 : 1150);
+      function getViewportMetrics() {
+        const w = window.innerWidth;
+        const h = window.innerHeight;
+        const aspect = w / Math.max(1, h);
+        const isPortrait = aspect < 0.85;
+        const isSmallMobile = w <= 430;
+        // Compute safe horizontal & vertical visible span at z = 0 for a 46-deg vertical FOV camera
+        // At distance D, visibleHalfHeight = D * tan(23 deg) = D * 0.4245
+        // visibleHalfWidth = visibleHalfHeight * aspect
+        const baseDistance = isPortrait ? Math.min(76, Math.max(54, 34 / Math.max(0.42, aspect))) : 48;
+        const visibleHalfHeight = baseDistance * Math.tan(THREE.MathUtils.degToRad(23));
+        const visibleHalfWidth = visibleHalfHeight * aspect;
+        // Keep a 14% horizontal & 22% vertical safety margin so HUD & edges never clip
+        const safeHalfWidth = visibleHalfWidth * 0.84;
+        const safeHalfHeight = visibleHalfHeight * 0.72;
+        return {
+          w,
+          h,
+          aspect,
+          isPortrait,
+          isSmallMobile,
+          baseDistance,
+          safeHalfWidth,
+          safeHalfHeight,
+        };
+      }
+
+      const initialMetrics = getViewportMetrics();
+      const deviceCores = navigator.hardwareConcurrency || 4;
+      const DRONE_COUNT = state.reducedMotion
+        ? 540
+        : initialMetrics.isSmallMobile
+          ? (deviceCores <= 4 ? 820 : 960)
+          : 1200;
 
       let renderer, scene, camera, composer, bloomPass;
       let droneChassisMesh, droneRotorMesh, droneLedLensMesh, droneHaloMesh, droneBeaconMesh, droneDownwashMesh;
@@ -825,27 +894,34 @@
         ambient: [],
         ground: [],
         heart: [],
-        iLoveYou: [],
+        infinityLoop: [],
+        bloomingRose: [],
+        cupidHeart: [],
+        promiseRings: [],
         nameWithHeart: [],
         finaleHeart: [],
       };
 
-      // Cinematic Camera Rig with Orbital Angle & Smooth Damping
+      // Cinematic Camera Rig with Adaptive Mobile Distance, Gyroscope & Touch Parallax
       const cameraRig = {
         x: 0,
         y: 6,
-        z: 58,
+        z: initialMetrics.baseDistance + 6,
         lookX: 0,
-        lookY: 11,
+        lookY: 12.5,
         lookZ: 0,
         orbitAngle: 0,
-        orbitRadius: 52,
+        orbitRadius: initialMetrics.baseDistance,
         dragYaw: 0,
         dragPitch: 0,
         targetYaw: 0,
         targetPitch: 0,
+        gyroYaw: 0,
+        gyroPitch: 0,
+        pinchZoomOffset: 0,
         heartPulse: 0,
         heartRipple: 0,
+        activeAnimMode: 'none',
         useOrbit: false,
       };
 
@@ -998,17 +1074,56 @@
       }
 
       /* ----------------------------------------------------------------------
-         4. SCULPTED 3D HEART WITH ORBITAL ESCORTS & CRISP 3D TYPOGRAPHY
+         4. ADAPTIVE SCULPTED 3D ROMANTIC FORMATIONS (100% PORTRAIT-SAFE)
          ---------------------------------------------------------------------- */
+      // Helper to auto-fit any generated 3D point cloud inside the current viewport's safe frustum
+      function fitPointsToSafeFrustum(points, centerY = 13.5, maxWidthRatio = 1.0, maxHeightRatio = 1.0) {
+        if (!points || points.length === 0) return points;
+        const m = getViewportMetrics();
+        let minX = Infinity, maxX = -Infinity, minY = Infinity, maxY = -Infinity;
+        for (let i = 0; i < points.length; i++) {
+          const p = points[i];
+          if (p.x < minX) minX = p.x;
+          if (p.x > maxX) maxX = p.x;
+          if (p.y < minY) minY = p.y;
+          if (p.y > maxY) maxY = p.y;
+        }
+        const halfW = Math.max(0.1, (maxX - minX) * 0.5);
+        const halfH = Math.max(0.1, (maxY - minY) * 0.5);
+        const midX = (minX + maxX) * 0.5;
+        const midY = (minY + maxY) * 0.5;
+
+        const targetHalfW = m.safeHalfWidth * maxWidthRatio;
+        const targetHalfH = m.safeHalfHeight * maxHeightRatio;
+        const scaleFactor = Math.min(1.0, targetHalfW / halfW, targetHalfH / halfH);
+
+        for (let i = 0; i < points.length; i++) {
+          const p = points[i];
+          p.x = (p.x - midX) * scaleFactor;
+          p.y = (p.y - midY) * scaleFactor + centerY;
+          p.z = p.z * Math.max(0.65, scaleFactor);
+          if (typeof p.orbitRx === 'number') {
+            p.orbitRx *= scaleFactor;
+            p.orbitRz *= scaleFactor;
+            p.orbitCenterY = centerY;
+          }
+          if (typeof p.radialDist === 'number') {
+            p.radialDist *= scaleFactor;
+          }
+        }
+        return points;
+      }
+
       function generateAmbientFormation(count) {
+        const m = getViewportMetrics();
         const pts = [];
         for (let i = 0; i < count; i++) {
           const angle = Math.random() * Math.PI * 2;
-          const radius = 12 + Math.random() * 42;
+          const radius = 8 + Math.random() * (m.isPortrait ? 24 : 38);
           pts.push(
             new THREE.Vector3(
-              Math.cos(angle) * radius * 1.25,
-              3 + Math.random() * 34,
+              Math.cos(angle) * radius * (m.isPortrait ? 0.85 : 1.25),
+              2 + Math.random() * 28,
               Math.sin(angle) * radius * 0.85 - 8
             )
           );
@@ -1017,34 +1132,35 @@
       }
 
       function generateGroundLaunchGrid(count) {
+        const m = getViewportMetrics();
         const pts = [];
-        const cols = Math.ceil(Math.sqrt(count * 1.7));
+        const aspectRatio = m.isPortrait ? 1.15 : 1.7;
+        const cols = Math.ceil(Math.sqrt(count * aspectRatio));
         const rows = Math.ceil(count / cols);
-        const spacingX = 1.52;
-        const spacingZ = 1.35;
+        const spacingX = m.isPortrait ? 1.15 : 1.52;
+        const spacingZ = m.isPortrait ? 1.25 : 1.35;
         for (let i = 0; i < count; i++) {
           const c = i % cols;
           const r = Math.floor(i / cols);
           pts.push(
             new THREE.Vector3(
-              (c - cols / 2) * spacingX + (Math.random() - 0.5) * 0.22,
+              (c - cols / 2) * spacingX + (Math.random() - 0.5) * 0.2,
               -14.5,
-              (r - rows / 2) * spacingZ - 6 + (Math.random() - 0.5) * 0.22
+              (r - rows / 2) * spacingZ - 6 + (Math.random() - 0.5) * 0.2
             )
           );
         }
         return pts;
       }
 
-      // Sculpted Volumetric 3D Heart + Orbital Escort Ring
-      function generateVolumetricHeart(count, scale = 1.0, centerY = 13.5, depthThickness = 5.8, includeEscortRing = true) {
+      // 1. Sculpted Volumetric 3D Heart + Tilted Orbital Escort Ring
+      function generateVolumetricHeart(count, scale = 1.0, centerY = 13.5, depthThickness = 5.6, includeEscortRing = true) {
         const pts = [];
         const escortCount = includeEscortRing ? Math.floor(count * 0.11) : 0;
         const heartBodyCount = count - escortCount;
         const layers = 6;
 
         for (let i = 0; i < heartBodyCount; i++) {
-          // Higher density on the outer silhouette rim (layerIdx 0 & 1) for razor-sharp outline
           const rawMod = i % 10;
           const layerIdx = rawMod < 4 ? 0 : (rawMod < 7 ? 1 : (rawMod % layers));
           const layerNorm = layerIdx / (layers - 1);
@@ -1072,17 +1188,15 @@
           pts.push(pt);
         }
 
-        // Tilted Celestial Escort Ring orbiting the 3D Heart
         for (let j = 0; j < escortCount; j++) {
           const theta = (j / escortCount) * Math.PI * 2;
-          const ringRx = 22.5 * scale;
-          const ringRz = 13.5 * scale;
+          const ringRx = 21.5 * scale;
+          const ringRz = 13.0 * scale;
           const rx = Math.cos(theta) * ringRx;
           const rz = Math.sin(theta) * ringRz;
-          // Tilt ring by 22 degrees
           const tilt = 0.38;
           const pt = new THREE.Vector3(
-            rx * Math.cos(tilt) - Math.sin(theta) * 3.2 * Math.sin(tilt),
+            rx * Math.cos(tilt) - Math.sin(theta) * 3.0 * Math.sin(tilt),
             centerY + rx * Math.sin(tilt) * 0.45,
             rz
           );
@@ -1094,10 +1208,268 @@
           pts.push(pt);
         }
 
-        return pts;
+        return fitPointsToSafeFrustum(pts, centerY, 0.96, 0.94);
       }
 
-      // Multi-Layered 3D Typography Rasterizer (Crisp Front LED Face + Depth-Offset Back Halo)
+      // 2. Intertwining 3D Infinity Love Loop (Lemniscate Ribbon + Travelling Sparkle Pulse + Center Mini Heart)
+      function generateInfinityLoveLoop(count, centerY = 13.5) {
+        const pts = [];
+        const centerHeartCount = Math.floor(count * 0.14);
+        const ribbonCount = count - centerHeartCount;
+
+        // Multi-strand 3D twisted Lemniscate of Bernoulli
+        for (let i = 0; i < ribbonCount; i++) {
+          const t = (i / ribbonCount) * Math.PI * 2;
+          const strand = i % 5;
+          const strandAngle = (strand / 5) * Math.PI * 2 + t * 3.0;
+          const tubeRadius = 0.85 + (strand % 2) * 0.35;
+
+          const denom = 1 + Math.sin(t) * Math.sin(t);
+          const baseX = (21.5 * Math.cos(t)) / denom;
+          const baseY = (11.5 * Math.sin(t) * Math.cos(t)) / denom;
+          const baseZ = Math.sin(t) * 4.2;
+
+          const pt = new THREE.Vector3(
+            baseX + Math.cos(strandAngle) * tubeRadius * 0.55,
+            baseY + Math.sin(strandAngle) * tubeRadius + centerY,
+            baseZ + Math.cos(strandAngle) * tubeRadius
+          );
+          pt.infinityPhase = t;
+          pts.push(pt);
+        }
+
+        // Delicate glowing heart nestled inside the infinity crossover
+        for (let j = 0; j < centerHeartCount; j++) {
+          const t = (j / centerHeartCount) * Math.PI * 2;
+          const r = 0.24 + (j % 3) * 0.04;
+          const hx = 16 * Math.pow(Math.sin(t), 3) * r;
+          const hy = (13 * Math.cos(t) - 5 * Math.cos(2 * t) - 2 * Math.cos(3 * t) - Math.cos(4 * t)) * r;
+          const pt = new THREE.Vector3(hx, hy + centerY, (j % 2 === 0 ? 1 : -1) * 0.8);
+          pt.radialDist = Math.hypot(hx, hy);
+          pts.push(pt);
+        }
+
+        return fitPointsToSafeFrustum(pts, centerY, 0.98, 0.90);
+      }
+
+      // 3. 3D Blooming Rose (Layered Fibonacci Spiral Petals + Emerald-Gold Stem & Leaves)
+      function generateBloomingRose(count, centerY = 14.0) {
+        const pts = [];
+        const stemAndLeavesCount = Math.floor(count * 0.24);
+        const blossomCount = count - stemAndLeavesCount;
+
+        // Layered 3D Rose Blossom Petals (tilted slightly toward camera for sculptural depth)
+        const tiltX = 0.36;
+        const cosT = Math.cos(tiltX);
+        const sinT = Math.sin(tiltX);
+
+        for (let i = 0; i < blossomCount; i++) {
+          const norm = i / blossomCount;
+          // 5 concentric petal tiers blooming outward
+          const tier = Math.floor(norm * 5);
+          const tierProgress = (norm * 5) - tier;
+          const petalsInTier = 3 + tier * 2;
+          const theta = tierProgress * Math.PI * 2 + tier * 0.65;
+
+          const petalWave = Math.abs(Math.sin((petalsInTier * 0.5) * theta));
+          const baseRadius = 2.2 + tier * 2.35;
+          const r = baseRadius * (0.62 + 0.48 * petalWave);
+
+          // Cupped upward petal curvature
+          const cupHeight = Math.pow(r / 13.5, 1.55) * 7.8 - petalWave * 1.1;
+
+          const localX = Math.cos(theta) * r;
+          const localY = cupHeight - 2.2;
+          const localZ = Math.sin(theta) * r;
+
+          const rotY = localY * cosT - localZ * sinT;
+          const rotZ = localY * sinT + localZ * cosT;
+
+          const pt = new THREE.Vector3(localX, rotY + centerY + 3.2, rotZ);
+          pt.petalTier = tier;
+          pt.radialDist = r;
+          pts.push(pt);
+        }
+
+        // Graceful S-curved Stem & Two Sculpted Leaves below the Blossom
+        const stemCount = Math.floor(stemAndLeavesCount * 0.45);
+        const leafCount = stemAndLeavesCount - stemCount;
+
+        for (let s = 0; s < stemCount; s++) {
+          const u = s / stemCount; // 0 at blossom base -> 1 at bottom of stem
+          const sy = centerY + 1.0 - u * 16.5;
+          const sx = Math.sin(u * Math.PI * 1.15) * 1.45 + ((s % 3) - 1) * 0.18;
+          const sz = Math.cos(u * Math.PI) * 0.8 + ((s % 2) - 0.5) * 0.18;
+          pts.push(new THREE.Vector3(sx, sy, sz));
+        }
+
+        for (let l = 0; l < leafCount; l++) {
+          const isLeftLeaf = l % 2 === 0;
+          const side = isLeftLeaf ? -1 : 1;
+          const attachY = isLeftLeaf ? centerY - 5.2 : centerY - 8.4;
+          const u = (l / leafCount);
+          const leafSpan = u * 7.2;
+          const leafWidth = Math.sin(u * Math.PI) * 2.2 * (((l >> 1) % 5) / 2 - 1);
+          const lx = side * (0.8 + leafSpan);
+          const ly = attachY + Math.sin(u * Math.PI * 0.75) * 2.4 + leafWidth * 0.45;
+          const lz = leafWidth * 0.65;
+          pts.push(new THREE.Vector3(lx, ly, lz));
+        }
+
+        return fitPointsToSafeFrustum(pts, centerY, 0.92, 0.95);
+      }
+
+      // 4. Cupid's Shooting Star Arrow Piercing a Sculpted 3D Heart
+      function generateCupidHeart(count, centerY = 13.5) {
+        const pts = [];
+        const arrowCount = Math.floor(count * 0.24);
+        const heartCount = count - arrowCount;
+
+        // Sculpted Heart Core
+        const layers = 5;
+        for (let i = 0; i < heartCount; i++) {
+          const rawMod = i % 10;
+          const layerIdx = rawMod < 4 ? 0 : (rawMod % layers);
+          const layerNorm = layerIdx / (layers - 1);
+          const rScale = 1.0 - layerNorm * 0.42;
+
+          const t = ((i / heartCount) * Math.PI * 2 * 4.0 + layerIdx * 0.4) % (Math.PI * 2);
+          const hx = 14.5 * Math.pow(Math.sin(t), 3) * rScale;
+          const hy = (11.8 * Math.cos(t) - 4.6 * Math.cos(2 * t) - 1.8 * Math.cos(3 * t) - Math.cos(4 * t)) * rScale;
+          const hz = (Math.floor(i / layers) % 2 === 0 ? 1 : -1) * Math.sin(layerNorm * Math.PI * 0.5) * 4.5;
+
+          const pt = new THREE.Vector3(hx, hy + centerY, hz);
+          pt.radialDist = Math.hypot(hx, hy);
+          pts.push(pt);
+        }
+
+        // Diagonal Cupid Arrow + Comet Trail piercing from bottom-left to top-right
+        const angle = 0.56; // ~32 degrees upward diagonal
+        const cosA = Math.cos(angle);
+        const sinA = Math.sin(angle);
+
+        const headCount = Math.floor(arrowCount * 0.24);
+        const fletchCount = Math.floor(arrowCount * 0.24);
+        const shaftCount = arrowCount - headCount - fletchCount;
+
+        // Arrow Shaft & Shooting Star Trail
+        for (let s = 0; s < shaftCount; s++) {
+          const u = (s / shaftCount) * 44 - 22; // -22 to +22 along arrow axis
+          const ringR = (s % 4) * 0.14;
+          const ringTheta = s * 1.1;
+          const localX = u;
+          const localY = Math.sin(ringTheta) * ringR;
+          const localZ = Math.cos(ringTheta) * ringR + 1.8;
+
+          const pt = new THREE.Vector3(
+            localX * cosA - localY * sinA,
+            localX * sinA + localY * cosA + centerY,
+            localZ
+          );
+          pt.isArrowTrail = u < -8;
+          pts.push(pt);
+        }
+
+        // Faceted Arrowhead Tip at +22
+        for (let h = 0; h < headCount; h++) {
+          const u = h / headCount; // 0 at base -> 1 at sharp point
+          const localX = 18.5 + u * 5.2;
+          const spread = (1 - u) * 2.4 * ((h % 2 === 0) ? 1 : -1);
+          const localZ = ((h % 3) - 1) * (1 - u) * 0.9 + 1.8;
+          pts.push(
+            new THREE.Vector3(
+              localX * cosA - spread * sinA,
+              localX * sinA + spread * cosA + centerY,
+              localZ
+            )
+          );
+        }
+
+        // Feathered Tail Fletching at -22
+        for (let f = 0; f < fletchCount; f++) {
+          const u = f / fletchCount;
+          const localX = -23.5 + u * 4.8;
+          const wing = (1 - u * 0.45) * 2.3 * ((f % 2 === 0) ? 1 : -1);
+          const localZ = ((f % 3) - 1) * 0.7 + 1.8;
+          pts.push(
+            new THREE.Vector3(
+              localX * cosA - wing * sinA,
+              localX * sinA + wing * cosA + centerY,
+              localZ
+            )
+          );
+        }
+
+        return fitPointsToSafeFrustum(pts, centerY, 0.96, 0.92);
+      }
+
+      // 5. Interlocking 3D Promise / Wedding Rings with Sparkling Crown Diamond
+      function generatePromiseRings(count, centerY = 13.0) {
+        const pts = [];
+        const diamondCount = Math.floor(count * 0.16);
+        const perRingCount = Math.floor((count - diamondCount) * 0.5);
+
+        const buildTorusBand = (offsetX, offsetY, tiltZ, tiltX, isLeft) => {
+          const R = 8.4; // Major ring radius
+          const rTube = 0.85; // Thick luxury band profile
+          const cosZ = Math.cos(tiltZ), sinZ = Math.sin(tiltZ);
+          const cosX = Math.cos(tiltX), sinX = Math.sin(tiltX);
+
+          for (let i = 0; i < perRingCount; i++) {
+            const u = (i / perRingCount) * Math.PI * 2;
+            const v = ((i * 7) % 16) / 16 * Math.PI * 2;
+            const bx = (R + rTube * Math.cos(v)) * Math.cos(u);
+            const by = (R + rTube * Math.cos(v)) * Math.sin(u);
+            const bz = rTube * Math.sin(v);
+
+            // Rotate X then Z
+            const y1 = by * cosX - bz * sinX;
+            const z1 = by * sinX + bz * cosX;
+            const x2 = bx * cosZ - y1 * sinZ;
+            const y2 = bx * sinZ + y1 * cosZ;
+
+            const pt = new THREE.Vector3(x2 + offsetX, y2 + offsetY + centerY, z1 + (isLeft ? 0.6 : -0.6));
+            pt.isRingBand = true;
+            pts.push(pt);
+          }
+        };
+
+        // Two interlocking tilted bands
+        buildTorusBand(-4.6, -1.2, 0.28, 0.34, true);
+        buildTorusBand(4.6, -1.2, -0.28, -0.34, false);
+
+        // Solitaire Brilliant-Cut Diamond Crown above the right ring
+        const diamondCenterX = 7.4;
+        const diamondCenterY = centerY + 7.4;
+        for (let d = 0; d < diamondCount; d++) {
+          const u = d / diamondCount;
+          const theta = d * 2.39996; // Golden angle distribution
+          let dx, dy, dz;
+          if (u < 0.45) {
+            // Upper Crown Facets
+            const hNorm = u / 0.45;
+            const rad = 3.1 * (1 - hNorm * 0.45);
+            dx = Math.cos(theta) * rad;
+            dy = hNorm * 1.7;
+            dz = Math.sin(theta) * rad;
+          } else {
+            // Lower Pavilion Cone
+            const pNorm = (u - 0.45) / 0.55;
+            const rad = 3.1 * (1 - pNorm);
+            dx = Math.cos(theta) * rad;
+            dy = -pNorm * 3.1;
+            dz = Math.sin(theta) * rad;
+          }
+          const pt = new THREE.Vector3(dx + diamondCenterX, dy + diamondCenterY, dz);
+          pt.isDiamondSparkle = true;
+          pt.sparklePhase = d * 0.7;
+          pts.push(pt);
+        }
+
+        return fitPointsToSafeFrustum(pts, centerY, 0.96, 0.92);
+      }
+
+      // Multi-Layered 3D Typography Rasterizer (Auto-scales to 100% fit Mobile Portrait & Desktop)
       function sampleTextTo3DPoints(text, targetCount, options = {}) {
         const {
           maxWidthWorld = 44,
@@ -1149,22 +1521,21 @@
           return generateVolumetricHeart(targetCount, 0.85, centerY, 5.0, false);
         }
 
-        const aspect = window.innerWidth / Math.max(1, window.innerHeight);
-        const responsiveWidth = aspect < 0.75 ? maxWidthWorld * 0.78 : maxWidthWorld;
+        const m = getViewportMetrics();
+        const desiredWidth = Math.min(maxWidthWorld, m.safeHalfWidth * 1.92);
 
         const result = [];
         for (let i = 0; i < targetCount; i++) {
           const pickIdx = Math.floor((i / targetCount) * candidates.length) % candidates.length;
           const pt = candidates[pickIdx];
-          // Front LED face (70% of drones) + subtle recessed depth back-halo (30% of drones)
           const isFrontFace = (i % 10) < 7;
           const zLayer = isFrontFace
             ? (0.55 + Math.random() * 0.35)
             : -(0.75 + Math.random() * (zDepth * 0.5));
 
           const v = new THREE.Vector3(
-            pt.nx * responsiveWidth + (Math.random() - 0.5) * 0.10,
-            pt.ny * responsiveWidth + centerY + (Math.random() - 0.5) * 0.10,
+            pt.nx * desiredWidth + (Math.random() - 0.5) * 0.08,
+            pt.ny * desiredWidth + centerY + (Math.random() - 0.5) * 0.08,
             zLayer
           );
           v.isBackHalo = !isFrontFace;
@@ -1174,30 +1545,38 @@
       }
 
       function generateNameWithHeartFormation(nameStr, totalCount) {
-        const nameShare = Math.floor(totalCount * 0.65);
+        const m = getViewportMetrics();
+        const nameShare = Math.floor(totalCount * 0.64);
         const heartShare = totalCount - nameShare;
+
+        const nameCenterY = m.isPortrait ? 17.8 : 17.4;
+        const heartCenterY = m.isPortrait ? 5.6 : 4.6;
 
         const namePts = sampleTextTo3DPoints(nameStr, nameShare, {
           maxWidthWorld: nameStr.length <= 5 ? 36 : 44,
-          centerY: 17.4,
+          centerY: nameCenterY,
           zDepth: 1.8,
         });
 
-        const heartPts = generateVolumetricHeart(heartShare, 0.45, 4.4, 3.0, false);
+        const heartPts = generateVolumetricHeart(heartShare, 0.44, heartCenterY, 2.8, false);
         return namePts.concat(heartPts);
       }
 
       function rebuildAllFormations() {
         formations.ambient = generateAmbientFormation(DRONE_COUNT);
         formations.ground = generateGroundLaunchGrid(DRONE_COUNT);
-        formations.heart = generateVolumetricHeart(DRONE_COUNT, isMobileViewport ? 0.84 : 1.04, 13.5, 5.8, true);
+        formations.heart = generateVolumetricHeart(DRONE_COUNT, 1.04, 13.5, 5.6, true);
+        formations.infinityLoop = generateInfinityLoveLoop(DRONE_COUNT, 13.5);
+        formations.bloomingRose = generateBloomingRose(DRONE_COUNT, 13.8);
+        formations.cupidHeart = generateCupidHeart(DRONE_COUNT, 13.5);
+        formations.promiseRings = generatePromiseRings(DRONE_COUNT, 13.2);
         formations.iLoveYou = sampleTextTo3DPoints('I LOVE YOU', DRONE_COUNT, {
           maxWidthWorld: 46,
           centerY: 13.5,
           zDepth: 1.9,
         });
         formations.nameWithHeart = generateNameWithHeartFormation(state.recipientName, DRONE_COUNT);
-        formations.finaleHeart = generateVolumetricHeart(DRONE_COUNT, isMobileViewport ? 0.96 : 1.16, 14.5, 6.4, true);
+        formations.finaleHeart = generateVolumetricHeart(DRONE_COUNT, 1.15, 14.2, 6.2, true);
       }
 
       /* ----------------------------------------------------------------------
@@ -1205,6 +1584,7 @@
          ---------------------------------------------------------------------- */
       function buildNightEnvironment() {
         // 1. Multi-Depth Starfields
+        const isMobileViewport = initialMetrics.isSmallMobile || initialMetrics.isPortrait;
         const createStarLayer = (count, minR, maxR, size, opacity) => {
           const geo = new THREE.BufferGeometry();
           const pos = new Float32Array(count * 3);
@@ -1396,6 +1776,7 @@
       }
 
       function initThreeScene() {
+        const isMobileViewport = initialMetrics.isSmallMobile || initialMetrics.isPortrait;
         try {
           renderer = new THREE.WebGLRenderer({
             canvas: dom.canvas,
@@ -1591,7 +1972,7 @@
             (RISING MORTAR TRAIL -> CHRYSANTHEMUM / WILLOW / PALM / RING BURSTS)
          ---------------------------------------------------------------------- */
       const fwShells = [];
-      const FW_SPARKS_PER_SHELL = isMobileViewport ? 120 : 185;
+      const FW_SPARKS_PER_SHELL = (initialMetrics.isSmallMobile || initialMetrics.isPortrait) ? 120 : 185;
       const FW_MAX_SHELLS = 7;
       let fwSparkGeo, fwSparkPoints;
 
@@ -1933,62 +2314,73 @@
 
       function highlightSceneDot(sceneIdx) {
         state.currentScene = sceneIdx;
+        if (dom.hudActNumber) {
+          dom.hudActNumber.textContent = String(sceneIdx + 1);
+        }
         dom.sceneDots.forEach((dot, idx) => {
+          const bar = dot.querySelector('.dot-bar');
+          if (!bar) return;
           if (idx === sceneIdx) {
-            dot.classList.remove('bg-white/20', 'w-6');
-            dot.classList.add('bg-amber-300', 'w-10');
+            bar.classList.remove('bg-white/25', 'w-3.5', 'sm:w-5');
+            bar.classList.add('bg-amber-300', 'w-7', 'sm:w-10');
           } else {
-            dot.classList.remove('bg-amber-300', 'w-10');
-            dot.classList.add('bg-white/20', 'w-6');
+            bar.classList.remove('bg-amber-300', 'w-7', 'sm:w-10');
+            bar.classList.add('bg-white/25', 'w-3.5', 'sm:w-5');
           }
         });
       }
 
       function activateScene(sceneIdx) {
+        const m = getViewportMetrics();
+        const baseZ = m.baseDistance;
+
         highlightSceneDot(sceneIdx);
         clearInterval(fireworkInterval);
         gsap.killTweensOf(cameraRig);
+        cameraRig.pinchZoomOffset = 0;
 
         if (sceneIdx === 0) {
-          // SCENE 1: CASCADING RADIAL TAKEOFF FROM THE WATERFRONT
+          // ACT 1: CASCADING RADIAL TAKEOFF FROM THE WATERFRONT
           cameraRig.heartPulse = 0;
           cameraRig.heartRipple = 0;
+          cameraRig.activeAnimMode = 'takeoff';
           cameraRig.useOrbit = false;
           gsap.to(stardustPoints.material, { opacity: 0, duration: 0.8 });
-          morphDronesTo(formations.ambient, 3.8, { instantFromGround: true, waveMode: 'takeoff' });
+          morphDronesTo(formations.ambient, 3.6, { instantFromGround: true, waveMode: 'takeoff' });
 
           cameraRig.x = 0;
-          cameraRig.y = -9;
-          cameraRig.z = 66;
+          cameraRig.y = -8;
+          cameraRig.z = baseZ + 14;
           cameraRig.lookY = 4;
           gsap.to(cameraRig, {
             x: 0,
             y: 9,
-            z: 49,
+            z: baseZ,
             lookY: 13,
-            duration: 6.2,
+            duration: 5.8,
             ease: 'power2.out',
           });
 
           updateCaptionOverlay({
-            kicker: '1,100 DRONES TAKING FLIGHT',
+            kicker: `${DRONE_COUNT.toLocaleString()} DRONES TAKING FLIGHT`,
             headline: 'Tonight, The Sky Awakens...',
           });
         } else if (sceneIdx === 1) {
-          // SCENE 2: SCULPTED 3D VOLUMETRIC HEART + ORBITAL ESCORT RING + SWEEPING DOLLY
+          // ACT 2: SCULPTED 3D VOLUMETRIC HEART + ORBITAL ESCORT RING
           cameraRig.heartPulse = 1.0;
           cameraRig.heartRipple = 1.0;
+          cameraRig.activeAnimMode = 'heart';
           cameraRig.useOrbit = true;
-          cameraRig.orbitAngle = -0.38;
-          cameraRig.orbitRadius = isMobileViewport ? 56 : 46;
+          cameraRig.orbitAngle = -0.34;
+          cameraRig.orbitRadius = baseZ;
           gsap.to(stardustPoints.material, { opacity: 0, duration: 0.8 });
-          morphDronesTo(formations.heart, 3.4, { waveMode: 'radial' });
+          morphDronesTo(formations.heart, 3.2, { waveMode: 'radial' });
 
           gsap.to(cameraRig, {
-            orbitAngle: 0.38,
+            orbitAngle: 0.34,
             y: 13.5,
             lookY: 13.5,
-            duration: 7.0,
+            duration: 6.4,
             ease: 'sine.inOut',
           });
 
@@ -1997,46 +2389,117 @@
             headline: 'YOU ARE MY HAPPINESS',
           });
         } else if (sceneIdx === 2) {
-          // SCENE 3: CRISP MULTI-LAYERED 3D TYPOGRAPHY ("I LOVE YOU")
+          // ACT 3: INTERTWINING 3D INFINITY LOVE LOOP
+          cameraRig.heartPulse = 0.35;
+          cameraRig.heartRipple = 0;
+          cameraRig.activeAnimMode = 'infinity';
+          cameraRig.useOrbit = true;
+          cameraRig.orbitAngle = 0.28;
+          cameraRig.orbitRadius = baseZ;
+          gsap.to(stardustPoints.material, { opacity: 0, duration: 0.8 });
+          morphDronesTo(formations.infinityLoop, 3.1, { waveMode: 'sweep' });
+
+          gsap.to(cameraRig, {
+            orbitAngle: -0.28,
+            y: 14.0,
+            lookY: 13.5,
+            duration: 6.2,
+            ease: 'sine.inOut',
+          });
+
+          updateCaptionOverlay({
+            kicker: 'TWO SOULS • ONE ETERNITY',
+            headline: 'ENDLESS LOVE',
+          });
+        } else if (sceneIdx === 3) {
+          // ACT 4: 3D BLOOMING GOLDEN ROSE
           cameraRig.heartPulse = 0;
           cameraRig.heartRipple = 0;
-          cameraRig.useOrbit = false;
-          gsap.to(stardustPoints.material, { opacity: 0, duration: 0.8 });
-          morphDronesTo(formations.iLoveYou, 3.2, { waveMode: 'sweep' });
+          cameraRig.activeAnimMode = 'rose';
+          cameraRig.useOrbit = true;
+          cameraRig.orbitAngle = -0.30;
+          cameraRig.orbitRadius = baseZ;
+          gsap.to(stardustPoints.material, { opacity: 0.14, duration: 1.0 });
+          morphDronesTo(formations.bloomingRose, 3.2, { waveMode: 'radial' });
 
-          cameraRig.x = 4.5;
-          cameraRig.y = 13.5;
-          cameraRig.z = isMobileViewport ? 62 : 50;
           gsap.to(cameraRig, {
-            x: 0,
-            y: 13.5,
-            z: isMobileViewport ? 54 : 43,
-            lookY: 13.5,
-            duration: 6.4,
+            orbitAngle: 0.30,
+            y: 15.2,
+            lookY: 13.2,
+            duration: 6.2,
             ease: 'power1.inOut',
           });
 
           updateCaptionOverlay({
-            kicker: 'EVERY STAR SPEAKS TO YOU',
-            headline: 'I LOVE YOU',
+            kicker: 'A CELESTIAL BOUQUET FOR YOU',
+            headline: 'BLOOMING FOR YOU',
           });
-        } else if (sceneIdx === 3) {
-          // SCENE 4: PERSONALISED NAME ("HARI") + SCULPTED HEART EMBLEM
-          cameraRig.heartPulse = 0.65;
-          cameraRig.heartRipple = 0.5;
+        } else if (sceneIdx === 4) {
+          // ACT 5: CUPID'S SHOOTING STAR ARROW PIERCING A HEART
+          cameraRig.heartPulse = 0.85;
+          cameraRig.heartRipple = 0.85;
+          cameraRig.activeAnimMode = 'cupid';
           cameraRig.useOrbit = false;
-          gsap.to(stardustPoints.material, { opacity: 0.22, duration: 1.4 });
-          morphDronesTo(formations.nameWithHeart, 3.3, { waveMode: 'radial' });
+          gsap.to(stardustPoints.material, { opacity: 0.18, duration: 0.8 });
+          morphDronesTo(formations.cupidHeart, 3.0, { waveMode: 'sweep' });
 
-          cameraRig.x = -3.5;
-          cameraRig.y = 12.5;
-          cameraRig.z = isMobileViewport ? 58 : 47;
+          cameraRig.x = -3.0;
+          cameraRig.y = 13.0;
+          cameraRig.z = baseZ + 4;
           gsap.to(cameraRig, {
             x: 0,
-            y: 12.5,
-            z: isMobileViewport ? 52 : 42,
-            lookY: 12.5,
-            duration: 6.6,
+            y: 13.5,
+            z: baseZ - 2,
+            lookY: 13.5,
+            duration: 6.0,
+            ease: 'power2.out',
+          });
+
+          updateCaptionOverlay({
+            kicker: 'WRITTEN IN THE STARS',
+            headline: 'I LOVE YOU',
+          });
+        } else if (sceneIdx === 5) {
+          // ACT 6: INTERLOCKING PROMISE RINGS WITH SPARKLING SOLITAIRE DIAMOND
+          cameraRig.heartPulse = 0;
+          cameraRig.heartRipple = 0;
+          cameraRig.activeAnimMode = 'rings';
+          cameraRig.useOrbit = true;
+          cameraRig.orbitAngle = -0.32;
+          cameraRig.orbitRadius = baseZ;
+          gsap.to(stardustPoints.material, { opacity: 0.22, duration: 0.9 });
+          morphDronesTo(formations.promiseRings, 3.1, { waveMode: 'radial' });
+
+          gsap.to(cameraRig, {
+            orbitAngle: 0.32,
+            y: 14.2,
+            lookY: 13.2,
+            duration: 6.2,
+            ease: 'sine.inOut',
+          });
+
+          updateCaptionOverlay({
+            kicker: 'A PROMISE WRITTEN IN GOLD',
+            headline: 'MY SOULMATE',
+          });
+        } else if (sceneIdx === 6) {
+          // ACT 7: PERSONALISED NAME ("HARI") + SCULPTED HEART EMBLEM
+          cameraRig.heartPulse = 0.65;
+          cameraRig.heartRipple = 0.5;
+          cameraRig.activeAnimMode = 'name';
+          cameraRig.useOrbit = false;
+          gsap.to(stardustPoints.material, { opacity: 0.25, duration: 1.2 });
+          morphDronesTo(formations.nameWithHeart, 3.1, { waveMode: 'radial' });
+
+          cameraRig.x = -2.8;
+          cameraRig.y = 12.8;
+          cameraRig.z = baseZ + 3;
+          gsap.to(cameraRig, {
+            x: 0,
+            y: 12.8,
+            z: baseZ - 2,
+            lookY: 12.8,
+            duration: 6.2,
             ease: 'power2.inOut',
           });
 
@@ -2044,18 +2507,19 @@
             kicker: state.customTitle,
             headline: state.recipientName,
           });
-        } else if (sceneIdx === 4) {
-          // SCENE 5: GRAND FINALE — GIANT HEART, CRANE PULLBACK & MULTI-STAGE FIREWORKS
+        } else if (sceneIdx === 7) {
+          // ACT 8: GRAND FINALE — GIANT HEART, CRANE PULLBACK & MULTI-STAGE FIREWORKS
           cameraRig.heartPulse = 1.25;
           cameraRig.heartRipple = 1.2;
+          cameraRig.activeAnimMode = 'finale';
           cameraRig.useOrbit = false;
-          morphDronesTo(formations.finaleHeart, 3.3, { waveMode: 'radial' });
+          morphDronesTo(formations.finaleHeart, 3.1, { waveMode: 'radial' });
 
           gsap.to(stardustPoints.material, { opacity: 0.78, duration: 1.8 });
           gsap.to(cameraRig, {
             x: 0,
             y: 14,
-            z: isMobileViewport ? 64 : 53,
+            z: baseZ + 5,
             lookY: 14,
             duration: 5.5,
             ease: 'power2.out',
@@ -2072,10 +2536,10 @@
           setTimeout(() => launchLuxuryFirework(), 620);
           setTimeout(() => launchLuxuryFirework(), 1300);
           fireworkInterval = setInterval(() => {
-            if (state.isCinemaMode && state.currentScene === 4) {
+            if (state.isCinemaMode && state.currentScene === 7) {
               launchLuxuryFirework();
             }
-          }, 1480);
+          }, 1450);
         }
       }
 
@@ -2093,25 +2557,28 @@
         if (showTimeline) showTimeline.kill();
         clearInterval(fireworkInterval);
 
-        const sceneDurations = [6.5, 7.4, 6.6, 7.2];
+        const sceneDurations = [6.0, 6.6, 6.4, 6.4, 6.2, 6.4, 6.6];
         let elapsed = 0;
 
         showTimeline = gsap.timeline();
-        for (let s = startFromAct; s < 5; s++) {
+        for (let s = startFromAct; s < 8; s++) {
           const sceneIndex = s;
           showTimeline.call(() => activateScene(sceneIndex), null, elapsed);
-          if (s < 4) {
+          if (s < 7) {
             elapsed += sceneDurations[s];
           }
         }
       }
 
       function exitCinemaShow() {
+        const m = getViewportMetrics();
         state.isCinemaMode = false;
         state.currentScene = -1;
         cameraRig.heartPulse = 0;
         cameraRig.heartRipple = 0;
+        cameraRig.activeAnimMode = 'none';
         cameraRig.useOrbit = false;
+        cameraRig.pinchZoomOffset = 0;
 
         if (showTimeline) showTimeline.kill();
         clearInterval(fireworkInterval);
@@ -2126,9 +2593,9 @@
         gsap.to(cameraRig, {
           x: 0,
           y: 6,
-          z: 58,
+          z: m.baseDistance + 6,
           lookX: 0,
-          lookY: 11,
+          lookY: 12.5,
           lookZ: 0,
           dragYaw: 0,
           dragPitch: 0,
@@ -2151,25 +2618,26 @@
         const dt = Math.min(clock.getDelta(), 0.05);
         const elapsed = clock.getElapsedTime();
 
-        // Smooth pointer/touch camera damping
-        cameraRig.dragYaw += (cameraRig.targetYaw - cameraRig.dragYaw) * 0.055;
-        cameraRig.dragPitch += (cameraRig.targetPitch - cameraRig.dragPitch) * 0.055;
+        // Smooth pointer/touch + gyroscope camera damping
+        cameraRig.dragYaw += (cameraRig.targetYaw + cameraRig.gyroYaw - cameraRig.dragYaw) * 0.055;
+        cameraRig.dragPitch += (cameraRig.targetPitch + cameraRig.gyroPitch - cameraRig.dragPitch) * 0.055;
 
-        const handheldX = Math.sin(elapsed * 0.31) * 1.15;
-        const handheldY = Math.cos(elapsed * 0.24) * 0.62;
+        const handheldX = Math.sin(elapsed * 0.31) * 1.05;
+        const handheldY = Math.cos(elapsed * 0.24) * 0.55;
+        const effectiveRadius = Math.max(34, cameraRig.orbitRadius + cameraRig.pinchZoomOffset);
 
         if (cameraRig.useOrbit) {
           const totalAngle = cameraRig.orbitAngle + cameraRig.dragYaw;
           camera.position.set(
-            Math.sin(totalAngle) * cameraRig.orbitRadius + handheldX,
-            cameraRig.y + handheldY + cameraRig.dragPitch * 9,
-            Math.cos(totalAngle) * cameraRig.orbitRadius
+            Math.sin(totalAngle) * effectiveRadius + handheldX,
+            cameraRig.y + handheldY + cameraRig.dragPitch * 8,
+            Math.cos(totalAngle) * effectiveRadius
           );
         } else {
           camera.position.set(
-            cameraRig.x + handheldX + Math.sin(cameraRig.dragYaw) * 15,
-            cameraRig.y + handheldY + cameraRig.dragPitch * 9,
-            cameraRig.z
+            cameraRig.x + handheldX + Math.sin(cameraRig.dragYaw) * 14,
+            cameraRig.y + handheldY + cameraRig.dragPitch * 8,
+            Math.max(34, cameraRig.z + cameraRig.pinchZoomOffset)
           );
         }
         camera.lookAt(cameraRig.lookX, cameraRig.lookY, cameraRig.lookZ);
@@ -2179,7 +2647,7 @@
           cameraRig.heartPulse > 0
             ? 1 +
               cameraRig.heartPulse *
-                0.048 *
+                0.046 *
                 Math.pow(Math.max(0, Math.sin(elapsed * 3.3)), 4)
             : 1;
 
@@ -2198,7 +2666,7 @@
             const tilt = 0.38;
             const rx = Math.cos(ang) * meta.orbitRx;
             const rz = Math.sin(ang) * meta.orbitRz;
-            tx = rx * Math.cos(tilt) - Math.sin(ang) * 3.2 * Math.sin(tilt);
+            tx = rx * Math.cos(tilt) - Math.sin(ang) * 3.0 * Math.sin(tilt);
             ty = meta.orbitCenterY + rx * Math.sin(tilt) * 0.45;
             tz = rz;
           }
@@ -2220,7 +2688,7 @@
           }
 
           // GPS Stationkeeping Wind-Compensation Drift
-          const hoverAmp = state.reducedMotion ? 0.02 : 0.13;
+          const hoverAmp = state.reducedMotion ? 0.02 : 0.12;
           const nextX = baseX + Math.sin(elapsed * 1.35 + d.phase) * hoverAmp;
           const nextY = baseY + Math.cos(elapsed * 1.65 + d.phase * 1.2) * hoverAmp;
           const nextZ = baseZ + Math.sin(elapsed * 1.15 + d.phase * 0.8) * hoverAmp;
@@ -2251,22 +2719,34 @@
           droneDownwashMesh.setMatrixAt(i, dummyObj.matrix);
           droneBeaconMesh.setMatrixAt(i, dummyObj.matrix);
 
-          // 4. Calibrated Billboarded LED Halo with Outward Heart Ripple Wave
+          // 4. Calibrated Billboarded LED Halo with Formation-Specific Shimmer
           dummyObj.position.set(d.pos.x, d.pos.y - 0.055, d.pos.z);
           dummyObj.quaternion.copy(camera.quaternion);
 
-          let rippleBoost = 0;
+          let specialBoost = 0;
           if (cameraRig.heartRipple > 0 && meta && typeof meta.radialDist === 'number') {
             const wave = Math.sin(elapsed * 4.2 - meta.radialDist * 0.28);
-            rippleBoost = Math.max(0, wave) * 0.24 * cameraRig.heartRipple;
+            specialBoost = Math.max(0, wave) * 0.24 * cameraRig.heartRipple;
+          } else if (meta && typeof meta.infinityPhase === 'number') {
+            // Travelling dual light-pulses along the Infinity Loop
+            const pulseA = Math.pow(Math.max(0, Math.cos(meta.infinityPhase - elapsed * 2.6)), 6);
+            const pulseB = Math.pow(Math.max(0, Math.cos(meta.infinityPhase + Math.PI - elapsed * 2.6)), 6);
+            specialBoost = (pulseA + pulseB) * 0.34;
+          } else if (meta && meta.isDiamondSparkle) {
+            // Brilliant diamond facet glints
+            const glint = Math.pow(Math.max(0, Math.sin(elapsed * 6.5 + meta.sparklePhase)), 8);
+            specialBoost = glint * 0.52;
+          } else if (meta && meta.isArrowTrail) {
+            specialBoost = 0.20 * Math.abs(Math.sin(elapsed * 8.0 + d.phase));
           }
+
           const backLayerDim = meta && meta.isBackHalo ? 0.62 : 1.0;
 
           const shimmer =
             0.84 +
             0.15 * Math.sin(elapsed * 2.8 + d.phase) +
             (beat - 1) * 1.4 +
-            rippleBoost;
+            specialBoost;
           dummyObj.scale.setScalar(shimmer * d.brightness * backLayerDim);
           dummyObj.updateMatrix();
           droneHaloMesh.setMatrixAt(i, dummyObj.matrix);
@@ -2321,11 +2801,46 @@
       }
 
       /* ----------------------------------------------------------------------
-         9. POINTER / TOUCH PARALLAX & RESPONSIVE RESIZE HANDLING
+         9. POINTER, PINCH-TO-ZOOM, GYROSCOPE PARALLAX & RESPONSIVE RESIZE
          ---------------------------------------------------------------------- */
       let isPointerDown = false;
       let prevPointerX = 0;
       let prevPointerY = 0;
+      let initialPinchDist = 0;
+
+      window.addEventListener('touchstart', (e) => {
+        if (!state.isCinemaMode) return;
+        if (e.touches.length === 2) {
+          initialPinchDist = Math.hypot(
+            e.touches[0].clientX - e.touches[1].clientX,
+            e.touches[0].clientY - e.touches[1].clientY
+          );
+        }
+      }, { passive: true });
+
+      window.addEventListener('touchmove', (e) => {
+        if (!state.isCinemaMode) return;
+        if (e.touches.length === 2 && initialPinchDist > 0) {
+          const currentDist = Math.hypot(
+            e.touches[0].clientX - e.touches[1].clientX,
+            e.touches[0].clientY - e.touches[1].clientY
+          );
+          const delta = (initialPinchDist - currentDist) * 0.06;
+          cameraRig.pinchZoomOffset = THREE.MathUtils.clamp(cameraRig.pinchZoomOffset + delta, -12, 16);
+          initialPinchDist = currentDist;
+        }
+      }, { passive: true });
+
+      window.addEventListener('touchend', () => {
+        initialPinchDist = 0;
+      }, { passive: true });
+
+      window.addEventListener('deviceorientation', (e) => {
+        if (typeof e.gamma === 'number' && typeof e.beta === 'number') {
+          cameraRig.gyroYaw = THREE.MathUtils.clamp((e.gamma / 45) * 0.16, -0.22, 0.22);
+          cameraRig.gyroPitch = THREE.MathUtils.clamp(((e.beta - 45) / 45) * 0.12, -0.18, 0.18);
+        }
+      }, { passive: true });
 
       window.addEventListener('pointerdown', (e) => {
         if (!state.isCinemaMode) return;
@@ -2357,25 +2872,33 @@
       });
 
       let resizeTimeout = null;
-      window.addEventListener('resize', () => {
+      function handleViewportChange() {
         clearTimeout(resizeTimeout);
         resizeTimeout = setTimeout(() => {
           if (!renderer || !camera) return;
-          camera.aspect = window.innerWidth / window.innerHeight;
+          const m = getViewportMetrics();
+          camera.aspect = m.aspect;
           camera.updateProjectionMatrix();
-          renderer.setSize(window.innerWidth, window.innerHeight);
+          renderer.setSize(m.w, m.h);
           if (composer) {
-            composer.setSize(window.innerWidth, window.innerHeight);
+            composer.setSize(m.w, m.h);
           }
           rebuildAllFormations();
           if (state.isCinemaMode && state.currentScene >= 0) {
             activateScene(state.currentScene);
+          } else {
+            cameraRig.z = m.baseDistance + 6;
+            cameraRig.orbitRadius = m.baseDistance;
+            morphDronesTo(formations.ambient, 1.8, { waveMode: 'radial' });
           }
         }, 160);
-      });
+      }
+
+      window.addEventListener('resize', handleViewportChange);
+      window.addEventListener('orientationchange', handleViewportChange);
 
       /* ----------------------------------------------------------------------
-         10. PERSONALISATION DRAWER & UI EVENT BINDINGS
+         10. UI CONTROLS, PERSONALISATION DRAWER & BOOTSTRAP
          ---------------------------------------------------------------------- */
       function openPersonaliseDrawer() {
         dom.drawer.classList.add('open');
@@ -2387,6 +2910,7 @@
 
       document.getElementById('btn-open-personalise').addEventListener('click', openPersonaliseDrawer);
       document.getElementById('btn-close-personalise').addEventListener('click', closePersonaliseDrawer);
+
       dom.drawer.addEventListener('click', (e) => {
         if (e.target === dom.drawer) closePersonaliseDrawer();
       });
@@ -2400,9 +2924,9 @@
 
       dom.sceneDots.forEach((dot) => {
         dot.addEventListener('click', () => {
-          const targetAct = parseInt(dot.getAttribute('data-scene'), 10);
-          if (!Number.isNaN(targetAct)) {
-            startFullDroneShow(targetAct);
+          const targetIdx = parseInt(dot.getAttribute('data-scene'), 10);
+          if (!Number.isNaN(targetIdx)) {
+            startFullDroneShow(targetIdx);
           }
         });
       });
@@ -2411,11 +2935,7 @@
         e.preventDefault();
         state.recipientName = sanitizeText(dom.inputName.value, 'HARI', 14).toUpperCase();
         state.customTitle = sanitizeText(dom.inputTitle.value, 'MY FAVOURITE PERSON', 36).toUpperCase();
-        state.personalMessage = sanitizeText(
-          dom.inputMessage.value,
-          'You are my world, today and always.',
-          110
-        );
+        state.personalMessage = sanitizeText(dom.inputMessage.value, 'You are my world, today and always.', 110);
 
         syncPersonalisationUI();
         rebuildAllFormations();
@@ -2426,43 +2946,38 @@
         nextUrl.searchParams.set('message', state.personalMessage);
         window.history.replaceState({}, '', nextUrl.toString());
 
-        showToast(`Choreography calibrated for ${state.recipientName}`);
+        closePersonaliseDrawer();
         startFullDroneShow(0);
       });
 
-      function copyShareableLink() {
-        const currentName = sanitizeText(dom.inputName.value, state.recipientName, 14).toUpperCase();
-        const currentTitle = sanitizeText(dom.inputTitle.value, state.customTitle, 36).toUpperCase();
-        const currentMsg = sanitizeText(dom.inputMessage.value, state.personalMessage, 110);
-
-        const shareUrl = new URL(window.location.href.split('?')[0]);
-        shareUrl.searchParams.set('name', currentName);
-        shareUrl.searchParams.set('title', currentTitle);
-        shareUrl.searchParams.set('message', currentMsg);
-        const finalUrl = shareUrl.toString();
+      function copyShareLink() {
+        const shareUrl = new URL(window.location.href);
+        shareUrl.searchParams.set('name', state.recipientName);
+        shareUrl.searchParams.set('title', state.customTitle);
+        shareUrl.searchParams.set('message', state.personalMessage);
+        const textToCopy = shareUrl.toString();
 
         const tempInput = document.createElement('textarea');
-        tempInput.value = finalUrl;
-        tempInput.setAttribute('readonly', '');
+        tempInput.value = textToCopy;
         tempInput.style.position = 'fixed';
         tempInput.style.opacity = '0';
         document.body.appendChild(tempInput);
         tempInput.select();
         try {
           document.execCommand('copy');
-          showToast('Personalised show link copied!');
+          showToast('Personalised link copied to clipboard!');
         } catch (err) {
-          showToast('Share URL ready in address bar');
+          showToast('Ready to share from address bar');
         }
         document.body.removeChild(tempInput);
       }
 
-      document.getElementById('btn-share-link').addEventListener('click', copyShareableLink);
-      document.getElementById('btn-share-finale').addEventListener('click', copyShareableLink);
+      document.getElementById('btn-share-link').addEventListener('click', copyShareLink);
+      document.getElementById('btn-share-finale').addEventListener('click', copyShareLink);
 
       window.addEventListener('load', () => {
-        const ok = initThreeScene();
-        if (ok) {
+        const initialized = initThreeScene();
+        if (initialized) {
           animate();
         }
       });
