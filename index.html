@@ -34,10 +34,10 @@
 
   <!-- Three.js & GSAP -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/shaders/CopyShader.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/postprocessing/EffectComposer.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/postprocessing/RenderPass.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/postprocessing/ShaderPass.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/shaders/CopyShader.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/shaders/LuminosityHighPassShader.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/postprocessing/UnrealBloomPass.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
@@ -311,7 +311,15 @@
         animation: none !important;
       }
     }
-  </style>
+  
+#landing-overlay section .js-start-show-btn {display:none}
+#cinema-hud .scene-dot {display:none}
+#cinema-hud #cinema-kicker {display:none}
+#cinema-hud .cinema-fluid-title {font-size:clamp(1.35rem,5vw,2.4rem);font-weight:500}
+#cinema-hud .luxury-pill {background:rgba(3,3,8,.22);border-color:transparent}
+#mobile-fixed-cta .btn-champagne {box-shadow:none}
+#mobile-fixed-cta {padding-inline:24px}
+</style>
 </head>
 <body class="antialiased selection:bg-amber-300/30 selection:text-amber-100">
 
@@ -436,7 +444,7 @@
     <div class="flex items-center justify-between gap-2 max-w-5xl w-full mx-auto">
       <div class="luxury-pill rounded-full px-3 py-1 text-[10px] uppercase tracking-[0.22em] text-champagne/80 hidden sm:inline-flex items-center gap-1.5">
         <span class="w-1.5 h-1.5 rounded-full bg-amber-300 animate-pulse"></span>
-        <span>Act <span id="hud-act-number">1</span> / 8</span>
+        <span>Act <span id="hud-act-number">1</span> / 9</span>
       </div>
       <div class="sm:hidden"></div>
 
@@ -516,13 +524,14 @@
         <button type="button" data-scene="4" class="scene-dot py-2 px-0.5 cursor-pointer group" aria-label="Act 5: Cupid Arrow & Heart">
           <span class="dot-bar block h-1 w-3.5 sm:w-5 rounded-full bg-white/25 group-hover:bg-white/45 transition-all"></span>
         </button>
-        <button type="button" data-scene="5" class="scene-dot py-2 px-0.5 cursor-pointer group" aria-label="Act 6: Interlocking Promise Rings">
+        <button type="button" data-scene="5" class="scene-dot py-2 px-0.5 cursor-pointer group" aria-label="Act 6: Romantic Ring Ceremony">
           <span class="dot-bar block h-1 w-3.5 sm:w-5 rounded-full bg-white/25 group-hover:bg-white/45 transition-all"></span>
         </button>
         <button type="button" data-scene="6" class="scene-dot py-2 px-0.5 cursor-pointer group" aria-label="Act 7: Personalised Name">
           <span class="dot-bar block h-1 w-3.5 sm:w-5 rounded-full bg-white/25 group-hover:bg-white/45 transition-all"></span>
         </button>
-        <button type="button" data-scene="7" class="scene-dot py-2 px-0.5 cursor-pointer group" aria-label="Act 8: Grand Finale">
+        <button type="button" data-scene="7" class="scene-dot" aria-label="Butterfly"><span class="dot-bar block h-1 w-3.5 rounded-full bg-white/25"></span></button>
+        <button type="button" data-scene="8" class="scene-dot py-2 px-0.5 cursor-pointer group" aria-label="Act 9: Grand Finale">
           <span class="dot-bar block h-1 w-3.5 sm:w-5 rounded-full bg-white/25 group-hover:bg-white/45 transition-all"></span>
         </button>
       </div>
@@ -889,6 +898,7 @@
 
       const drones = [];
       const dummyObj = new THREE.Object3D();
+      const ledViewDirection = new THREE.Vector3();
 
       const formations = {
         ambient: [],
@@ -934,9 +944,9 @@
         const ctx = canvas.getContext('2d');
         const half = size / 2;
         const grad = ctx.createRadialGradient(half, half, 0, half, half, half);
-        grad.addColorStop(0.0, 'rgba(255, 224, 152, 0.92)');
-        grad.addColorStop(0.14, 'rgba(236, 188, 94, 0.68)');
-        grad.addColorStop(0.35, 'rgba(196, 146, 54, 0.22)');
+        grad.addColorStop(0.0, 'rgba(255, 224, 152, 0.60)');
+        grad.addColorStop(0.14, 'rgba(236, 188, 94, 0.40)');
+        grad.addColorStop(0.35, 'rgba(196, 146, 54, 0.12)');
         grad.addColorStop(0.68, 'rgba(155, 108, 30, 0.05)');
         grad.addColorStop(1.0, 'rgba(0, 0, 0, 0.0)');
         ctx.fillStyle = grad;
@@ -1158,34 +1168,29 @@
         const pts = [];
         const escortCount = includeEscortRing ? Math.floor(count * 0.11) : 0;
         const heartBodyCount = count - escortCount;
-        const layers = 6;
-
-        for (let i = 0; i < heartBodyCount; i++) {
-          const rawMod = i % 10;
-          const layerIdx = rawMod < 4 ? 0 : (rawMod < 7 ? 1 : (rawMod % layers));
-          const layerNorm = layerIdx / (layers - 1);
-          const rScale = 1.0 - layerNorm * 0.44;
-
-          const t = ((i / heartBodyCount) * Math.PI * 2 * 4.0 + layerIdx * 0.42) % (Math.PI * 2);
-          const hx = 16 * Math.pow(Math.sin(t), 3);
-          const hy =
-            13 * Math.cos(t) -
-            5 * Math.cos(2 * t) -
-            2 * Math.cos(3 * t) -
-            Math.cos(4 * t);
-
-          const zSign = Math.floor(i / layers) % 2 === 0 ? 1 : -1;
-          const zCurve = Math.sin(layerNorm * Math.PI * 0.5);
-          const hz = zSign * zCurve * depthThickness;
-
-          const pt = new THREE.Vector3(
-            hx * rScale * scale,
-            hy * rScale * scale + centerY,
-            hz
-          );
-          pt.isEscort = false;
-          pt.radialDist = Math.hypot(hx * rScale, hy * rScale);
-          pts.push(pt);
+        // Equal arc-length samples on a layered, rounded heart shell.
+        const curve = []; let length = 0;
+        for(let j=0;j<=2048;j++) {
+          const t=j/2048*Math.PI*2;
+          const x=16*Math.pow(Math.sin(t),3), y=13*Math.cos(t)-5*Math.cos(2*t)-2*Math.cos(3*t)-Math.cos(4*t);
+          if(j) length+=Math.hypot(x-curve[j-1].x,y-curve[j-1].y);
+          curve.push({x,y,length});
+        }
+        const bands=9, weights=[1,1,.9,.8,.65,.8,.9,1,1];
+        let used=0;
+        for(let k=0;k<bands;k++) {
+          const n=k===bands-1?heartBodyCount-used:Math.floor(heartBodyCount*weights[k]/weights.reduce((a,b)=>a+b,0));
+          used+=n;
+          const phi=(k-4)*Math.PI/11, r=Math.cos(phi);
+          let j=0;
+          for(let i=0;i<n;i++) {
+            const dist=((i+(k%2)*.5)/n)*length;
+            while(j<2047 && curve[j+1].length<dist)j++;
+            const a=curve[j], b=curve[j+1], f=(dist-a.length)/Math.max(.00001,b.length-a.length);
+            const x=THREE.MathUtils.lerp(a.x,b.x,f)*r*scale, y=THREE.MathUtils.lerp(a.y,b.y,f)*r*scale;
+            const pt=new THREE.Vector3(x,y+centerY,Math.sin(phi)*depthThickness*1.65*scale);
+            pt.radialDist=Math.hypot(x,y); pts.push(pt);
+          }
         }
 
         for (let j = 0; j < escortCount; j++) {
@@ -1253,70 +1258,34 @@
       }
 
       // 3. 3D Blooming Rose (Layered Fibonacci Spiral Petals + Emerald-Gold Stem & Leaves)
-      function generateBloomingRose(count, centerY = 14.0) {
-        const pts = [];
-        const stemAndLeavesCount = Math.floor(count * 0.24);
-        const blossomCount = count - stemAndLeavesCount;
-
-        // Layered 3D Rose Blossom Petals (tilted slightly toward camera for sculptural depth)
-        const tiltX = 0.36;
-        const cosT = Math.cos(tiltX);
-        const sinT = Math.sin(tiltX);
-
-        for (let i = 0; i < blossomCount; i++) {
-          const norm = i / blossomCount;
-          // 5 concentric petal tiers blooming outward
-          const tier = Math.floor(norm * 5);
-          const tierProgress = (norm * 5) - tier;
-          const petalsInTier = 3 + tier * 2;
-          const theta = tierProgress * Math.PI * 2 + tier * 0.65;
-
-          const petalWave = Math.abs(Math.sin((petalsInTier * 0.5) * theta));
-          const baseRadius = 2.2 + tier * 2.35;
-          const r = baseRadius * (0.62 + 0.48 * petalWave);
-
-          // Cupped upward petal curvature
-          const cupHeight = Math.pow(r / 13.5, 1.55) * 7.8 - petalWave * 1.1;
-
-          const localX = Math.cos(theta) * r;
-          const localY = cupHeight - 2.2;
-          const localZ = Math.sin(theta) * r;
-
-          const rotY = localY * cosT - localZ * sinT;
-          const rotZ = localY * sinT + localZ * cosT;
-
-          const pt = new THREE.Vector3(localX, rotY + centerY + 3.2, rotZ);
-          pt.petalTier = tier;
-          pt.radialDist = r;
-          pts.push(pt);
-        }
-
-        // Graceful S-curved Stem & Two Sculpted Leaves below the Blossom
-        const stemCount = Math.floor(stemAndLeavesCount * 0.45);
-        const leafCount = stemAndLeavesCount - stemCount;
-
-        for (let s = 0; s < stemCount; s++) {
-          const u = s / stemCount; // 0 at blossom base -> 1 at bottom of stem
-          const sy = centerY + 1.0 - u * 16.5;
-          const sx = Math.sin(u * Math.PI * 1.15) * 1.45 + ((s % 3) - 1) * 0.18;
-          const sz = Math.cos(u * Math.PI) * 0.8 + ((s % 2) - 0.5) * 0.18;
-          pts.push(new THREE.Vector3(sx, sy, sz));
-        }
-
-        for (let l = 0; l < leafCount; l++) {
-          const isLeftLeaf = l % 2 === 0;
-          const side = isLeftLeaf ? -1 : 1;
-          const attachY = isLeftLeaf ? centerY - 5.2 : centerY - 8.4;
-          const u = (l / leafCount);
-          const leafSpan = u * 7.2;
-          const leafWidth = Math.sin(u * Math.PI) * 2.2 * (((l >> 1) % 5) / 2 - 1);
-          const lx = side * (0.8 + leafSpan);
-          const ly = attachY + Math.sin(u * Math.PI * 0.75) * 2.4 + leafWidth * 0.45;
-          const lz = leafWidth * 0.65;
-          pts.push(new THREE.Vector3(lx, ly, lz));
-        }
-
-        return fitPointsToSafeFrustum(pts, centerY, 0.92, 0.95);
+      function generateBloomingRose(count, centerY = 14) {
+        // Side-profile rose: asymmetric cupped silhouette, folded petals and pointed sepals.
+        const paths=[]; let group='petal';
+        const bez=(a,b,c,d)=>paths.push({group,points:Array.from({length:121},(_,i)=>{const t=i/120;return new THREE.Vector3(...a.map((v,j)=>(1-t)**3*v+3*(1-t)**2*t*b[j]+3*(1-t)*t*t*c[j]+t**3*d[j]));})});
+        const B=(a,b,c,d,z=0)=>bez(...[a,b,c,d].map(p=>[...p,z]));
+        B([-1,0],[-8,1],[-11,7],[-9,12],0);
+        B([-9,12],[-6,10],[-4,14],[0,12],0);
+        B([0,12],[4,15],[8,11],[10,12],0);
+        B([10,12],[11,6],[6,1],[-1,0],0);
+        B([-9,12],[-4,10],[-6,4],[-1,0],2);
+        B([10,12],[5,9],[7,4],[-1,0],2);
+        B([-7,8],[-2,5],[3,5],[7,9],3);
+        B([-7,8],[-4,12],[3,13],[7,9],3);
+        B([-5,11],[-5,16],[1,17],[4,13],-1);
+        B([4,13],[6,10],[1,9],[-2,11],1);
+        B([-2,11],[-4,13],[1,15],[2,12],2);
+        B([-7,5],[-3,2],[2,2],[6,5],2.5);
+        group='stem';
+        for(const x of [-.22,.22]) B([-1+x,0],[2+x,-5],[-3+x,-11],[-1+x,-18]);
+        B([-1,0],[-3,1],[-5,2],[-6,4]); B([-1,0],[2,0],[4,2],[5,4]);
+        group='leaf';
+        B([0,-6],[-4,-2],[-8,-3],[-10,-2],.5); B([-10,-2],[-8,-8],[-4,-9],[0,-6],.5); B([0,-6],[-4,-5],[-7,-4],[-10,-2],.8);
+        B([-1,-11],[3,-6],[7,-7],[9,-6],.5); B([9,-6],[7,-12],[3,-14],[-1,-11],.5); B([-1,-11],[3,-10],[6,-8],[9,-6],.8);
+        const seg=[];let total=0;
+        for(const path of paths)for(let j=1;j<path.points.length;j++){const a=path.points[j-1],b=path.points[j],len=a.distanceTo(b);if(len){total+=len;seg.push({a,b,len,end:total,group:path.group});}}
+        let j=0;const pts=[];
+        for(let i=0;i<count;i++){const d=(i+.5)*total/count;while(j<seg.length-1&&seg[j].end<d)j++;const q=seg[j];const v=q.a.clone().lerp(q.b,(d-q.end+q.len)/q.len);v.rosePart=q.group;pts.push(v);}
+        const fitted=fitPointsToSafeFrustum(pts,centerY,.90,.92); const stemTop=fitted.filter(p=>p.rosePart==='stem').reduce((a,p)=>Math.max(a,p.y),-Infinity); fitted.forEach(p=>p.rosePivot=stemTop-1); return fitted;
       }
 
       // 4. Cupid's Shooting Star Arrow Piercing a Sculpted 3D Heart
@@ -1400,73 +1369,52 @@
           );
         }
 
-        return fitPointsToSafeFrustum(pts, centerY, 0.96, 0.92);
+        const fitted=fitPointsToSafeFrustum(pts, centerY, .66, .66);
+        const travel=(Math.max(...fitted.map(p=>p.x))-Math.min(...fitted.map(p=>p.x)))*.82;
+        for(let i=heartCount;i<fitted.length;i++){fitted[i].arrowMoving=true;fitted[i].arrowTravel=travel;}
+        return fitted;
       }
 
       // 5. Interlocking 3D Promise / Wedding Rings with Sparkling Crown Diamond
-      function generatePromiseRings(count, centerY = 13.0) {
-        const pts = [];
-        const diamondCount = Math.floor(count * 0.16);
-        const perRingCount = Math.floor((count - diamondCount) * 0.5);
-
-        const buildTorusBand = (offsetX, offsetY, tiltZ, tiltX, isLeft) => {
-          const R = 8.4; // Major ring radius
-          const rTube = 0.85; // Thick luxury band profile
-          const cosZ = Math.cos(tiltZ), sinZ = Math.sin(tiltZ);
-          const cosX = Math.cos(tiltX), sinX = Math.sin(tiltX);
-
-          for (let i = 0; i < perRingCount; i++) {
-            const u = (i / perRingCount) * Math.PI * 2;
-            const v = ((i * 7) % 16) / 16 * Math.PI * 2;
-            const bx = (R + rTube * Math.cos(v)) * Math.cos(u);
-            const by = (R + rTube * Math.cos(v)) * Math.sin(u);
-            const bz = rTube * Math.sin(v);
-
-            // Rotate X then Z
-            const y1 = by * cosX - bz * sinX;
-            const z1 = by * sinX + bz * cosX;
-            const x2 = bx * cosZ - y1 * sinZ;
-            const y2 = bx * sinZ + y1 * cosZ;
-
-            const pt = new THREE.Vector3(x2 + offsetX, y2 + offsetY + centerY, z1 + (isLeft ? 0.6 : -0.6));
-            pt.isRingBand = true;
-            pts.push(pt);
-          }
-        };
-
-        // Two interlocking tilted bands
-        buildTorusBand(-4.6, -1.2, 0.28, 0.34, true);
-        buildTorusBand(4.6, -1.2, -0.28, -0.34, false);
-
-        // Solitaire Brilliant-Cut Diamond Crown above the right ring
-        const diamondCenterX = 7.4;
-        const diamondCenterY = centerY + 7.4;
-        for (let d = 0; d < diamondCount; d++) {
-          const u = d / diamondCount;
-          const theta = d * 2.39996; // Golden angle distribution
-          let dx, dy, dz;
-          if (u < 0.45) {
-            // Upper Crown Facets
-            const hNorm = u / 0.45;
-            const rad = 3.1 * (1 - hNorm * 0.45);
-            dx = Math.cos(theta) * rad;
-            dy = hNorm * 1.7;
-            dz = Math.sin(theta) * rad;
-          } else {
-            // Lower Pavilion Cone
-            const pNorm = (u - 0.45) / 0.55;
-            const rad = 3.1 * (1 - pNorm);
-            dx = Math.cos(theta) * rad;
-            dy = -pNorm * 3.1;
-            dz = Math.sin(theta) * rad;
-          }
-          const pt = new THREE.Vector3(dx + diamondCenterX, dy + diamondCenterY, dz);
-          pt.isDiamondSparkle = true;
-          pt.sparklePhase = d * 0.7;
-          pts.push(pt);
+      function generatePromiseRings(count, centerY = 13.5) {
+        const pts=[];
+        // Side-on engagement pose: receiving hand on left, pinching hand on right.
+        function sample(paths,n,moving=false){
+          const curves=paths.map(q=>new THREE.CubicBezierCurve3(...q.map(p=>new THREE.Vector3(p[0],p[1],p[2]||0))));
+          const lengths=curves.map(q=>q.getLength()), total=lengths.reduce((a,b)=>a+b,0);
+          for(let i=0;i<n;i++){let d=(i+.5)*total/n,j=0;while(j<curves.length-1&&d>lengths[j])d-=lengths[j++];const p=curves[j].getPointAt(d/lengths[j]);p.ringMoving=moving;pts.push(p);}
         }
-
-        return fitPointsToSafeFrustum(pts, centerY, 0.96, 0.92);
+        const C=(a,b,c,d)=>[a,b,c,d], L=(a,b)=>C(a,a,b,b);
+        sample([
+          C([-23,5],[-19,5],[-16,8],[-12,6]), C([-12,6],[-8,4],[-5,2],[-1,2]),
+          C([-1,2],[2,2],[5,3],[6,2]), C([6,2],[8,1],[7,0],[5,0]),
+          C([5,0],[2,-.4],[-1,-.3],[-5,0]),
+          C([-5,0],[-1,-1],[5,-1],[7,-1]), C([7,-1],[9,-2],[7,-3],[5,-3]),
+          C([5,-3],[1,-3],[-3,-3],[-7,-2]),
+          C([-7,-2],[-3,-4],[3,-4],[5,-4]), C([5,-4],[7,-5],[5,-6],[3,-6]),
+          C([3,-6],[-1,-6],[-6,-5],[-10,-4]),
+          C([-10,-4],[-8,-7],[-5,-9],[-7,-11]), C([-7,-11],[-9,-12],[-12,-6],[-14,-4]),
+          C([-14,-4],[-17,-1],[-20,0],[-23,0]),L([-23,0],[-23,5]),
+          C([-16,3],[-13,2],[-12,0],[-10,-3]),
+          C([-9,3],[-6,1],[-3,1],[0,1])
+        ],Math.floor(count*.48));
+        sample([
+          C([23,-8],[19,-8],[15,-7],[12,-5]), C([12,-5],[9,-3],[7,-1],[5,0]),
+          C([5,0],[3,0],[2,1],[3,2]), C([3,2],[4,3],[7,2],[9,1]),
+          C([9,1],[8,4],[6,5],[4,4]), C([4,4],[2,3],[1,4],[2,6]),
+          C([2,6],[4,9],[8,10],[11,8]), C([11,8],[15,7],[16,4],[18,1]),
+          C([18,1],[20,0],[21,0],[23,0]), L([23,0],[23,-8]),
+          C([8,7],[10,6],[12,4],[12,2]), C([11,8],[14,6],[15,3],[15,1]),
+          C([9,1],[12,0],[13,-2],[14,-3])
+        ],Math.floor(count*.40),true);
+        const bandN=Math.floor(count*.085);
+        for(let i=0;i<bandN;i++){const a=i/bandN*Math.PI*2;const p=new THREE.Vector3(1.8+.16*Math.sin(i*2.4),1+1.25*Math.cos(a),1.25*Math.sin(a));p.ringMoving=true;p.isRingBand=true;pts.push(p);}
+        const edges=[[[-.65,2.4],[.65,2.4]],[[.65,2.4],[.9,3]],[[.9,3],[0,3.8]],[[0,3.8],[-.9,3]],[[-.9,3],[-.65,2.4]], [[-.9,3],[.9,3]]];
+        for(let i=pts.length,j=0;i<count;i++,j++){const e=edges[j%edges.length],t=(j*.6180339)%1;const p=new THREE.Vector3(1.8+e[0][0]*(1-t)+e[1][0]*t,e[0][1]*(1-t)+e[1][1]*t,.65);p.ringMoving=true;p.isDiamondSparkle=true;p.sparklePhase=i;pts.push(p);}
+        const fitted=fitPointsToSafeFrustum(pts,centerY,.78,.68);
+        const scale=(Math.max(...fitted.map(p=>p.x))-Math.min(...fitted.map(p=>p.x)))/46;
+        fitted.forEach((p,i)=>{if(p.ringMoving){p.ringTravel=5.5*scale;p.isGivingHand=i<Math.floor(count*.48)+Math.floor(count*.40);}});
+        return fitted;
       }
 
       // Multi-Layered 3D Typography Rasterizer (Auto-scales to 100% fit Mobile Portrait & Desktop)
@@ -1562,7 +1510,42 @@
         return namePts.concat(heartPts);
       }
 
+      // Romantic line sculptures: arc-length distributed individual drones.
+      function romanticArt(kind, count) {
+        const paths = [];
+        const add = (fn, n=100) => paths.push(Array.from({length:n+1},(_,i)=>fn(i/n)));
+        const bez = (a,b,c,d) => add(t=>a.map((v,j)=>(1-t)**3*v+3*(1-t)**2*t*b[j]+3*(1-t)*t*t*c[j]+t**3*d[j]));
+        if(kind==='swans') {
+          for(const sign of [-1,1]) {
+            const B=(a,b,c,d)=>bez(...[a,b,c,d].map(p=>[p[0]*sign,p[1],p[2]||0]));
+            B([1,5],[2,12],[10,12],[8,5]); B([8,5],[6,1],[5,-1],[11,-2]);
+            B([11,-2],[15,-2],[18,1],[20,3]); B([20,3],[19,-8],[5,-10],[4,-3]);
+            B([4,-3],[2,0],[5,4],[6,6]); B([6,6],[7,9],[3,9],[1,5]);
+            B([1,5],[0,4],[0,4],[2,4]);
+            for(let k=0;k<4;k++) B([7,-3],[10+k,-5],[15+k,-3],[18,1-k*.5]);
+          }
+          add(t=>{let a=t*Math.PI*2;return [3.8*Math.sin(a)**3, 10+.23*(13*Math.cos(a)-5*Math.cos(2*a)-2*Math.cos(3*a)-Math.cos(4*a)),0]});
+        } else {
+          // Butterfly: paired sweeping wings, inner veins, body and antennae.
+          for(const sign of [-1,1]) {
+            const B=(a,b,c,d)=>bez(...[a,b,c,d].map(p=>[p[0]*sign,p[1],p[2]||0]));
+            B([0,0],[4,15,2],[20,16,4],[17,5,2]); B([17,5,2],[15,0,3],[7,-1,1],[0,0]);
+            B([0,0],[19,0,3],[15,-16,4],[7,-11,2]); B([7,-11,2],[2,-8,1],[2,-3],[0,0]);
+            for(let k=0;k<4;k++) {B([0,0],[4,3,1],[7+k*2,5,2],[8+k*2,9-k,3]); B([0,0],[4,-2,1],[7+k,-4,2],[7+k,-8+k*.5,3]);}
+            B([0,5],[1,8],[3,10],[5,10]);
+          }
+          add(t=>[.65*Math.cos(t*2*Math.PI),-5+10*t,.65*Math.sin(t*2*Math.PI)]);
+        }
+        const segments=[]; let total=0;
+        for(const path of paths) for(let j=1;j<path.length;j++){const a=new THREE.Vector3(...path[j-1]),b=new THREE.Vector3(...path[j]);const len=a.distanceTo(b);if(len>0){total+=len;segments.push({a,b,len,end:total});}}
+        const pts=[]; let j=0;
+        for(let i=0;i<count;i++){const d=(i+.5)/count*total;while(j<segments.length-1&&segments[j].end<d)j++;const q=segments[j];const v=q.a.clone().lerp(q.b,(d-q.end+q.len)/q.len);v.z+=.45*Math.sin(i*2.399);pts.push(v);}
+        return fitPointsToSafeFrustum(pts,13.5,.95,.85);
+      }
+
       function rebuildAllFormations() {
+        
+        formations.butterfly = romanticArt("butterfly", DRONE_COUNT);
         formations.ambient = generateAmbientFormation(DRONE_COUNT);
         formations.ground = generateGroundLaunchGrid(DRONE_COUNT);
         formations.heart = generateVolumetricHeart(DRONE_COUNT, 1.04, 13.5, 5.6, true);
@@ -1800,7 +1783,7 @@
         renderer.setSize(window.innerWidth, window.innerHeight);
         renderer.setClearColor(0x030208, 1);
         renderer.toneMapping = THREE.ACESFilmicToneMapping;
-        renderer.toneMappingExposure = 0.96; // Prevents white blowout while preserving rich gold
+        renderer.toneMappingExposure = 0.84; // Prevents white blowout while preserving rich gold
 
         scene = new THREE.Scene();
         scene.fog = new THREE.FogExp2(0x05030c, 0.0072);
@@ -1816,9 +1799,9 @@
 
           bloomPass = new THREE.UnrealBloomPass(
             new THREE.Vector2(window.innerWidth, window.innerHeight),
-            0.44, // Refined bloom intensity — individual drone points remain crisp
-            0.58, // Soft halo radius
-            0.85  // High luminance threshold so only warm LED cores bloom gently
+            0.24, // Refined bloom intensity — individual drone points remain crisp
+            0.32, // Soft halo radius
+            0.72  // High luminance threshold so only warm LED cores bloom gently
           );
           composer.addPass(bloomPass);
         }
@@ -1852,13 +1835,13 @@
         const rotorMat = new THREE.MeshBasicMaterial({
           color: 0x8e8699,
           transparent: true,
-          opacity: 0.22,
+          opacity: 0.12,
         });
         droneRotorMesh = new THREE.InstancedMesh(rotorGeo, rotorMat, DRONE_COUNT);
         droneRotorMesh.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
 
         // Downward-Facing Warm Champagne-Gold LED Dome
-        const lensGeo = new THREE.SphereGeometry(0.082, 8, 8);
+        const lensGeo = new THREE.SphereGeometry(0.094, 8, 8);
         lensGeo.translate(0, -0.055, 0);
         const lensMat = new THREE.MeshBasicMaterial({
           color: 0xffffff,
@@ -1877,7 +1860,7 @@
           blending: THREE.AdditiveBlending,
           depthWrite: false,
           side: THREE.DoubleSide,
-          opacity: 0.28,
+          opacity: 0.025,
         });
         droneDownwashMesh = new THREE.InstancedMesh(downwashGeo, downwashMat, DRONE_COUNT);
         droneDownwashMesh.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
@@ -1888,19 +1871,19 @@
         const beaconMat = new THREE.MeshBasicMaterial({
           color: 0xff5a3d,
           transparent: true,
-          opacity: 0.72,
+          opacity: 0.12,
         });
         droneBeaconMesh = new THREE.InstancedMesh(beaconGeo, beaconMat, DRONE_COUNT);
         droneBeaconMesh.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
 
         // Controlled Radial LED Halo Sprite (Crisp & Balanced — Never Overblown)
-        const haloGeo = new THREE.PlaneGeometry(0.84, 0.84);
+        const haloGeo = new THREE.PlaneGeometry(0.40, 0.40);
         const haloMat = new THREE.MeshBasicMaterial({
           map: createCalibratedLedTexture(),
           transparent: true,
           blending: THREE.AdditiveBlending,
           depthWrite: false,
-          opacity: 0.68,
+          opacity: 0.25,
           toneMapped: false,
         });
         droneHaloMesh = new THREE.InstancedMesh(haloGeo, haloMat, DRONE_COUNT);
@@ -1908,10 +1891,10 @@
 
         // Calibrated Champagne & Warm Gold LED Spectrum (#f6d48b / #e8b85a / #ffd685)
         const palette = [
-          new THREE.Color(0xe6c478), // Refined Champagne Gold
-          new THREE.Color(0xd6aa4e), // Classic Luxury Gold
-          new THREE.Color(0xde9645), // Warm Amber Gold
-          new THREE.Color(0xf0d99e), // Soft Ivory Champagne
+          new THREE.Color(0xe4b96c), // Refined Champagne Gold
+          new THREE.Color(0xd5a454), // Classic Luxury Gold
+          new THREE.Color(0xd9a35c), // Warm Amber Gold
+          new THREE.Color(0xf0ca83), // Soft Ivory Champagne
         ];
 
         for (let i = 0; i < DRONE_COUNT; i++) {
@@ -1972,9 +1955,9 @@
             (RISING MORTAR TRAIL -> CHRYSANTHEMUM / WILLOW / PALM / RING BURSTS)
          ---------------------------------------------------------------------- */
       const fwShells = [];
-      const FW_SPARKS_PER_SHELL = (initialMetrics.isSmallMobile || initialMetrics.isPortrait) ? 120 : 185;
+      const FW_SPARKS_PER_SHELL = (initialMetrics.isSmallMobile || initialMetrics.isPortrait) ? 180 : 260;
       const FW_MAX_SHELLS = 7;
-      let fwSparkGeo, fwSparkPoints;
+      let fwSparkGeo, fwSparkPoints, fwTrails;
 
       function initFireworksSystem() {
         const total = FW_MAX_SHELLS * FW_SPARKS_PER_SHELL;
@@ -1985,7 +1968,7 @@
         fwSparkGeo.setAttribute('color', new THREE.BufferAttribute(colors, 3));
 
         const mat = new THREE.PointsMaterial({
-          size: 0.68,
+          size: 0.34,
           map: createCalibratedLedTexture(),
           vertexColors: true,
           transparent: true,
@@ -1995,7 +1978,13 @@
         });
 
         fwSparkPoints = new THREE.Points(fwSparkGeo, mat);
+        fwSparkPoints.frustumCulled=false;
         scene.add(fwSparkPoints);
+        const tg=new THREE.BufferGeometry();
+        tg.setAttribute('position',new THREE.BufferAttribute(new Float32Array(total*6),3));
+        tg.setAttribute('color',new THREE.BufferAttribute(new Float32Array(total*6),3));
+        fwTrails=new THREE.LineSegments(tg,new THREE.LineBasicMaterial({vertexColors:true,transparent:true,opacity:.65,blending:THREE.AdditiveBlending,depthWrite:false}));
+        fwTrails.frustumCulled=false;scene.add(fwTrails);
 
         for (let s = 0; s < FW_MAX_SHELLS; s++) {
           const sparks = [];
@@ -2027,14 +2016,14 @@
         if (!shell) return;
 
         const side = Math.random() < 0.5 ? -1 : 1;
-        const apexX = side * (11 + Math.random() * 16);
-        const apexY = 17 + Math.random() * 14;
+        const apexX = side * (getViewportMetrics().isPortrait ? 9 + Math.random()*6 : 16 + Math.random()*13);
+        const apexY = 25 + Math.random() * 9;
         const apexZ = -14 - Math.random() * 15;
 
         shell.state = 'rising';
         shell.timer = 0;
         shell.riseDuration = 0.85 + Math.random() * 0.25;
-        shell.burstLife = 2.4 + Math.random() * 0.65;
+        shell.burstLife = 3.4 + Math.random() * 0.9;
         shell.launchPos.set(apexX * 0.75, -15.5, apexZ);
         shell.apexPos.set(apexX, apexY, apexZ);
 
@@ -2118,6 +2107,7 @@
 
           const chosen = p % 3 === 0 ? colSecondary : colPrimary;
           const idx = (shellIdx * FW_SPARKS_PER_SHELL + p) * 3;
+          spark.baseColor = chosen.clone();
           colAttr[idx] = chosen.r;
           colAttr[idx + 1] = chosen.g;
           colAttr[idx + 2] = chosen.b;
@@ -2132,6 +2122,8 @@
         const posAttr = fwSparkGeo.attributes.position.array;
         const colAttr = fwSparkGeo.attributes.color.array;
 
+        const tp=fwTrails.geometry.attributes.position.array, tc=fwTrails.geometry.attributes.color.array;
+        tc.fill(0);
         for (let s = 0; s < FW_MAX_SHELLS; s++) {
           const shell = fwShells[s];
           if (shell.state === 'idle') continue;
@@ -2193,15 +2185,19 @@
                   ? (0.45 + 0.65 * Math.abs(Math.sin(elapsed * 26 + sp.strobePhase)))
                   : 1.0;
 
-              colAttr[idx] *= (0.985 + 0.015 * fadeOut) * strobeMult;
-              colAttr[idx + 1] *= (0.975 + 0.02 * fadeOut) * strobeMult;
-              colAttr[idx + 2] *= (0.96 + 0.02 * fadeOut) * strobeMult;
+              const f=fadeOut*strobeMult;
+              colAttr[idx]=sp.baseColor.r*f; colAttr[idx+1]=sp.baseColor.g*f; colAttr[idx+2]=sp.baseColor.b*f;
+              const k=idx*2, tail=.13+lifeRatio*.20;
+              tp[k]=sp.pos.x;tp[k+1]=sp.pos.y;tp[k+2]=sp.pos.z;
+              tp[k+3]=sp.pos.x-sp.vel.x*tail;tp[k+4]=sp.pos.y-sp.vel.y*tail;tp[k+5]=sp.pos.z-sp.vel.z*tail;
+              for(let c=0;c<3;c++){tc[k+c]=colAttr[idx+c]*.8;tc[k+3+c]=colAttr[idx+c]*.025;}
             }
             fwSparkGeo.attributes.color.needsUpdate = true;
           }
         }
 
         fwSparkGeo.attributes.position.needsUpdate = true;
+        fwTrails.geometry.attributes.position.needsUpdate=true;fwTrails.geometry.attributes.color.needsUpdate=true;
       }
 
       /* ----------------------------------------------------------------------
@@ -2223,9 +2219,16 @@
       function morphDronesTo(targetArray, duration = 3.5, options = {}) {
         const { instantFromGround = false, waveMode = 'radial' } = options;
 
+        const available = targetArray.slice();
         for (let i = 0; i < DRONE_COUNT; i++) {
           const d = drones[i];
-          const dest = targetArray[i % targetArray.length];
+          const origin = instantFromGround ? formations.ground[i] : d.pos;
+          let best=0, cost=Infinity;
+          for(let j=0;j<available.length;j++) {
+            const c=origin.distanceToSquared(available[j]);
+            if(c<cost){cost=c;best=j;}
+          }
+          const dest = available.length ? available.splice(best,1)[0] : targetArray[i % targetArray.length];
           d.targetMeta = dest;
 
           if (instantFromGround) {
@@ -2243,8 +2246,8 @@
           const midZ = (d.startPos.z + d.targetPos.z) * 0.5;
 
           const swirlTheta = (i / DRONE_COUNT) * Math.PI * 6 + d.phase * 0.35;
-          const lateralRadius = instantFromGround ? 4.2 : 3.2;
-          const altLift = instantFromGround ? 5.5 : 2.8;
+          const lateralRadius = instantFromGround ? 0.8 : 0.65;
+          const altLift = instantFromGround ? 9 : 0.8 + (i%5)*0.45;
 
           d.ctrlPt1.set(
             d.startPos.x + Math.cos(swirlTheta) * lateralRadius,
@@ -2274,7 +2277,7 @@
           gsap.killTweensOf(d);
           gsap.to(d, {
             progress: 1,
-            duration: duration * d.speedFactor,
+            duration: duration * 1.35 * d.speedFactor,
             delay: state.reducedMotion ? 0 : waveDelay,
             ease: 'power3.inOut',
           });
@@ -2330,7 +2333,9 @@
         });
       }
 
+      let actStarted = 0;
       function activateScene(sceneIdx) {
+        actStarted = performance.now();
         const m = getViewportMetrics();
         const baseZ = m.baseDistance;
 
@@ -2417,14 +2422,14 @@
           cameraRig.heartRipple = 0;
           cameraRig.activeAnimMode = 'rose';
           cameraRig.useOrbit = true;
-          cameraRig.orbitAngle = -0.30;
+          cameraRig.orbitAngle = -0.13;
           cameraRig.orbitRadius = baseZ;
           gsap.to(stardustPoints.material, { opacity: 0.14, duration: 1.0 });
           morphDronesTo(formations.bloomingRose, 3.2, { waveMode: 'radial' });
 
           gsap.to(cameraRig, {
-            orbitAngle: 0.30,
-            y: 15.2,
+            orbitAngle: 0.13,
+            y: 13.8,
             lookY: 13.2,
             duration: 6.2,
             ease: 'power1.inOut',
@@ -2436,8 +2441,8 @@
           });
         } else if (sceneIdx === 4) {
           // ACT 5: CUPID'S SHOOTING STAR ARROW PIERCING A HEART
-          cameraRig.heartPulse = 0.85;
-          cameraRig.heartRipple = 0.85;
+          cameraRig.heartPulse = 0;
+          cameraRig.heartRipple = 0;
           cameraRig.activeAnimMode = 'cupid';
           cameraRig.useOrbit = false;
           gsap.to(stardustPoints.material, { opacity: 0.18, duration: 0.8 });
@@ -2460,18 +2465,18 @@
             headline: 'I LOVE YOU',
           });
         } else if (sceneIdx === 5) {
-          // ACT 6: INTERLOCKING PROMISE RINGS WITH SPARKLING SOLITAIRE DIAMOND
+          // ACT 6: TWO-HAND ROMANTIC RING CEREMONY
           cameraRig.heartPulse = 0;
           cameraRig.heartRipple = 0;
           cameraRig.activeAnimMode = 'rings';
           cameraRig.useOrbit = true;
-          cameraRig.orbitAngle = -0.32;
+          cameraRig.orbitAngle = -0.08;
           cameraRig.orbitRadius = baseZ;
-          gsap.to(stardustPoints.material, { opacity: 0.22, duration: 0.9 });
+          gsap.to(stardustPoints.material, { opacity: 0.12, duration: 0.9 });
           morphDronesTo(formations.promiseRings, 3.1, { waveMode: 'radial' });
 
           gsap.to(cameraRig, {
-            orbitAngle: 0.32,
+            orbitAngle: 0.08,
             y: 14.2,
             lookY: 13.2,
             duration: 6.2,
@@ -2480,7 +2485,7 @@
 
           updateCaptionOverlay({
             kicker: 'A PROMISE WRITTEN IN GOLD',
-            headline: 'MY SOULMATE',
+            headline: 'A PROMISE FOREVER',
           });
         } else if (sceneIdx === 6) {
           // ACT 7: PERSONALISED NAME ("HARI") + SCULPTED HEART EMBLEM
@@ -2508,6 +2513,13 @@
             headline: state.recipientName,
           });
         } else if (sceneIdx === 7) {
+          cameraRig.heartPulse = 0; cameraRig.heartRipple = 0;
+          cameraRig.activeAnimMode = 'butterfly'; cameraRig.useOrbit = false;
+          morphDronesTo(formations.butterfly, 3.8, {waveMode:'sweep'});
+          gsap.to(stardustPoints.material,{opacity:0.08,duration:1});
+          gsap.to(cameraRig,{x:2,y:13.5,z:baseZ+3,lookY:13.5,duration:8,ease:'sine.inOut'});
+          updateCaptionOverlay({kicker:'YOU MAKE MY HEART FLY',headline:'A Beautiful Kind of Love'});
+        } else if (sceneIdx === 8) {
           // ACT 8: GRAND FINALE — GIANT HEART, CRANE PULLBACK & MULTI-STAGE FIREWORKS
           cameraRig.heartPulse = 1.25;
           cameraRig.heartRipple = 1.2;
@@ -2515,7 +2527,7 @@
           cameraRig.useOrbit = false;
           morphDronesTo(formations.finaleHeart, 3.1, { waveMode: 'radial' });
 
-          gsap.to(stardustPoints.material, { opacity: 0.78, duration: 1.8 });
+          gsap.to(stardustPoints.material, { opacity: 0.12, duration: 1.8 });
           gsap.to(cameraRig, {
             x: 0,
             y: 14,
@@ -2536,7 +2548,7 @@
           setTimeout(() => launchLuxuryFirework(), 620);
           setTimeout(() => launchLuxuryFirework(), 1300);
           fireworkInterval = setInterval(() => {
-            if (state.isCinemaMode && state.currentScene === 7) {
+            if (state.isCinemaMode && state.currentScene === 8) {
               launchLuxuryFirework();
             }
           }, 1450);
@@ -2557,14 +2569,14 @@
         if (showTimeline) showTimeline.kill();
         clearInterval(fireworkInterval);
 
-        const sceneDurations = [6.0, 6.6, 6.4, 6.4, 6.2, 6.4, 6.6];
+        const sceneDurations = [9, 10, 9, 13, 12, 13, 10, 11, 11];
         let elapsed = 0;
 
         showTimeline = gsap.timeline();
-        for (let s = startFromAct; s < 8; s++) {
+        for (let s = startFromAct; s < 9; s++) {
           const sceneIndex = s;
           showTimeline.call(() => activateScene(sceneIndex), null, elapsed);
-          if (s < 7) {
+          if (s < 8) {
             elapsed += sceneDurations[s];
           }
         }
@@ -2616,7 +2628,7 @@
         if (!renderer || !scene || !camera) return;
 
         const dt = Math.min(clock.getDelta(), 0.05);
-        const elapsed = clock.getElapsedTime();
+        const elapsed = clock.elapsedTime;
 
         // Smooth pointer/touch + gyroscope camera damping
         cameraRig.dragYaw += (cameraRig.targetYaw + cameraRig.gyroYaw - cameraRig.dragYaw) * 0.055;
@@ -2626,6 +2638,7 @@
         const handheldY = Math.cos(elapsed * 0.24) * 0.55;
         const effectiveRadius = Math.max(34, cameraRig.orbitRadius + cameraRig.pinchZoomOffset);
 
+        const previousCamera = camera.position.clone();
         if (cameraRig.useOrbit) {
           const totalAngle = cameraRig.orbitAngle + cameraRig.dragYaw;
           camera.position.set(
@@ -2640,6 +2653,7 @@
             Math.max(34, cameraRig.z + cameraRig.pinchZoomOffset)
           );
         }
+        camera.position.lerp(previousCamera, Math.exp(-dt*2.8));
         camera.lookAt(cameraRig.lookX, cameraRig.lookY, cameraRig.lookZ);
 
         // Organic Heartbeat Pulse
@@ -2647,10 +2661,11 @@
           cameraRig.heartPulse > 0
             ? 1 +
               cameraRig.heartPulse *
-                0.046 *
+                0.012 *
                 Math.pow(Math.max(0, Math.sin(elapsed * 3.3)), 4)
             : 1;
 
+        camera.getWorldDirection(ledViewDirection);
         // Update all 3D drones along Cubic Bezier trajectories with aerodynamic banking
         for (let i = 0; i < DRONE_COUNT; i++) {
           const d = drones[i];
@@ -2671,6 +2686,60 @@
             tz = rz;
           }
 
+          // Symmetric wing articulation around the vertical body axis, plus flight path.
+          if (cameraRig.activeAnimMode === 'butterfly' && !state.reducedMotion) {
+            const blend = THREE.MathUtils.smoothstep(d.progress, .65, 1);
+            const wing = Math.sign(tx) * THREE.MathUtils.smoothstep(Math.abs(tx), .5, 2);
+            const flap = (.12 + .72 * Math.sin(elapsed * 3.6)) * wing * blend;
+            const wx = tx*Math.cos(flap)-tz*Math.sin(flap);
+            const wz = tx*Math.sin(flap)+tz*Math.cos(flap);
+            const bank = .10*Math.sin(elapsed*1.15)*blend;
+            const cy = ty-13.5;
+            tx = wx*Math.cos(bank)-cy*Math.sin(bank)+2.0*Math.sin(elapsed*.85)*blend;
+            ty = 13.5+wx*Math.sin(bank)+cy*Math.cos(bank)+1.25*Math.sin(elapsed*1.3)*blend;
+            tz = wz+1.6*Math.cos(elapsed*.85)*blend;
+          }
+          // Coordinated living sculptures, with motion eased in after formation arrival.
+          if (!state.reducedMotion && cameraRig.activeAnimMode !== 'butterfly') {
+            const k=THREE.MathUtils.smoothstep(d.progress,.72,1), mode=cameraRig.activeAnimMode;
+            const t=elapsed, y=ty-13.5;
+            let yaw=0, bank=0;
+            if(mode==='heart'||mode==='finale') {
+              const pulse=1+.045*k*Math.pow(Math.max(0,Math.sin(t*3)),3);
+              tx*=pulse; ty=13.5+y*pulse; tz*=pulse; yaw=.12*Math.sin(t*.9)*k;
+            } else if(mode==='infinity') {
+              yaw=.30*Math.sin(t*.85)*k; bank=.12*Math.sin(t*1.2)*k;
+              tz+=.65*Math.sin(tx*.35-t*2)*k;
+            } else if(mode==='rose') {
+              const age=(performance.now()-actStarted)/1000;
+              const open=THREE.MathUtils.smoothstep(age,4,11);
+              if(meta && meta.rosePart==='petal'){
+                const pivot=meta.rosePivot, closed=1-open;
+                tx*=1-.72*closed; ty=pivot+(ty-pivot)*(1+.12*closed); tz=tz*(1-.65*closed)+Math.abs(tx)*.12*closed;
+              }
+              bank=.035*Math.sin(t*.8)*k; yaw=.09*Math.sin(t*.6)*k;
+            } else if(mode==='cupid') {
+              const age=(performance.now()-actStarted)/1000;
+              if(meta && meta.arrowMoving){const slide=meta.arrowTravel*(1-THREE.MathUtils.smoothstep(age,4.5,7.5));tx-=slide*.847;ty-=slide*.531;}
+            } else if(mode==='rings') {
+              const age=(performance.now()-actStarted)/1000;
+              if(meta && meta.ringMoving){
+                const approach=1-THREE.MathUtils.smoothstep(age,4.2,9.2);
+                tx+=meta.ringTravel*approach;
+                if(meta.isGivingHand){const release=THREE.MathUtils.smoothstep(age,10,12.5);tx+=meta.ringTravel*.65*release;ty-=meta.ringTravel*.22*release;}
+              }
+              yaw=.025*Math.sin(t*.6)*k;
+            } else if(mode==='name') {
+              ty+=.45*Math.sin(tx*.25-t*1.8)*k; yaw=.08*Math.sin(t*.7)*k;
+            } else if(mode==='swans') {
+              const side=Math.sign(tx);tx-=side*.65*(.5+.5*Math.sin(t*1.3))*k;
+              ty+=.40*Math.sin(t*1.5+Math.abs(tx)*.18)*k;
+              bank=-side*.045*Math.sin(t*1.3)*k;
+            }
+            const xx=tx*Math.cos(yaw)-tz*Math.sin(yaw);
+            tz=tx*Math.sin(yaw)+tz*Math.cos(yaw);tx=xx;
+            const yy=ty-13.5;ty=13.5+yy*Math.cos(bank)+tx*Math.sin(bank);tx=tx*Math.cos(bank)-yy*Math.sin(bank);
+          }
           tx *= beat;
           ty = (ty - 13.5) * beat + 13.5;
           tz *= beat;
@@ -2688,7 +2757,7 @@
           }
 
           // GPS Stationkeeping Wind-Compensation Drift
-          const hoverAmp = state.reducedMotion ? 0.02 : 0.12;
+          const hoverAmp = state.reducedMotion ? 0.01 : 0.035;
           const nextX = baseX + Math.sin(elapsed * 1.35 + d.phase) * hoverAmp;
           const nextY = baseY + Math.cos(elapsed * 1.65 + d.phase * 1.2) * hoverAmp;
           const nextZ = baseZ + Math.sin(elapsed * 1.15 + d.phase * 0.8) * hoverAmp;
@@ -2708,7 +2777,7 @@
           droneChassisMesh.setMatrixAt(i, dummyObj.matrix);
 
           // 2. Spinning Rotor Discs
-          dummyObj.rotation.set(pitch, elapsed * 19 + d.phase, roll);
+          dummyObj.rotation.set(pitch, d.phase * 0.25, roll);
           dummyObj.updateMatrix();
           droneRotorMesh.setMatrixAt(i, dummyObj.matrix);
 
@@ -2721,6 +2790,7 @@
 
           // 4. Calibrated Billboarded LED Halo with Formation-Specific Shimmer
           dummyObj.position.set(d.pos.x, d.pos.y - 0.055, d.pos.z);
+          dummyObj.position.addScaledVector(ledViewDirection, -0.39);
           dummyObj.quaternion.copy(camera.quaternion);
 
           let specialBoost = 0;
